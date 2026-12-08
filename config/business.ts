@@ -10,6 +10,8 @@
  *   prices that are not real.
  */
 
+import type { Lang } from "./languages";
+
 export type DayOfWeek =
   | "Monday"
   | "Tuesday"
@@ -24,6 +26,14 @@ export type OpeningHours = {
   /** 24h "HH:MM" */
   opens: string;
   closes: string;
+};
+
+/** The owner's facts in another language. Shown only when the English one is set. */
+export type LocalFacts = {
+  /** Like travelRadius, in that language: "a unas 2½ horas en auto de Newark". */
+  travelRadius?: string;
+  insurance?: { short: string; detail: string };
+  guarantee?: { short: string; detail: string };
 };
 
 export type Review = {
@@ -119,16 +129,11 @@ export type Business = {
   /** True when you are NOT licensed by the CSLB, so the site states it (Cal. Bus. & Prof. Code 7027.2). */
   notLicensedDisclosure: boolean;
   /**
-   * The facts above in Spanish, for the pages in /es. Each one says the same
-   * thing as its English line; change both together.
-   * tests/spanish.test.ts checks that their numbers match.
+   * The facts above in each language with its own pages (config/languages.ts).
+   * Each one says the same thing as its English line; change them together.
+   * tests/languages.test.ts checks that their numbers match.
    */
-  es: {
-    /** Like travelRadius: "a unas 2½ horas en auto de Newark". */
-    travelRadius?: string;
-    insurance?: { short: string; detail: string };
-    guarantee?: { short: string; detail: string };
-  };
+  local: Record<Lang, LocalFacts>;
   reviews: Review[];
   /**
    * Final logo files in /public/brand. When set, they replace the built-in
@@ -443,20 +448,62 @@ export const business: Business = {
   // handyman ads.
   notLicensedDisclosure: false,
 
-  // The facts above in Spanish (Dec 8, 2026), for the pages in /es. Same
-  // promise, same numbers; a draft until a Spanish speaker reads it (see
-  // docs/TRANSLATIONS.md). Change these with the English lines.
-  es: {
-    travelRadius: "a unas 2½ horas en auto de Newark",
-    insurance: {
-      short: "Seguro de responsabilidad civil de $1 millón por incidente",
-      detail:
-        "Tenemos seguro de responsabilidad civil: $1,000,000 por incidente y $2,000,000 en total al año. Pídanos una copia del certificado de seguro si la quiere.",
+  // The facts above in the other languages (Dec 8, 2026), for the pages in
+  // /es, /zh, /tl and /vi. Same promise, same numbers; drafts until someone
+  // fluent reads them (see docs/TRANSLATIONS.md). Change these with the
+  // English lines.
+  local: {
+    es: {
+      travelRadius: "a unas 2½ horas en auto de Newark",
+      insurance: {
+        short: "Seguro de responsabilidad civil de $1 millón por incidente",
+        detail:
+          "Tenemos seguro de responsabilidad civil: $1,000,000 por incidente y $2,000,000 en total al año. Pídanos una copia del certificado de seguro si la quiere.",
+      },
+      guarantee: {
+        short: "¿Se nos pasó algo? Regresamos",
+        detail:
+          "Si se nos pasa algo, avísenos dentro de los 30 días después de la limpieza y regresamos a limpiarlo sin costo extra.",
+      },
     },
-    guarantee: {
-      short: "¿Se nos pasó algo? Regresamos",
-      detail:
-        "Si se nos pasa algo, avísenos dentro de los 30 días después de la limpieza y regresamos a limpiarlo sin costo extra.",
+    zh: {
+      travelRadius: "距離 Newark 約 2½ 小時車程內",
+      insurance: {
+        short: "一般責任保險，每次事故 $1M",
+        detail:
+          "我們投保一般責任保險：每次事故 $1,000,000，每年總額 $2,000,000。如需保險證明副本，請告訴我們。",
+      },
+      guarantee: {
+        short: "漏掉了什麼？我們會回來",
+        detail:
+          "如果我們漏掉了什麼，請在清潔後 30 天內告訴我們，我們會回來重新清潔，不另收費。",
+      },
+    },
+    tl: {
+      travelRadius: "mga 2½ oras na biyahe mula sa Newark",
+      insurance: {
+        short: "May liability insurance, $1M bawat insidente",
+        detail:
+          "May general liability insurance kami: $1,000,000 bawat insidente at $2,000,000 kabuuan bawat taon. Magtanong kung gusto ninyo ng kopya ng certificate of insurance.",
+      },
+      guarantee: {
+        short: "May nakaligtaan? Babalikan namin",
+        detail:
+          "Kung may nakaligtaan kami, sabihin sa amin sa loob ng 30 araw pagkatapos ng paglilinis at babalikan namin ito para linisin muli nang walang dagdag na bayad.",
+      },
+    },
+    vi: {
+      travelRadius: "cách Newark khoảng 2½ giờ lái xe",
+      insurance: {
+        short: "Có bảo hiểm trách nhiệm, $1M mỗi sự cố",
+        detail:
+          "Chúng tôi có bảo hiểm trách nhiệm chung: $1,000,000 mỗi sự cố và tổng cộng $2,000,000 mỗi năm. Quý vị có thể hỏi xin bản sao giấy chứng nhận bảo hiểm.",
+      },
+      guarantee: {
+        short: "Sót chỗ nào? Chúng tôi quay lại",
+        detail:
+          "Nếu chúng tôi làm sót chỗ nào, xin báo cho chúng tôi trong vòng 30 ngày sau khi làm sạch, chúng tôi sẽ quay lại làm sạch lại miễn phí.",
+      },
     },
   },
 

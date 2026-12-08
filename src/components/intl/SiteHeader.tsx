@@ -1,32 +1,35 @@
 import Link from "next/link";
 import { business } from "@config/business";
 import { Logo } from "@/components/brand/Logo";
-import { Language } from "@/components/layout/Language";
+import { Language, LanguageItems } from "@/components/layout/Language";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { CallLink } from "@/components/ui/CallLink";
 import { Keep } from "@/components/ui/Keep";
 import { PhoneIcon } from "@/components/ui/icons";
-import { navEs, ui } from "@/content/es/ui";
-import { ctaEs } from "@/lib/ctaEs";
+import type { Translation } from "@/content/i18n";
+import { ctaIntl } from "@/lib/ctaIntl";
 import { isAlwaysOpen } from "@/lib/hours";
+import { pathFor } from "@/lib/i18n";
+import { navFor } from "./nav";
 
-/** The header on the Spanish pages. */
-export function SiteHeaderEs() {
-  const cta = ctaEs();
+/** The header on the translated pages. */
+export function SiteHeader({ t }: { t: Translation }) {
+  const cta = ctaIntl(t);
+  const nav = navFor(t);
   return (
     <header className="surface-dark relative z-30 bg-navy text-white">
-      <InfoBarEs />
+      <InfoBar t={t} />
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-6">
         <Logo
           tone="dark"
-          href="/es"
-          label={ui.homeLabel}
-          taglineText={ui.tagline}
+          href={pathFor(t.lang, "home")}
+          label={t.ui.homeLabel}
+          taglineText={t.ui.tagline}
         />
 
-        <nav aria-label={ui.mainNavLabel} className="hidden xl:block">
+        <nav aria-label={t.ui.mainNavLabel} className="hidden xl:block">
           <ul className="flex items-center gap-1">
-            {navEs.map((item) => (
+            {nav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -41,7 +44,7 @@ export function SiteHeaderEs() {
 
         <div className="flex items-center gap-2">
           <CallLink
-            location="es-header"
+            location={`${t.lang}-header`}
             className="hidden min-h-11 items-center gap-2 rounded-lg bg-sky px-4 font-semibold text-navy no-underline hover:bg-sky-deep sm:inline-flex"
           >
             <PhoneIcon className="size-4" />
@@ -50,18 +53,23 @@ export function SiteHeaderEs() {
             </span>
           </CallLink>
           <MobileNav
-            nav={navEs}
+            nav={nav}
             cta={{
               href: cta.href,
-              label: cta.english ? `${cta.label} ${ui.inEnglish}` : cta.label,
+              label: cta.english ? `${cta.label} ${t.ui.inEnglish}` : cta.label,
             }}
-            menuLabel={ui.menu}
-            navLabel={ui.mainNavLabel}
+            menuLabel={t.ui.menu}
+            navLabel={t.ui.mainNavLabel}
             extra={
-              <Language
-                to="en"
-                className="block rounded-md px-3 py-3 text-lg font-semibold text-white no-underline hover:bg-navy-soft hover:text-sky"
-              />
+              <ul
+                aria-label={t.ui.otherLanguages}
+                className="grid grid-cols-2 gap-1 border-t border-white/10 pt-2"
+              >
+                <LanguageItems
+                  current={t.lang}
+                  className="block rounded-md px-3 py-3 text-lg font-semibold text-white no-underline hover:bg-navy-soft hover:text-sky"
+                />
+              </ul>
             }
           />
         </div>
@@ -70,25 +78,28 @@ export function SiteHeaderEs() {
   );
 }
 
-/** The thin bar above the header: open hours, English only, the English link. */
-function InfoBarEs() {
+/** The thin bar above the header: English only, open hours, the English link. */
+function InfoBar({ t }: { t: Translation }) {
   const open = isAlwaysOpen(business.hours);
+  const insurance = business.insurance
+    ? business.local[t.lang].insurance
+    : undefined;
   return (
     <div className="border-b border-white/10 bg-navy-deep text-sm">
       <p className="mx-auto max-w-6xl px-4 py-2 text-center text-steel-light sm:px-6">
         <strong className="font-semibold text-white">
-          {ui.englishOnly.short}
+          {t.ui.englishOnly.short}
         </strong>
         {open ? (
           <span className="hidden sm:inline">
             <span aria-hidden="true"> · </span>
-            {ui.infoBar.always}
+            {t.ui.openAlways}
           </span>
         ) : null}
-        {business.insurance && business.es.insurance ? (
+        {insurance ? (
           <span className="hidden lg:inline">
             <span aria-hidden="true"> · </span>
-            {business.es.insurance.short}
+            {insurance.short}
           </span>
         ) : null}
         <span aria-hidden="true"> · </span>

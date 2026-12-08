@@ -1,13 +1,15 @@
+import type { Translation } from "@/content/i18n";
+
 /**
  * Spanish names and one-line summaries for the services in
  * config/services.ts, keyed by slug. A service that is turned on must have
- * an entry here (tests/spanish.test.ts checks), so a new service never shows
+ * an entry here (tests/languages.test.ts checks), so a new service never shows
  * up in English on the Spanish pages.
  *
  * Draft translation, Dec 8, 2026. Not yet read by a Spanish speaker; see
  * docs/TRANSLATIONS.md.
  */
-export const serviciosEs: Record<string, { name: string; summary: string }> = {
+export const services: Translation["services"] = {
   "gutter-cleaning": {
     name: "Limpieza de canaletas",
     summary:
@@ -113,7 +115,7 @@ export const serviciosEs: Record<string, { name: string; summary: string }> = {
 };
 
 /** Spanish headings for the service groups on the services page. */
-export const gruposEs: Record<string, string> = {
+export const groups: Translation["groups"] = {
   gutters: "Canaletas",
   home: "Limpieza de la casa",
   concrete: "Entradas y concreto",

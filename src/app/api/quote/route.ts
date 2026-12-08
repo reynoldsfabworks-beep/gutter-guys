@@ -7,7 +7,9 @@ import {
   quoteSchema,
   translateQuoteMessage,
 } from "@/lib/quoteSchema";
-import { quoteFormEs } from "@/content/es/quoteForm";
+import { languages, type Lang } from "@config/languages";
+import { translations } from "@/content/translations";
+import { pathFor, sourceLang } from "@/lib/i18n";
 import { createRateLimiter } from "@/lib/rateLimit";
 
 // 5 requests per IP per 10 minutes (per server instance).
@@ -22,39 +24,52 @@ const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
 
 /** Words for the no-JavaScript pages, in the form's language. */
-const pageWords = {
-  en: {
-    lang: "en-US",
-    notSent: "Your request was not sent",
-    fix: "Some details need fixing",
-    back: "Back to the quote form",
-    backHref: "/quote",
-    or: "or call",
-    sent: "/quote/sent",
-    unavailable: "Online requests are not available right now.",
-    sendFailed: "Your request could not be sent right now.",
-    say: (m: string) => m,
-  },
-  es: {
-    lang: "es-US",
-    notSent: "Su solicitud no se envió",
-    fix: "Hay datos que corregir",
-    back: "Volver al formulario",
-    backHref: "/es/cotizacion",
-    or: "o llame al",
-    sent: "/es/cotizacion/enviada",
-    unavailable: "Las solicitudes en línea no están disponibles en este momento.",
-    sendFailed: quoteFormEs.notSent,
-    say: (m: string) => translateQuoteMessage(m, quoteFormEs.messages),
-  },
+type PageWords = {
+  lang: string;
+  notSent: string;
+  fix: string;
+  back: string;
+  backHref: string;
+  or: string;
+  sent: string;
+  unavailable: string;
+  sendFailed: string;
+  say: (m: string) => string;
 };
-type PageWords = (typeof pageWords)["en"];
 
-/** Spanish when the form came from a Spanish page (source "es-..."). */
-const wordsFor = (source: string): PageWords => (source.startsWith("es-") ? pageWords.es : pageWords.en);
+const english: PageWords = {
+  lang: "en-US",
+  notSent: "Your request was not sent",
+  fix: "Some details need fixing",
+  back: "Back to the quote form",
+  backHref: "/quote",
+  or: "or call",
+  sent: "/quote/sent",
+  unavailable: "Online requests are not available right now.",
+  sendFailed: "Your request could not be sent right now.",
+  say: (m) => m,
+};
+
+function wordsIn(lang: Lang): PageWords {
+  const t = translations[lang];
+  return {
+    lang: languages[lang].htmlLang,
+    ...t.server,
+    backHref: pathFor(lang, "quote"),
+    sent: pathFor(lang, "quoteSent"),
+    sendFailed: t.quoteForm.notSent,
+    say: (m) => translateQuoteMessage(m, t.quoteForm.messages),
+  };
+}
+
+/** The form's language, from its source ("es-quote-page" is Spanish). */
+const wordsFor = (source: string): PageWords => {
+  const lang = sourceLang(source);
+  return lang ? wordsIn(lang) : english;
+};
 
 /** Minimal page for browsers without JavaScript (the form posted directly here). */
-function htmlPage(status: number, title: string, lines: string[], w: PageWords = pageWords.en): Response {
+function htmlPage(status: number, title: string, lines: string[], w: PageWords = english): Response {
   const body = `<!doctype html><html lang="${w.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${escapeHtml(
     title,
   )} | ${escapeHtml(business.name)}</title><style>body{font-family:Arial,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1rem;color:#102A48;line-height:1.6}a{color:#102A48;font-weight:bold}</style></head><body><h1>${escapeHtml(
@@ -67,8 +82,8 @@ function htmlPage(status: number, title: string, lines: string[], w: PageWords =
 
 export async function POST(request: Request) {
   const wantsJson = (request.headers.get("accept") ?? "").includes("application/json");
-  // English until the form is read; a Spanish form then switches the words.
-  let w = pageWords.en;
+  // English until the form is read; a translated form then switches the words.
+  let w = english;
   const fail = (status: number, error: string, message: string, extra: Record<string, unknown> = {}, headers: HeadersInit = {}) =>
     wantsJson
       ? Response.json({ ok: false, error, ...extra }, { status, headers })

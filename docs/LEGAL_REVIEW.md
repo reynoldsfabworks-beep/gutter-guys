@@ -896,28 +896,31 @@ Added December 5, 2026.
 
 ## 20. Pages in other languages
 
-Added Dec 8, 2026. See `docs/TRANSLATIONS.md`.
+Added Dec 8, 2026: Spanish first, then Chinese (Traditional), Tagalog and
+Vietnamese the same day. See `docs/TRANSLATIONS.md`.
 
-- **The Spanish pages are a translation nobody fluent has checked.** They
-  stay out of Google until someone does, and every Spanish page says that
-  the English page counts if the two differ. The booking terms, privacy
-  policy and other legal pages are only in English, and the Spanish pages
-  link to the English ones.
-- **Say what language you speak, and keep to it.** Every Spanish page says
-  calls, texts and visits are in English. Don't let an ad, a flyer or a
-  post suggest that you speak Spanish.
+- **All four are translations nobody fluent has checked.** They stay out
+  of Google until someone does, and every translated page says that the
+  English page counts if the two differ. The booking terms, privacy policy
+  and other legal pages are only in English, and the translated pages link
+  to the English ones and say so.
+- **Say what language you speak, and keep to it.** Every translated page
+  says calls, texts and visits are in English. Don't let an ad, a flyer or
+  a post suggest that you speak Spanish, Chinese, Tagalog or Vietnamese.
 - **Ask the lawyer about Civil Code 1632.** In California, when a business
   negotiates certain kinds of contracts mainly in Spanish, Chinese,
   Tagalog, Vietnamese or Korean, the customer must get a translated copy
-  before signing. You negotiate in English, so it likely does not apply,
-  but ask the lawyer whether booking from a Spanish page changes that,
-  before the booking form gets a Spanish version.
-- **The Spanish quote form** (`/es/cotizacion`) only asks for a price; it
-  books nothing and agrees to no terms beyond being contacted. Its consent
-  box says, in Spanish, that you will contact them in English by phone,
-  text or email about this request, so the consent matches what you do.
-  The privacy policy and terms it links to are in English, and the links
-  say so.
+  before signing. Those are four of the five languages the site now has
+  pages in. You negotiate in English, so it likely does not apply, but ask
+  the lawyer whether booking from a translated page changes that, before
+  the booking form gets a translated version. Until then it stays in
+  English for every language, and its buttons say so.
+- **The translated quote forms** (`/es/cotizacion`, `/zh/quote`,
+  `/tl/quote`, `/vi/quote`) only ask for a price; they book nothing and
+  agree to no terms beyond being contacted. Each consent box says, in that
+  language, that you will contact them in English by phone, text or email
+  about this request, so the consent matches what you do. The privacy
+  policy and terms they link to are in English, and the links say so.
 - **The translate button** (Chrome, Safari and others) is the customer's
   own tool. The site does not claim that its results are correct.
 
@@ -960,7 +963,7 @@ Added Dec 8, 2026. See `docs/TRANSLATIONS.md`.
 - [ ] Only real reviews on the site, each with the customer's OK, and never remove one for being negative (section 7)
 - [ ] Keep proof of your Encon Electronics training (section 14)
 - [ ] Call 811 at least two working days before digging a post hole or grinding a stump (section 14)
-- [ ] Have a Spanish speaker read the Spanish pages, then set `reviewed: true` (section 20)
-- [ ] Ask the lawyer about Civil Code 1632 before the booking form gets a Spanish version (section 20)
+- [ ] Have someone fluent read each language's pages (Spanish, Chinese, Tagalog, Vietnamese), then set `reviewed: true` for it (section 20)
+- [ ] Ask the lawyer about Civil Code 1632 before the booking form gets a translated version (section 20)
 - [ ] Check the city's hauling rules before every junk removal quote (section 14)
 - [ ] Ask your insurance agent whether gate, garage door, welding, stump and hauling work is covered (section 14)

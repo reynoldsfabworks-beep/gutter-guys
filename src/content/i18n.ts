@@ -1,0 +1,248 @@
+import type { Lang } from "@config/languages";
+import type { QuoteFormWords } from "./quoteForm";
+
+/**
+ * Everything a language's own pages say (/es, /zh, /tl, /vi). Each
+ * language fills in every key in src/content/<lang>/, and TypeScript stops
+ * the build if one is missing. Prices, the phone number and the email always
+ * come from config, never from these words.
+ *
+ * Words in {braces} are filled in from config: {name} the business name,
+ * {city} the home city, {min} an amount, and so on. Keep the braces as they
+ * are when translating.
+ */
+
+/** The pages every language has. */
+export type PageKey =
+  | "home"
+  | "services"
+  | "pricing"
+  | "contact"
+  | "quote"
+  | "quoteSent";
+
+export type PageCopy = {
+  /** For the browser tab and search results. */
+  title: string;
+  /** For search results: about 50 to 160 letters (25 to 80 in Chinese). */
+  description: string;
+  heading: string;
+  answer: string;
+};
+
+export type ConsentWords = {
+  heading: string;
+  body: string;
+  countedNow: string;
+  notCountedNow: string;
+  policy: string;
+  yes: string;
+  no: string;
+};
+
+export type Translation = {
+  lang: Lang;
+  pages: Record<PageKey, PageCopy>;
+  /** The small line above each page heading. */
+  eyebrow: string;
+  /** "Alameda County" → "Condado de Alameda". */
+  county: (name: string) => string;
+
+  ui: {
+    skipLink: string;
+    /** Read after the name on the logo link: "Gutter Guys, home page". */
+    homeLabel: string;
+    tagline: string;
+    menu: string;
+    mainNavLabel: string;
+    /** For links that open in a new tab, read by screen readers. */
+    newTab: string;
+    nav: { services: string; pricing: string; contact: string };
+    englishOnly: {
+      /** In the bar above the header. */
+      short: string;
+      /** The note on every page, before anyone calls. */
+      full: string;
+      /** About the text message being filled in in English. */
+      detail: string;
+    };
+    /** Under every page: the English page counts if the two differ. */
+    translationNote: string;
+    call: string;
+    /** Before the phone number: "Call". */
+    callUs: string;
+    text: string;
+    textPhotos: string;
+    seePrice: string;
+    seeMyPrice: string;
+    bookOnline: string;
+    getQuote: string;
+    sendPhotos: string;
+    /** After a link that opens an English page. */
+    inEnglish: string;
+    /** Before a starting price: "From". */
+    from: string;
+    /** In place of a price for jobs priced after seeing them. */
+    quoted: string;
+    /** Link to the English service page. */
+    moreInfo: string;
+    /** What the pre-filled English text message says, in this language. */
+    textBodyNote: string;
+    /** "Open 24 hours, 7 days a week". */
+    openAlways: string;
+    /** Label for the phone bar at the bottom of the screen. */
+    callBarLabel: string;
+    breadcrumbHome: string;
+    /** Heading over the list of other languages. */
+    otherLanguages: string;
+  };
+
+  footer: {
+    /** "Based in {city}, {state}. ..." with {radius} or without. */
+    based: string;
+    basedNoRadius: string;
+    /** Before the number: "Text". */
+    textAt: string;
+    pages: string;
+    english: string;
+    /** The English pages linked from the footer, in this language. */
+    englishLinks: { href: string; label: string }[];
+    findUs: string;
+    rights: string;
+    cookieSettings: string;
+  };
+
+  consent: ConsentWords;
+
+  /** The plain pages the quote endpoint shows when JavaScript is off. */
+  server: {
+    notSent: string;
+    fix: string;
+    back: string;
+    /** Between the back link and the phone number: "or call". */
+    or: string;
+    unavailable: string;
+  };
+
+  services: Record<string, { name: string; summary: string }>;
+  /** Headings for the service groups in config/services.ts. */
+  groups: Record<
+    "gutters" | "home" | "concrete" | "yard" | "lighting" | "repairs",
+    string
+  >;
+  offers: Record<string, { name: string; blurb: string }>;
+  quoteForm: QuoteFormWords;
+
+  home: {
+    servicesHeading: string;
+    servicesIntro: string;
+    allServices: string;
+    howHeading: string;
+    /** Three steps; {hours} is the arrival window. */
+    steps: { title: string; body: string }[];
+    whyHeading: string;
+    freeQuotes: string;
+    alwaysOpen: string;
+    whereHeading: string;
+    /** {city}, {state}, {counties}, and {radius} in `whereRadius`. */
+    where: string;
+    whereRadius: string;
+    noOffice: string;
+    allCities: string;
+    ctaHeading: string;
+    ctaBody: string;
+  };
+
+  servicesPage: { ctaHeading: string; ctaBody: string };
+
+  pricing: {
+    startingHeading: string;
+    startingIntroOnline: string;
+    startingIntroOffline: string;
+    startingLabel: string;
+    startingCaption: string;
+    colService: string;
+    colFrom: string;
+    colHow: string;
+    guardsHow: string;
+    /** {min} is the minimum. */
+    quotedMinHow: string;
+    quotedHow: string;
+    linksOpenBooking: string;
+    gutterHeading: string;
+    gutterIntroOnline: string;
+    gutterIntroOffline: string;
+    gutterLabel: string;
+    gutterCaption: string;
+    colHomeSize: string;
+    oneStory: string;
+    twoStories: string;
+    threeStories: string;
+    /** {n}, {a} and {b} are square feet. */
+    sizeUnder: string;
+    sizeOver: string;
+    sizeBetween: string;
+    /** {low} to {high}. */
+    range: string;
+    callForPrice: string;
+    /** {min} is the minimum job. */
+    minimumJob: string;
+    tripHeading: string;
+    /** {miles}, {city}, then `tripOnline` or `tripOffline`. */
+    tripIntro: string;
+    tripOnline: string;
+    tripOffline: string;
+    tripLabel: string;
+    /** {city}. */
+    tripCaption: string;
+    colDistance: string;
+    colFee: string;
+    /** {miles}, {a} and {b} are miles. */
+    zoneUpTo: string;
+    zoneBetween: string;
+    noFee: string;
+    ctaHeading: string;
+    ctaBody: string;
+  };
+
+  contact: {
+    heading: string;
+    legalName: string;
+    /** {legal} and {name}. */
+    operatingAs: string;
+    callOrText: string;
+    phone: string;
+    email: string;
+    hours: string;
+    where: string;
+    writeHeading: string;
+    /** {email} in the first; the second is for when there is no email. */
+    writeBody: string;
+    writeBodyNoEmail: string;
+    openForm: string;
+  };
+
+  quotePage: {
+    fasterHeading: string;
+    fasterBody: string;
+    fasterLink: string;
+    tipsHeading: string;
+    tips: string[];
+    talkHeading: string;
+    /** {name}; the second is for when texting is off. */
+    talkBody: string;
+    talkBodyNoText: string;
+  };
+
+  quoteSent: { servicesLink: string };
+};
+
+/** Fills {braces} in a sentence with plain text. */
+export function fill(
+  template: string,
+  values: Record<string, string | number>,
+): string {
+  return template.replace(/\{(\w+)\}/g, (m, k: string) =>
+    k in values ? String(values[k]) : m,
+  );
+}

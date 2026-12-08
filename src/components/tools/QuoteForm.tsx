@@ -237,7 +237,7 @@ export function QuoteForm({
           >
             <Keep>{business.phone.display}</Keep>
           </a>
-          .
+          {w.stop ?? "."}
         </p>
       </div>
     );
@@ -491,7 +491,8 @@ export function QuoteForm({
           >
             {w.privacy}
           </a>
-          {w.linkNote ? ` ${w.linkNote}` : null}.
+          {w.linkNote ? ` ${w.linkNote}` : null}
+          {w.stop ?? "."}
         </p>
         <FieldError
           id={`${fieldId("consent")}-error`}
@@ -530,7 +531,8 @@ export function QuoteForm({
           >
             {w.terms}
           </a>
-          {w.linkNote ? ` ${w.linkNote}` : null}.
+          {w.linkNote ? ` ${w.linkNote}` : null}
+          {w.stop ?? "."}
         </p>
       </div>
     </form>

@@ -4,11 +4,10 @@ The site works in other languages two ways.
 
 ## 1. Every language: the translate button
 
-Chinese (simplified and traditional, which covers Taiwanese and Cantonese
-readers), Vietnamese, Tagalog, Hindi, Korean, Arabic, French, Portuguese,
-Persian, Hebrew, Russian, Punjabi, Japanese, Khmer, Armenian and the rest
-read the English pages with the translate button built into their phone or
-browser (Chrome, Safari, Edge, Samsung Internet, the Google app).
+Hindi, Korean, Punjabi, Arabic, Persian, Russian, Japanese, French,
+Portuguese, Khmer, Armenian, Simplified Chinese and the rest read the
+English pages with the translate button built into their phone or browser
+(Chrome, Safari, Edge, Samsung Internet, the Google app).
 
 The business name, phone number, email address and prices are marked
 `translate="no"` (the `Keep` component in `src/components/ui/Keep.tsx`), so
@@ -17,78 +16,97 @@ words like "Chicos de la canaleta". When you add a new place on the site
 that shows the phone number, a price or the name, wrap it the same way:
 `<Keep>{business.phone.display}</Keep>`.
 
-## 2. Spanish: real pages in /es
+## 2. The four most spoken: real pages
 
-| Page | Spanish address | English page |
-| --- | --- | --- |
-| Home | `/es` | `/` |
-| Services | `/es/servicios` | `/services` |
-| Prices | `/es/precios` | `/pricing` |
-| Contact | `/es/contacto` | `/contact` |
+After English, the most spoken languages at home in the Bay Area are
+Spanish, Chinese, Tagalog and Vietnamese. Each has its own pages:
 
-Every English page has an **Español** link at the top, in the menu and in
-the footer. It opens the Spanish version of that page, or the Spanish home
-page when there is none. The Spanish pages have an **English** link the
-same way.
+| Page | Spanish | Chinese | Tagalog | Vietnamese | English page |
+| --- | --- | --- | --- | --- | --- |
+| Home | `/es` | `/zh` | `/tl` | `/vi` | `/` |
+| Services | `/es/servicios` | `/zh/services` | `/tl/services` | `/vi/services` | `/services` |
+| Prices | `/es/precios` | `/zh/pricing` | `/tl/pricing` | `/vi/pricing` | `/pricing` |
+| Contact | `/es/contacto` | `/zh/contact` | `/tl/contact` | `/vi/contact` | `/contact` |
+| Photo quote form | `/es/cotizacion` | `/zh/quote` | `/tl/quote` | `/vi/quote` | `/quote` |
+| Thank-you page | `/es/cotizacion/enviada` | `/zh/quote/sent` | `/tl/quote/sent` | `/vi/quote/sent` | `/quote/sent` |
 
-The photo quote form is in Spanish at `/es/cotizacion` (the "Pedir un
-precio" buttons go there). Its words are in `src/content/es/quoteForm.ts`.
-The request reaches you by email like any other, with a line saying it came
-from the Spanish page; the message may be in Spanish, so use your phone's
-translate button to read it. The form says you reply in English.
+The Chinese pages use **Traditional** characters (中文), which most Bay Area
+Chinese families read: Cantonese and Taiwanese speakers, and San
+Francisco's own city notices. Readers of Simplified characters can read
+them too, or use the translate button on the English pages.
 
-The booking form is still in English. On the Spanish pages its buttons say
-"(en inglés)". Booking agrees to the terms, which are in English only, so a
-Spanish booking page waits until the lawyer answers the question in
-`docs/LEGAL_REVIEW.md`, section 20. Once it is built at `/es/reservar`,
-`bookingForm: true` in `config/languages.ts` points every Spanish booking
-button to it.
+Every English page lists **Español · 中文 · Tagalog · Tiếng Việt** at the
+top (on their own line on a phone), in the menu and in the footer. Each
+link opens the same page in that language, or its home page when there is
+none. The translated pages link back to **English** the same way, and to
+the other languages in the menu and footer.
+
+The photo quote form works in every one of these languages. A request
+reaches you by email like any other, with a line saying which page it came
+from ("Sent from the Vietnamese page"). The message may be in that
+language, so use your phone's translate button to read it. The form says
+you reply in English.
+
+The booking form is in English for every language. Its buttons on the
+translated pages say "(in English)" in that language. Booking agrees to the
+terms, which are in English only, and California's Civil Code 1632 names
+exactly these four languages, so a translated booking page waits until the
+lawyer answers the question in `docs/LEGAL_REVIEW.md`, section 20.
 
 ### You speak English only, and the pages say so
 
-Every Spanish page says, near the top: "Hablamos inglés. Las llamadas, los
-mensajes de texto y las visitas son en inglés." (We speak English. Calls,
-texts and visits are in English.) The header says it too, and the build
-stops if a Spanish page leaves it out. The text message button on the
-Spanish pages fills in the message in English, so you can read it, and the
-page tells the customer what it says.
+Every translated page says, near the top, that you speak English and that
+calls, texts and visits are in English. The bar above the header says it
+too, and the build stops if a translated page leaves it out. The text
+message button on those pages fills in the message in English, so you can
+read it, and the page tells the customer what it says.
 
-### They stay out of Google until a Spanish speaker reads them
+### They stay out of Google until someone fluent reads them
 
-Claude wrote the Spanish on December 8, 2026. Nobody fluent has checked it
-yet. Until someone does:
+Claude wrote all four translations on December 8, 2026. Nobody fluent has
+checked them yet. Until someone does:
 
-- every Spanish page is `noindex`, so Google does not list it;
+- every translated page is `noindex`, so Google does not list it;
 - the sitemap and the English pages do not point to it;
 - the footer says that if anything differs, the English page is the one
   that counts.
 
-When a Spanish speaker you trust has read every Spanish page and you have
-fixed what reads wrong, set `reviewed: true` for `es` in
-`config/languages.ts`. Google can then list the pages, and each English
-page tells Google about its Spanish version (hreflang).
+When someone you trust who reads the language well has gone through every
+page in it and you have fixed what reads wrong, set `reviewed: true` for
+that language in `config/languages.ts`. Google can then list its pages,
+the sitemap includes them, and each English page tells Google about that
+version (hreflang). Each language is separate: Spanish can go live in
+Google while Vietnamese waits.
 
-### Where the Spanish words are
+### Where the words are
 
-| To change | File |
+Each language has a folder: `src/content/es/`, `zh/`, `tl/` and `vi/`.
+
+| To change | File in that folder |
 | --- | --- |
-| Menus, buttons, footer, the English-only note, the cookie panel | `src/content/es/ui.ts` |
-| Page titles, headings and opening answers, the three steps | `src/content/es/pages.ts` |
-| Service names and one-line summaries | `src/content/es/services.ts` |
-| Job names and descriptions on the prices page | `src/content/es/offers.ts` |
-| The re-clean promise, insurance and travel area, in Spanish | `es` near the bottom of `config/business.ts` |
+| Menus, buttons, footer, the English-only note, the cookie panel | `ui.ts` |
+| Page titles, headings and opening answers, the three steps, prices page wording | `pages.ts` |
+| Service names and one-line summaries | `services.ts` |
+| Job names and descriptions on the prices page | `offers.ts` |
+| The photo quote form | `quoteForm.ts` |
+| The re-clean promise, insurance and travel area | `local` near the bottom of `config/business.ts` |
 
-Prices, the phone number and the email are never typed in Spanish files:
+The pages themselves are shared by every language, in
+`src/components/intl/`, so a fix to the layout of one fixes all four.
+
+Prices, the phone number and the email are never typed in these files:
 they come from the same config as the English pages, so they always match.
 Change the re-clean promise, the insurance or the travel area in English,
-and the build fails until the Spanish line in `config/business.ts` says the
-same numbers. Add a service or a job, and the tests fail until it has a
-Spanish name.
+and the tests fail until every language's line in `config/business.ts`
+says the same numbers. Add a service or a job, and the tests fail until it
+has a name in all four languages.
 
 ## Adding another language later
 
-Copy what Spanish does: a `(xx)` folder in `src/app` with its own layout
-(`<html lang>`), a folder of words in `src/content/xx/`, an entry in
-`config/languages.ts`, and the same "we speak English" note. Right-to-left
-languages (Arabic, Persian, Hebrew) also need `dir="rtl"` on `<html>` and a
-check of every page in that direction. Ask Claude.
+Add an entry to `config/languages.ts`, copy one language's folder in
+`src/content/` and translate it, then copy that language's `(xx)` folder in
+`src/app` (a layout and six one-line page files) and change the language
+code in each. TypeScript stops the build until every word is there. Korean
+and Hindi would be the next most spoken. Right-to-left languages (Arabic,
+Persian, Hebrew) also need `dir="rtl"` on `<html>` and a check of every
+page in that direction. Ask Claude.

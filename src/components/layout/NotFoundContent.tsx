@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { MainActions } from "@/components/ui/buttons";
+import { langs, languages } from "@config/languages";
+import { pathFor } from "@/lib/i18n";
 import { mainNav } from "@/lib/nav";
 
 /** The 404 message, used by (site)/not-found.tsx and global-not-found.tsx. */
@@ -38,16 +40,23 @@ export function NotFoundContent() {
               </li>
             ))}
           </ul>
-          <p lang="es" className="mt-8 text-steel-light">
-            ¿Busca la página en español?{" "}
-            <Link
-              href="/es"
-              hrefLang="es"
-              className="font-semibold text-white underline decoration-sky decoration-2 underline-offset-4"
-            >
-              Ir a la página en español
-            </Link>
-          </p>
+          <ul
+            aria-label="Other languages"
+            className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-steel-light"
+          >
+            {langs.map((l) => (
+              <li key={l}>
+                <Link
+                  href={pathFor(l, "home")}
+                  lang={languages[l].htmlLang}
+                  hrefLang={languages[l].htmlLang}
+                  className="font-semibold text-white underline decoration-sky decoration-2 underline-offset-4"
+                >
+                  {languages[l].name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
         <BrandMark className="mx-auto hidden w-full max-w-[16rem] md:block" />
       </div>

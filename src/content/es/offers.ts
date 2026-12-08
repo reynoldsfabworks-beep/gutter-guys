@@ -1,13 +1,15 @@
+import type { Translation } from "@/content/i18n";
+
 /**
  * Spanish names and one-line descriptions for the jobs in config/offers.ts,
  * keyed by offer id. Prices always come from config/offers.ts, so they never
  * drift from the English pages. Every offer must have an entry here
- * (tests/spanish.test.ts checks).
+ * (tests/languages.test.ts checks).
  *
  * Draft translation, Dec 8, 2026. Not yet read by a Spanish speaker; see
  * docs/TRANSLATIONS.md.
  */
-export const ofertasEs: Record<string, { name: string; blurb: string }> = {
+export const offers: Translation["offers"] = {
   "gutter-cleaning": {
     name: "Limpieza de canaletas",
     blurb: "El precio depende del tamaño de su casa y de cuántos pisos tiene.",

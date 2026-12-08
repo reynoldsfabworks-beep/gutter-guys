@@ -1,6 +1,6 @@
 import { MAX_PHOTO_BYTES, MAX_PHOTOS, NOT_SURE } from "@/lib/quoteSchema";
 import type { QuoteFormWords } from "@/content/quoteForm";
-import { serviciosEs } from "./services";
+import { services } from "./services";
 
 /**
  * The photo quote form in Spanish, on /es/cotizacion. Same keys as the
@@ -9,7 +9,7 @@ import { serviciosEs } from "./services";
  * Draft translation, Dec 8, 2026. Not yet read by a Spanish speaker; see
  * docs/TRANSLATIONS.md.
  */
-export const quoteFormEs: QuoteFormWords = {
+export const quoteForm: QuoteFormWords = {
   messages: {
     name: "Escriba su nombre.",
     nameLong: "El nombre es demasiado largo.",
@@ -28,7 +28,7 @@ export const quoteFormEs: QuoteFormWords = {
   },
   serviceNames: {
     ...Object.fromEntries(
-      Object.entries(serviciosEs).map(([slug, s]) => [slug, s.name]),
+      Object.entries(services).map(([slug, s]) => [slug, s.name]),
     ),
     [NOT_SURE]: "Todavía no sé",
   },

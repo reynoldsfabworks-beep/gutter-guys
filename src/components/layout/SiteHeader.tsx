@@ -6,7 +6,7 @@ import { business } from "@config/business";
 import { ctaFor } from "@/lib/cta";
 import { isAlwaysOpen } from "@/lib/hours";
 import { mainNav } from "@/lib/nav";
-import { Language } from "./Language";
+import { LanguageItems, LanguageLine } from "./Language";
 import { MobileNav } from "./MobileNav";
 import { Keep } from "@/components/ui/Keep";
 
@@ -47,10 +47,15 @@ export function SiteHeader() {
             nav={nav}
             cta={ctaFor()}
             extra={
-              <Language
-                to="es"
-                className="block rounded-md px-3 py-3 text-lg font-semibold text-white no-underline hover:bg-navy-soft hover:text-sky"
-              />
+              <ul
+                aria-label="Other languages"
+                className="grid grid-cols-2 gap-1 border-t border-white/10 pt-2"
+              >
+                <LanguageItems
+                  current="en"
+                  className="block rounded-md px-3 py-3 text-lg font-semibold text-white no-underline hover:bg-navy-soft hover:text-sky"
+                />
+              </ul>
             }
           />
         </div>
@@ -60,8 +65,8 @@ export function SiteHeader() {
 }
 
 /**
- * A thin bar above the header with short facts from config and the link to
- * the Spanish pages. Longer facts only show on wider screens so it stays on
+ * A thin bar above the header with short facts from config and links to
+ * the translated pages. Longer facts only show on wider screens so it stays on
  * one line on a phone.
  */
 function InfoBar() {
@@ -94,11 +99,18 @@ function InfoBar() {
             )}
           </span>
         ))}
-        {parts.length > 0 ? <span aria-hidden="true"> · </span> : null}
-        <Language
-          to="es"
-          className="font-semibold text-white underline underline-offset-4 hover:text-sky"
-        />
+        {/* On a phone the languages get their own line. */}
+        <span className="block sm:inline">
+          {parts.length > 0 ? (
+            <span aria-hidden="true" className="hidden sm:inline">
+              {" · "}
+            </span>
+          ) : null}
+          <LanguageLine
+            current="en"
+            className="font-semibold text-white underline underline-offset-4 hover:text-sky"
+          />
+        </span>
       </p>
     </div>
   );

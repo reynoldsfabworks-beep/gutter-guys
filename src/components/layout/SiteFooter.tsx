@@ -10,7 +10,7 @@ import { CallLink } from "@/components/ui/CallLink";
 import { GoogleLinks } from "@/components/business/GoogleLinks";
 import { LicenseNotice } from "@/components/business/LicenseNotice";
 import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
-import { Language } from "@/components/layout/Language";
+import { LanguageItems } from "@/components/layout/Language";
 import { brandLine, pages } from "@/content/pages";
 import { countyPath } from "@/lib/areas";
 import { formatHours } from "@/lib/hours";
@@ -238,9 +238,7 @@ export async function SiteFooter() {
               <li>
                 <CookieSettingsButton className="text-steel-light underline-offset-4 hover:text-white hover:underline" />
               </li>
-              <li>
-                <Language to="es" className={linkClass} />
-              </li>
+              <LanguageItems current="en" className={linkClass} />
             </ul>
           </nav>
         </div>

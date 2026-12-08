@@ -38,6 +38,8 @@ export type QuoteFormWords = {
   privacyHref: string;
   /** Extra words after a link that opens an English page, if any. */
   linkNote?: string;
+  /** What ends a sentence: "." unless the language uses another mark. */
+  stop?: string;
   sending: string;
   send: string;
   termsBefore: string;

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { business } from "@config/business";
-import { languages } from "@config/languages";
+import { languages, type Lang } from "@config/languages";
 import { siteKeywords } from "@/content/keywords";
-import { englishPaths, spanishPaths, spanishReviewed } from "./i18n";
+import { languageAlternates } from "./i18n";
 import { absoluteUrl } from "./site";
 
 export type MetaInput = {
@@ -18,24 +18,17 @@ export type MetaInput = {
   /** Search phrases for this page; the site-wide list when left out. */
   keywords?: string[];
   /** The page's language. English when left out. */
-  lang?: "en" | "es";
+  lang?: "en" | Lang;
 };
 
-/**
- * hreflang links between an English page and its Spanish page. Only once a
- * Spanish speaker has read the Spanish pages; until then they are noindex
- * and nothing points search engines to them.
- */
+/** hreflang links, as full addresses, once a translation is reviewed. */
 function languageLinks(path: string): Record<string, string> | undefined {
-  if (!spanishReviewed()) return undefined;
-  const en = spanishPaths[path] ? path : englishPaths[path];
-  const es = spanishPaths[path] ?? (englishPaths[path] ? path : undefined);
-  if (!en || !es) return undefined;
-  return {
-    "en-US": absoluteUrl(en),
-    "es-US": absoluteUrl(es),
-    "x-default": absoluteUrl(en),
-  };
+  const links = languageAlternates(path);
+  return links
+    ? Object.fromEntries(
+        Object.entries(links).map(([k, v]) => [k, absoluteUrl(v)]),
+      )
+    : undefined;
 }
 
 /** Kept short so the page's own words and price fit in search results. */
@@ -86,20 +79,20 @@ export function fullTitle(
 export function pageMetadata(input: MetaInput): Metadata {
   const url = absoluteUrl(input.path);
   const title = fullTitle(input);
-  const spanish = input.lang === "es";
+  const lang = input.lang && input.lang !== "en" ? input.lang : undefined;
   const links = languageLinks(input.path);
-  // Spanish pages stay out of Google until a Spanish speaker has read them.
-  const noindex = input.noindex || (spanish && !spanishReviewed());
+  // Translated pages stay out of Google until someone fluent has read them.
+  const noindex = input.noindex || (lang && !languages[lang].reviewed);
   return {
     title: { absolute: title },
     description: input.description,
-    keywords: input.keywords ?? (spanish ? undefined : siteKeywords()),
+    keywords: input.keywords ?? (lang ? undefined : siteKeywords()),
     alternates: { canonical: url, ...(links ? { languages: links } : {}) },
     openGraph: {
       type: input.type ?? "website",
       url,
       siteName: business.name,
-      locale: spanish ? languages.es.ogLocale : "en_US",
+      locale: lang ? languages[lang].ogLocale : "en_US",
       title,
       description: input.description,
       ...(input.type === "article"

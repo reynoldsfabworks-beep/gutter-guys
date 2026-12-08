@@ -1,4 +1,6 @@
 import { business } from "@config/business";
+import { languages } from "@config/languages";
+import { sourceLang } from "./i18n";
 import { serviceOptions, type QuoteData } from "./quoteSchema";
 
 /** Quote requests from the business pages, by `source`. */
@@ -26,6 +28,7 @@ export function formatQuoteEmail(
   const service =
     serviceOptions.find((o) => o.value === d.service)?.label ?? d.service;
   const saved = d.source === "saved-price";
+  const lang = sourceLang(d.source);
   const kind = businessKinds[d.source];
   const text = [
     saved
@@ -41,10 +44,10 @@ export function formatQuoteEmail(
     `Service:  ${service}`,
     `Photos:   ${photoCount > 0 ? `${photoCount} attached` : "none"}`,
     `Consent:  agreed to be contacted about this request (${receivedAt.toISOString()})`,
-    ...(d.source.startsWith("es-")
+    ...(lang
       ? [
           "",
-          "Sent from the Spanish page. The message may be in Spanish (your phone's translate button can read it). The page tells them replies and calls are in English.",
+          `Sent from the ${languages[lang].englishName} page. The message may be in ${languages[lang].englishName} (your phone's translate button can read it). The page tells them replies and calls are in English.`,
         ]
       : []),
     "",

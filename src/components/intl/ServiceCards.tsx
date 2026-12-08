@@ -2,22 +2,23 @@ import Link from "next/link";
 import { enabledServices, handyman } from "@config/services";
 import { ArrowIcon, ServiceIcon } from "@/components/ui/icons";
 import { Keep } from "@/components/ui/Keep";
-import { serviciosEs } from "@/content/es/services";
-import { ui } from "@/content/es/ui";
-import { ctaEs } from "@/lib/ctaEs";
+import type { Translation } from "@/content/i18n";
+import { ctaIntl } from "@/lib/ctaIntl";
 import { jobsOnline } from "@/lib/cta";
 import { dollars } from "@/lib/jobPrice";
 import { startingPriceFor } from "@/lib/startingPrice";
 
 /**
- * One card per service, in Spanish, with its starting price from config and
- * a button to price it. `only` picks and orders the services. The English
- * service page is linked for more detail.
+ * One card per service, in the page's language, with its starting price
+ * from config and a button to price it. `only` picks and orders the
+ * services. The English service page is linked for more detail.
  */
-export function ServiceCardsEs({
+export function ServiceCards({
+  t,
   only,
   withHandyman = false,
 }: {
+  t: Translation;
   only?: string[];
   withHandyman?: boolean;
 }) {
@@ -45,10 +46,10 @@ export function ServiceCardsEs({
   return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {cards.map((c) => {
-        const es = serviciosEs[c.slug];
-        if (!es) return null;
+        const words = t.services[c.slug];
+        if (!words) return null;
         const from = startingPriceFor(c.slug);
-        const cta = ctaEs(c.slug);
+        const cta = ctaIntl(t, c.slug);
         const priced = jobsOnline() && cta.href.includes("offer=");
         return (
           <li
@@ -60,12 +61,12 @@ export function ServiceCardsEs({
               <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-sky text-navy">
                 <ServiceIcon name={c.icon} className="size-7" />
               </span>
-              <h3 className="font-display text-xl sm:mt-5">{es.name}</h3>
+              <h3 className="font-display text-xl sm:mt-5">{words.name}</h3>
             </div>
-            <p className="mt-2 text-steel">{es.summary}</p>
+            <p className="mt-2 text-steel">{words.summary}</p>
             {from !== null ? (
               <p className="mt-3 font-semibold">
-                {ui.from} <Keep>{dollars(from)}</Keep>
+                {t.ui.from} <Keep>{dollars(from)}</Keep>
               </p>
             ) : null}
             <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-5">
@@ -78,10 +79,10 @@ export function ServiceCardsEs({
                     : "inline-flex min-h-11 items-center gap-1 font-semibold text-navy underline"
                 }
               >
-                {priced ? ui.seeMyPrice : ui.getQuote}
-                <span className="sr-only">: {es.name.toLowerCase()}</span>
+                {priced ? t.ui.seeMyPrice : t.ui.getQuote}
+                <span className="sr-only">: {words.name.toLowerCase()}</span>
                 {cta.english ? (
-                  <span className="font-normal"> {ui.inEnglish}</span>
+                  <span className="font-normal"> {t.ui.inEnglish}</span>
                 ) : null}
                 <ArrowIcon className="size-4" />
               </Link>
@@ -90,8 +91,8 @@ export function ServiceCardsEs({
                 hrefLang="en"
                 className="inline-flex min-h-11 items-center font-semibold text-navy underline"
               >
-                Más información {ui.inEnglish}
-                <span className="sr-only">: {es.name.toLowerCase()}</span>
+                {t.ui.moreInfo} {t.ui.inEnglish}
+                <span className="sr-only">: {words.name.toLowerCase()}</span>
               </Link>
             </div>
           </li>

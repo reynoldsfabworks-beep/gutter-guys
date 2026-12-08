@@ -12,7 +12,7 @@ import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { withoutQuery } from "@/lib/analytics";
-import { ui } from "@/content/es/ui";
+import type { ConsentWords } from "@/content/i18n";
 import {
   countsVisit,
   onOpenConsentSettings,
@@ -21,17 +21,14 @@ import {
   subscribeConsent,
 } from "@/lib/consent";
 
-const words = {
-  en: {
-    heading: "Count your visit?",
-    body: "We use Vercel Web Analytics to see which pages help people. No cookies, no tracking across sites, and it never sees what you type.",
-    countedNow: " Right now your visits are counted.",
-    notCountedNow: " Right now your visits are not counted.",
-    policy: "Read the cookie policy",
-    yes: "Count my visit",
-    no: "Don\u2019t count my visit",
-  },
-  es: ui.consent,
+const english: ConsentWords = {
+  heading: "Count your visit?",
+  body: "We use Vercel Web Analytics to see which pages help people. No cookies, no tracking across sites, and it never sees what you type.",
+  countedNow: " Right now your visits are counted.",
+  notCountedNow: " Right now your visits are not counted.",
+  policy: "Read the cookie policy",
+  yes: "Count my visit",
+  no: "Don\u2019t count my visit",
 };
 
 /** "ssr" while prerendering and until the browser's stored choice has been read. */
@@ -45,13 +42,13 @@ const getServerSnapshot = () => "ssr" as const;
  */
 export function ConsentBanner({
   analytics,
-  lang = "en",
+  words = english,
 }: {
   analytics: boolean;
-  /** The page's language, for the panel's words. */
-  lang?: "en" | "es";
+  /** The panel's words in the page's language; English when left out. */
+  words?: ConsentWords;
 }) {
-  const t = words[lang];
+  const t = words;
   const state = useSyncExternalStore(
     subscribeConsent,
     readConsent,

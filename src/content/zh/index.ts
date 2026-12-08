@@ -1,0 +1,38 @@
+import type { Translation } from "@/content/i18n";
+import { offers } from "./offers";
+import {
+  contact,
+  county,
+  eyebrow,
+  home,
+  pages,
+  pricing,
+  quotePage,
+  quoteSent,
+  servicesPage,
+} from "./pages";
+import { quoteForm } from "./quoteForm";
+import { groups, services } from "./services";
+import { consent, footer, server, ui } from "./ui";
+
+/** Everything the Chinese pages say. Draft, Dec 8, 2026; see docs/TRANSLATIONS.md. */
+export const zh: Translation = {
+  lang: "zh",
+  pages,
+  eyebrow,
+  county,
+  ui,
+  footer,
+  consent,
+  server,
+  services,
+  groups,
+  offers,
+  quoteForm,
+  home,
+  servicesPage,
+  pricing,
+  contact,
+  quotePage,
+  quoteSent,
+};

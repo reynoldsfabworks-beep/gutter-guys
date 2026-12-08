@@ -8,13 +8,14 @@
  *    @context, and every node has an @type (top level or inside @graph)
  *  - the site-wide business entity (HomeAndConstructionBusiness) is present
  *  - exactly one <h1>
- *  - <html lang="en-US"> (lang="es-US" for the Spanish pages in /es), a
- *    <title>, a meta description and a canonical link
+ *  - <html lang="en-US"> (each translated folder's own lang, such as
+ *    "es-US" in /es, from config/languages.ts), a <title>, a meta
+ *    description and a canonical link
  *  - no unfinished placeholders ("[YOUR", "TODO", "lorem") in the visible HTML
  *  - the phone number shown matches config (one consistent NAP everywhere)
  *  - every <img> has an alt attribute (empty alt only for decorative images)
  *  - every link that opens a new tab says so to screen readers
- *  - every Spanish page says calls and visits are in English
+ *  - every translated page says calls and visits are in English
  *
  * On Vercel it only reports: Vercel's own build adapter packages the pages
  * itself, so they may not be in .next/server/app, and the check already ran
@@ -39,6 +40,33 @@ function stop(message) {
   process.exit(1);
 }
 const PHONE = "(510) 371-4872";
+
+/**
+ * The translated folders and their <html lang>, read from
+ * config/languages.ts so this script never falls out of step with it.
+ */
+const languagesSource = await readFile(
+  join(process.cwd(), "config/languages.ts"),
+  "utf8",
+);
+const htmlLangs = Object.fromEntries(
+  [
+    ...languagesSource.matchAll(/^  (\w+): \{[\s\S]*?htmlLang: "([^"]+)"/gm),
+  ].map((m) => [m[1], m[2]]),
+);
+if (Object.keys(htmlLangs).length === 0)
+  stop("check-html: could not read the languages in config/languages.ts.");
+
+/** How each language says "(opens in a new tab)", from its words file. */
+const newTabWords = ["new tab"];
+for (const code of Object.keys(htmlLangs)) {
+  const ui = await readFile(
+    join(process.cwd(), "src/content", code, "ui.ts"),
+    "utf8",
+  ).catch(() => "");
+  const words = ui.match(/newTab: "\(?([^")]+)\)?"/)?.[1];
+  if (words) newTabWords.push(words.replace(/^（|）$/g, ""));
+}
 
 async function htmlFiles(dir) {
   const out = [];
@@ -116,20 +144,28 @@ for (const file of files) {
   if (h1s !== 1)
     failures.push(`${name}: expected exactly one <h1>, found ${h1s}`);
 
-  const lang = /^es(\/|\.html$)/.test(name) ? "es-US" : "en-US";
+  const folder = name.split(/[/.]/)[0];
+  const lang = htmlLangs[folder] ?? "en-US";
   if (!new RegExp(`<html[^>]*lang="${lang}"`).test(html))
     failures.push(`${name}: <html lang="${lang}"> missing`);
   if (!/<title>[^<]{10,}<\/title>/.test(html))
     failures.push(`${name}: <title> missing or too short`);
-  if (!/<meta name="description" content="[^"]{50,}"/.test(html))
+  // Chinese says in 25 characters what takes 50 letters in English.
+  const minDescription = lang.startsWith("zh") ? 25 : 50;
+  if (
+    !new RegExp(
+      `<meta name="description" content="[^"]{${minDescription},}"`,
+    ).test(html)
+  )
     failures.push(`${name}: meta description missing or too short`);
   if (!/<link rel="canonical" href="[^"]+"/.test(html))
     failures.push(`${name}: canonical link missing`);
 
   const text = visibleText(html);
-  // The Spanish pages must say, before anyone calls, that we speak English.
-  if (lang === "es-US" && !text.includes("Hablamos inglés"))
-    failures.push(`${name}: Spanish page without the "Hablamos inglés" note`);
+  // The translated pages must say, before anyone calls, that we speak
+  // English (the EnglishOnly note marks itself with data-english-only).
+  if (lang !== "en-US" && !html.includes("data-english-only"))
+    failures.push(`${name}: translated page without the English-only note`);
   for (const banned of ["[YOUR", "TODO", "Lorem", "lorem ipsum"]) {
     if (text.includes(banned))
       failures.push(
@@ -146,7 +182,9 @@ for (const file of files) {
   for (const link of html.matchAll(
     /<a\b[^>]*target="_blank"[^>]*>([\s\S]*?)<\/a>/g,
   )) {
-    if (!/new tab|pestaña nueva/i.test(link[0]))
+    if (
+      !newTabWords.some((w) => link[0].toLowerCase().includes(w.toLowerCase()))
+    )
       failures.push(
         `${name}: new-tab link without a "new tab" note: ${link[0].slice(0, 80)}`,
       );

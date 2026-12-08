@@ -1,12 +1,18 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { toEnglish, toSpanish } from "@/lib/i18n";
+import { languages, type Lang } from "@config/languages";
+import { pathFor, switchTo } from "@/lib/i18n";
+
+const nameOf = (to: Lang | "en") =>
+  to === "en" ? "English" : languages[to].name;
+const tagOf = (to: Lang | "en") =>
+  to === "en" ? "en" : languages[to].htmlLang;
 
 /**
- * "Español" on the English pages and "English" on the Spanish ones. Opens
- * the same page in the other language when there is one, else its home
- * page. A plain link: the two languages have their own layouts, so the
+ * A link to the same page in another language ("English", "Español", "中文"
+ * and so on), or that language's home page when the page has no
+ * translation. A plain link: each language has its own layout, so the
  * browser loads the page fresh either way.
  */
 export function LanguageLink({
@@ -14,19 +20,18 @@ export function LanguageLink({
   className,
 }: {
   /** The language the link opens. */
-  to: "en" | "es";
+  to: Lang | "en";
   className?: string;
 }) {
   const path = usePathname();
-  const href = to === "es" ? toSpanish(path) : toEnglish(path);
   return (
     <a
-      href={href}
-      hrefLang={to === "es" ? "es" : "en"}
-      lang={to === "es" ? "es" : "en"}
+      href={switchTo(to, path)}
+      hrefLang={tagOf(to)}
+      lang={tagOf(to)}
       className={className}
     >
-      {to === "es" ? "Español" : "English"}
+      {nameOf(to)}
     </a>
   );
 }
@@ -36,17 +41,17 @@ export function LanguageHomeLink({
   to,
   className,
 }: {
-  to: "en" | "es";
+  to: Lang | "en";
   className?: string;
 }) {
   return (
     <a
-      href={to === "es" ? "/es" : "/"}
-      hrefLang={to === "es" ? "es" : "en"}
-      lang={to === "es" ? "es" : "en"}
+      href={to === "en" ? "/" : pathFor(to, "home")}
+      hrefLang={tagOf(to)}
+      lang={tagOf(to)}
       className={className}
     >
-      {to === "es" ? "Español" : "English"}
+      {nameOf(to)}
     </a>
   );
 }
