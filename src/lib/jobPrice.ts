@@ -8,6 +8,7 @@ import {
   type Plan,
   type Stories,
 } from "@config/offers";
+import { localMonthDay } from "./localDates";
 import { zipZone } from "./zipZones";
 
 /**
@@ -172,11 +173,7 @@ export function seasonText(
   if (!offer.season) return null;
   const monthDay = (md: string) =>
     lang
-      ? new Date(`2026-${md}T12:00:00Z`).toLocaleDateString(lang.locale, {
-          month: "long",
-          day: "numeric",
-          timeZone: "UTC",
-        })
+      ? localMonthDay(`2026-${md}`, lang.locale)
       : `${MONTH_NAMES[Number(md.slice(0, 2)) - 1]} ${Number(md.slice(3))}`;
   return say((lang?.words ?? quoteWordsEn).season, {
     from: monthDay(offer.season.from),

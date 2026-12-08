@@ -1,7 +1,8 @@
 import { connection } from "next/server";
 import { bookingDeps, clientIp, json, storeFailure } from "@/lib/bookingApi";
 import { createRateLimiter } from "@/lib/rateLimit";
-import { isLang, languages } from "@config/languages";
+import { isLang } from "@config/languages";
+import { translations } from "@/content/translations";
 import { jobsDoneBy } from "@config/offers";
 import { listOpenSlots } from "@/lib/visits";
 
@@ -11,7 +12,7 @@ const limiter = createRateLimiter({ limit: 60, windowMs: 10 * 60 * 1000 });
  * GET /api/booking/slots : open arrival windows for a free quote visit.
  * ?minutes=N (15 to 600, in steps of 15): windows that fit a job that long.
  * ?zip=NNNNN: marks days we already work in that ZIP code as `nearby`.
- * ?lang=es (or zh, tl, vi): days and windows in that language.
+ * ?lang=es (or zh, tl, vi, hi, pa, ar): days and windows in that language.
  */
 export async function GET(request: Request) {
   // Always per request: open times change as the calendar fills.
@@ -44,7 +45,9 @@ export async function GET(request: Request) {
     return json({ ok: false, error: "invalid" }, 400);
 
   const lang = new URL(request.url).searchParams.get("lang") ?? "";
-  const locale = isLang(lang) ? languages[lang].htmlLang : undefined;
+  const locale = isLang(lang)
+    ? translations[lang].bookingForm.locale
+    : undefined;
 
   try {
     return json({

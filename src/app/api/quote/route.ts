@@ -7,7 +7,7 @@ import {
   quoteSchema,
   translateQuoteMessage,
 } from "@/lib/quoteSchema";
-import { languages, type Lang } from "@config/languages";
+import { dirOf, languages, type Lang } from "@config/languages";
 import { translations } from "@/content/translations";
 import { pathFor, sourceLang } from "@/lib/i18n";
 import { createRateLimiter } from "@/lib/rateLimit";
@@ -26,6 +26,8 @@ const escapeHtml = (s: string) =>
 /** Words for the no-JavaScript pages, in the form's language. */
 type PageWords = {
   lang: string;
+  /** "rtl" for Arabic. */
+  dir: "ltr" | "rtl";
   notSent: string;
   fix: string;
   back: string;
@@ -39,6 +41,7 @@ type PageWords = {
 
 const english: PageWords = {
   lang: "en-US",
+  dir: "ltr",
   notSent: "Your request was not sent",
   fix: "Some details need fixing",
   back: "Back to the quote form",
@@ -54,6 +57,7 @@ function wordsIn(lang: Lang): PageWords {
   const t = translations[lang];
   return {
     lang: languages[lang].htmlLang,
+    dir: dirOf(lang),
     ...t.server,
     backHref: pathFor(lang, "quote"),
     sent: pathFor(lang, "quoteSent"),
@@ -70,7 +74,7 @@ const wordsFor = (source: string): PageWords => {
 
 /** Minimal page for browsers without JavaScript (the form posted directly here). */
 function htmlPage(status: number, title: string, lines: string[], w: PageWords = english): Response {
-  const body = `<!doctype html><html lang="${w.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${escapeHtml(
+  const body = `<!doctype html><html lang="${w.lang}" dir="${w.dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${escapeHtml(
     title,
   )} | ${escapeHtml(business.name)}</title><style>body{font-family:Arial,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1rem;color:#102A48;line-height:1.6}a{color:#102A48;font-weight:bold}</style></head><body><h1>${escapeHtml(
     title,

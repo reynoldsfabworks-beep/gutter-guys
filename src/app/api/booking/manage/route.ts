@@ -41,7 +41,7 @@ export async function POST(request: Request) {
       const r = await cancelByToken(deps, token);
       return json(r, r.ok ? 200 : r.error === "too_late" ? 409 : 404);
     }
-    // A translated cancel page sends its language ("es", "zh", "tl", "vi").
+    // A translated cancel page sends its language ("es", "zh", "ar" and so on).
     const lang =
       typeof body.lang === "string" && isLang(body.lang)
         ? body.lang

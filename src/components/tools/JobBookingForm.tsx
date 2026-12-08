@@ -966,7 +966,7 @@ export function JobBookingForm({
                           </span>
                         </label>
                         {x.per && n > 0 ? (
-                          <div className="mt-3 pl-8">
+                          <div className="mt-3 ps-8">
                             <label
                               htmlFor={fieldId(`extra-${x.id}`)}
                               className="text-sm font-semibold"
@@ -1385,7 +1385,7 @@ export function JobBookingForm({
           {/* Honeypot: hidden from people and screen readers; bots fill it in. */}
           <div
             aria-hidden="true"
-            className="absolute -left-[9999px] h-px w-px overflow-hidden"
+            className="absolute -top-[9999px] h-px w-px overflow-hidden"
           >
             <label htmlFor={fieldId("company")}>{f.honeypot}</label>
             <input
@@ -1626,7 +1626,7 @@ function PriceBox({
         {quote.lines.map((l) => (
           <div key={l.label} className="contents">
             <dt>{l.label}</dt>
-            <dd className="text-right">
+            <dd className="text-end">
               <Keep>{dollars(l.amount)}</Keep>
             </dd>
           </div>
@@ -1634,7 +1634,7 @@ function PriceBox({
         {zipKnown ? (
           <div className="contents">
             <dt>{p.tripFee}</dt>
-            <dd className="text-right">
+            <dd className="text-end">
               <Keep>{dollars(quote.tripFee)}</Keep>
             </dd>
           </div>
@@ -1642,7 +1642,7 @@ function PriceBox({
         {deal ? (
           <div className="contents font-semibold">
             <dt>{promoSavingLabel(deal.deal.headline, w)}</dt>
-            <dd className="text-right">
+            <dd className="text-end">
               <Keep>{dollars(-deal.amount)}</Keep>
             </dd>
           </div>
@@ -1652,7 +1652,7 @@ function PriceBox({
             {quote.plan ? (deal ? p.firstVisit : p.eachVisit) : p.total}
             {zipKnown ? "" : p.beforeTrip}
           </dt>
-          <dd className="mt-2 border-t border-line pt-2 text-right">
+          <dd className="mt-2 border-t border-line pt-2 text-end">
             <Keep>{dollars(quote.total - (deal?.amount ?? 0))}</Keep>
           </dd>
         </div>
@@ -1778,7 +1778,10 @@ function BookedPanel({
           })}
         </dd>
         <dt className="font-semibold">{k.where}</dt>
-        <dd>{booked.address}</dd>
+        {/* <bdi>: the street address keeps its own direction on the Arabic page. */}
+        <dd>
+          <bdi>{booked.address}</bdi>
+        </dd>
         <dt className="font-semibold">{k.price}</dt>
         <dd>
           <Keep>{dollars(booked.job.total)}</Keep>

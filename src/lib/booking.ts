@@ -1,4 +1,5 @@
 import type { Booking, DayOfWeek } from "@config/business";
+import { localDay, localMonth } from "./localDates";
 
 /**
  * Quote visit scheduling with no I/O, so the browser, the server and the
@@ -132,11 +133,7 @@ export function addMonths(date: string, months: number): string {
 
 /** "December 2027" */
 export function formatMonth(date: string, locale = "en-US"): string {
-  return new Date(`${date}T12:00:00Z`).toLocaleDateString(locale, {
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
+  return localMonth(date, locale);
 }
 
 const SLOT_ID = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})$/;
@@ -300,12 +297,7 @@ export function formatWindow(
 
 /** "Thursday, December 10" */
 export function formatDay(date: string, locale = "en-US"): string {
-  return new Date(`${date}T12:00:00Z`).toLocaleDateString(locale, {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  });
+  return localDay(date, locale);
 }
 
 /** Groups slots by local date, in order. */

@@ -14,7 +14,7 @@ import type { QuoteMessageKey } from "@/lib/quoteSchema";
  * Plain strings only, so the words can be handed to the browser.
  */
 export type BookingWords = {
-  /** For dates and times: "en-US", "es-US", "zh-Hant", "tl", "vi". */
+  /** For dates and times: "en-US", "es-US", "zh-Hant", "hi-IN", "ar-u-nu-latn" and so on. */
   locale: string;
   required: string;
   optional: string;

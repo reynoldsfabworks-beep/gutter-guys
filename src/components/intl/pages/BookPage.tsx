@@ -146,7 +146,7 @@ export async function BookPage({ t }: { t: Translation }) {
                     {w.termsHeading}
                   </h2>
                   <p className="mt-3 text-steel">{w.termsIntro}</p>
-                  <ul className="mt-4 grid list-disc gap-2 pl-5">
+                  <ul className="mt-4 grid list-disc gap-2 ps-5">
                     {terms.map((s) => (
                       <li key={s}>{s}</li>
                     ))}

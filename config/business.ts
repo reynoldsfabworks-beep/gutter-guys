@@ -449,7 +449,7 @@ export const business: Business = {
   notLicensedDisclosure: false,
 
   // The facts above in the other languages (Dec 8, 2026), for the pages in
-  // /es, /zh, /tl and /vi. Same promise, same numbers; drafts until someone
+  // /es, /zh, /tl, /vi, /hi, /pa and /ar. Same promise, same numbers; drafts until someone
   // fluent reads them (see docs/TRANSLATIONS.md). Change these with the
   // English lines.
   local: {
@@ -503,6 +503,47 @@ export const business: Business = {
         short: "Sót chỗ nào? Chúng tôi quay lại",
         detail:
           "Nếu chúng tôi làm sót chỗ nào, xin báo cho chúng tôi trong vòng 30 ngày sau khi làm sạch, chúng tôi sẽ quay lại làm sạch lại miễn phí.",
+      },
+    },
+    hi: {
+      travelRadius: "Newark से लगभग 2½ घंटे की ड्राइव तक",
+      insurance: {
+        short: "सामान्य देयता बीमा, हर घटना पर $1M",
+        detail:
+          "हमारे पास सामान्य देयता बीमा है: हर घटना पर $1,000,000 और हर साल कुल $2,000,000। अगर आप बीमा प्रमाणपत्र की कॉपी चाहते हैं, तो हमसे माँगें।",
+      },
+      guarantee: {
+        short: "कुछ छूट गया? हम वापस आएँगे",
+        detail:
+          "अगर हमसे कुछ छूट जाए, तो सफ़ाई के 30 दिनों के अंदर हमें बताएँ, और हम बिना किसी अतिरिक्त शुल्क के वापस आकर उसे साफ़ करेंगे।",
+      },
+    },
+    pa: {
+      travelRadius: "Newark ਤੋਂ ਲਗਭਗ 2½ ਘੰਟਿਆਂ ਦੀ ਡਰਾਈਵ ਤੱਕ",
+      insurance: {
+        short: "ਆਮ ਦੇਣਦਾਰੀ ਬੀਮਾ, ਹਰ ਘਟਨਾ 'ਤੇ $1M",
+        detail:
+          "ਸਾਡੇ ਕੋਲ ਆਮ ਦੇਣਦਾਰੀ ਬੀਮਾ ਹੈ: ਹਰ ਘਟਨਾ 'ਤੇ $1,000,000 ਅਤੇ ਹਰ ਸਾਲ ਕੁੱਲ $2,000,000। ਜੇ ਤੁਸੀਂ ਬੀਮੇ ਦੇ ਸਰਟੀਫ਼ਿਕੇਟ ਦੀ ਕਾਪੀ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਸਾਥੋਂ ਮੰਗੋ।",
+      },
+      guarantee: {
+        short: "ਕੁਝ ਰਹਿ ਗਿਆ? ਅਸੀਂ ਵਾਪਸ ਆਵਾਂਗੇ",
+        detail:
+          "ਜੇ ਸਾਡੇ ਤੋਂ ਕੁਝ ਰਹਿ ਜਾਵੇ, ਤਾਂ ਸਫ਼ਾਈ ਤੋਂ 30 ਦਿਨਾਂ ਦੇ ਅੰਦਰ ਸਾਨੂੰ ਦੱਸੋ, ਅਤੇ ਅਸੀਂ ਬਿਨਾਂ ਕਿਸੇ ਵਾਧੂ ਖਰਚੇ ਦੇ ਵਾਪਸ ਆ ਕੇ ਉਸ ਨੂੰ ਸਾਫ਼ ਕਰਾਂਗੇ।",
+      },
+    },
+    ar: {
+      travelRadius: "الواقعة على بُعد نحو 2½ ساعة بالسيارة من Newark",
+      insurance: {
+        // \u2066 and \u2069 keep each dollar amount left to right inside the
+        // Arabic sentence, so "$1M" does not show as "1M$". They are invisible.
+        short: "تأمين مسؤولية عامة، \u2066$1M\u2069 لكل حادث",
+        detail:
+          "لدينا تأمين مسؤولية عامة: \u2066$1,000,000\u2069 لكل حادث و\u2066$2,000,000\u2069 إجمالًا في السنة. اطلب منا نسخة من شهادة التأمين إن أردت.",
+      },
+      guarantee: {
+        short: "فاتنا شيء؟ نعود إليه",
+        detail:
+          "إذا فاتنا شيء، أخبرنا خلال 30 يومًا من التنظيف، ونعود لتنظيفه دون أي تكلفة إضافية.",
       },
     },
   },

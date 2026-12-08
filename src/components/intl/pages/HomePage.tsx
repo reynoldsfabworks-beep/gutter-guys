@@ -41,9 +41,9 @@ export function HomePage({ t }: { t: Translation }) {
           >
             <span className="text-sky">
               <Keep>{business.name}</Keep>
-              {t.lang === "zh" ? "：" : ","}
+              {t.lang === "zh" ? "：" : t.lang === "ar" ? "،" : ","}
             </span>
-            {/* Chinese puts no space after its colon. */}
+            {/* Chinese puts no space after its colon; Arabic has its own comma. */}
             {t.lang === "zh" ? "" : " "}
             {copy.heading}
           </h1>

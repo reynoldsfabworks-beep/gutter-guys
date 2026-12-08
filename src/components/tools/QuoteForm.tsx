@@ -447,7 +447,7 @@ export function QuoteForm({
             multiple
             aria-invalid={errors.photos ? true : undefined}
             aria-describedby={describedBy("photos", true)}
-            className="mt-2 block w-full rounded-lg border-2 border-dashed border-line bg-off-white px-3 py-3 text-base file:mr-3 file:min-h-10 file:rounded-md file:border-0 file:bg-navy file:px-4 file:font-semibold file:text-white"
+            className="mt-2 block w-full rounded-lg border-2 border-dashed border-line bg-off-white px-3 py-3 text-base file:me-3 file:min-h-10 file:rounded-md file:border-0 file:bg-navy file:px-4 file:font-semibold file:text-white"
           />
           <p
             id={`${fieldId("photos")}-hint`}
@@ -481,7 +481,7 @@ export function QuoteForm({
         </div>
         <p
           id={`${fieldId("consent")}-hint`}
-          className="mt-1 pl-9 text-sm text-steel"
+          className="mt-1 ps-9 text-sm text-steel"
         >
           {w.consentHint}{" "}
           <a
@@ -503,7 +503,7 @@ export function QuoteForm({
       {/* Honeypot: hidden from people and screen readers; bots fill it in. */}
       <div
         aria-hidden="true"
-        className="absolute -left-[9999px] h-px w-px overflow-hidden"
+        className="absolute -top-[9999px] h-px w-px overflow-hidden"
       >
         <label htmlFor={fieldId("company")}>Company (leave this empty)</label>
         <input

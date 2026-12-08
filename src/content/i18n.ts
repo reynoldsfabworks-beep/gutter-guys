@@ -4,7 +4,7 @@ import type { BookingWords } from "./bookingForm";
 import type { QuoteFormWords } from "./quoteForm";
 
 /**
- * Everything a language's own pages say (/es, /zh, /tl, /vi). Each
+ * Everything a language's own pages say (/es, /zh, /tl, /vi, /hi, /pa, /ar). Each
  * language fills in every key in src/content/<lang>/, and TypeScript stops
  * the build if one is missing. Prices, the phone number and the email always
  * come from config, never from these words.

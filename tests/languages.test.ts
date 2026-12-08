@@ -39,6 +39,9 @@ const inEnglish: Record<Lang, RegExp> = {
   zh: /英語/,
   tl: /English/,
   vi: /tiếng Anh/,
+  hi: /अंग्रेज/,
+  pa: /ਅੰਗਰੇਜ/,
+  ar: /الإنجليزي/,
 };
 
 /** Every string in a translation, by its key path ("pricing.range"). */

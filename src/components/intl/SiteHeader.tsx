@@ -24,6 +24,7 @@ export function SiteHeader({ t }: { t: Translation }) {
           tone="dark"
           href={pathFor(t.lang, "home")}
           label={t.ui.homeLabel}
+          comma={t.lang === "zh" ? "，" : t.lang === "ar" ? "، " : ", "}
           taglineText={t.ui.tagline}
         />
 

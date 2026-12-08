@@ -69,6 +69,7 @@ export function Logo({
   className = "",
   href = "/",
   label = "home page",
+  comma = ", ",
   taglineText,
 }: {
   tone?: Tone;
@@ -77,6 +78,8 @@ export function Logo({
   href?: string;
   /** Read after the name by screen readers, e.g. "página de inicio". */
   label?: string;
+  /** Between the name and the label: "，" in Chinese, "، " in Arabic. */
+  comma?: string;
   taglineText?: string;
 }) {
   const file =
@@ -107,7 +110,9 @@ export function Logo({
         </span>
       )}
       <span className="sr-only">
-        <Keep>{business.name}</Keep>, {label}
+        <Keep>{business.name}</Keep>
+        {comma}
+        {label}
       </span>
     </Link>
   );

@@ -4,9 +4,8 @@ The site works in other languages two ways.
 
 ## 1. Every language: the translate button
 
-Hindi, Korean, Punjabi, Arabic, Persian, Russian, Japanese, French,
-Portuguese, Khmer, Armenian, Simplified Chinese and the rest read the
-English pages with the translate button built into their phone or browser
+Korean, Persian, Russian, Japanese, French, Portuguese, Khmer, Armenian,
+Simplified Chinese and the rest read the English pages with the translate button built into their phone or browser
 (Chrome, Safari, Edge, Samsung Internet, the Google app).
 
 The business name, phone number, email address and prices are marked
@@ -16,20 +15,36 @@ words like "Chicos de la canaleta". When you add a new place on the site
 that shows the phone number, a price or the name, wrap it the same way:
 `<Keep>{business.phone.display}</Keep>`.
 
-## 2. The four most spoken: real pages
+## 2. Seven languages with real pages
 
 After English, the most spoken languages at home in the Bay Area are
-Spanish, Chinese, Tagalog and Vietnamese. Each has its own pages:
+Spanish, Chinese, Tagalog and Vietnamese. On December 8, 2026 you also
+asked for Hindi, Punjabi and Arabic. Each of the seven has its own pages,
+under its own folder:
 
-| Page | Spanish | Chinese | Tagalog | Vietnamese | English page |
-| --- | --- | --- | --- | --- | --- |
-| Home | `/es` | `/zh` | `/tl` | `/vi` | `/` |
-| Services | `/es/servicios` | `/zh/services` | `/tl/services` | `/vi/services` | `/services` |
-| Each service (21) | `/es/servicios/gutter-cleaning` | `/zh/services/gutter-cleaning` | `/tl/services/gutter-cleaning` | `/vi/services/gutter-cleaning` | `/services/gutter-cleaning` |
-| Prices | `/es/precios` | `/zh/pricing` | `/tl/pricing` | `/vi/pricing` | `/pricing` |
-| Contact | `/es/contacto` | `/zh/contact` | `/tl/contact` | `/vi/contact` | `/contact` |
-| Photo quote form | `/es/cotizacion` | `/zh/quote` | `/tl/quote` | `/vi/quote` | `/quote` |
-| Thank-you page | `/es/cotizacion/enviada` | `/zh/quote/sent` | `/tl/quote/sent` | `/vi/quote/sent` | `/quote/sent` |
+| Language | Folder | Shown as |
+| --- | --- | --- |
+| Spanish | `/es` | Español |
+| Chinese (Traditional) | `/zh` | 中文 |
+| Tagalog | `/tl` | Tagalog |
+| Vietnamese | `/vi` | Tiếng Việt |
+| Hindi | `/hi` | हिन्दी |
+| Punjabi (Gurmukhi) | `/pa` | ਪੰਜਾਬੀ |
+| Arabic | `/ar` | العربية |
+
+Every language has the same pages. Spanish came first, so its addresses
+are in Spanish; the others use the English page names:
+
+| Page | Spanish | Every other language (Chinese shown) | English page |
+| --- | --- | --- | --- |
+| Home | `/es` | `/zh` | `/` |
+| Services | `/es/servicios` | `/zh/services` | `/services` |
+| Each service (21) | `/es/servicios/gutter-cleaning` | `/zh/services/gutter-cleaning` | `/services/gutter-cleaning` |
+| Prices | `/es/precios` | `/zh/pricing` | `/pricing` |
+| Contact | `/es/contacto` | `/zh/contact` | `/contact` |
+| Photo quote form | `/es/cotizacion` | `/zh/quote` | `/quote` |
+| Thank-you page | `/es/cotizacion/enviada` | `/zh/quote/sent` | `/quote/sent` |
+| Booking form | `/es/reservar` | `/zh/book` | `/book` |
 
 Each service page says what the service is, what it includes and leaves
 out, and its price, and links to the longer English page for the steps and
@@ -41,8 +56,15 @@ Chinese families read: Cantonese and Taiwanese speakers, and San
 Francisco's own city notices. Readers of Simplified characters can read
 them too, or use the translate button on the English pages.
 
-Every English page lists **Español · 中文 · Tagalog · Tiếng Việt** at the
-top (on their own line on a phone), in the menu and in the footer. Each
+The Punjabi pages use **Gurmukhi** letters (ਪੰਜਾਬੀ), which Punjabi readers
+from India, most of the Bay Area's Punjabi speakers, read. The Arabic pages
+are Modern Standard Arabic and run **right to left**; the name, phone
+number, email and prices still read left to right inside them. Dates on
+the Arabic pages use the same digits as the prices (1, 2, 3).
+
+Every English page lists **Español · 中文 · Tagalog · Tiếng Việt · हिन्दी ·
+ਪੰਜਾਬੀ · العربية** at the top (on their own line on a phone), in the menu
+and in the footer. Each
 link opens the same page in that language, or its home page when there is
 none. The translated pages link back to **English** the same way, and to
 the other languages in the menu and footer.
@@ -55,8 +77,8 @@ you reply in English.
 
 The booking form works in every one of these languages too, since
 December 8, 2026, when you said the lawyer said it is OK (see
-`docs/LEGAL_REVIEW.md`, section 20). It lives at `/es/reservar`,
-`/zh/book`, `/tl/book` and `/vi/book`:
+`docs/LEGAL_REVIEW.md`, section 20). Hindi, Punjabi and Arabic got it the
+same day. It lives at `/es/reservar`, `/zh/book`, `/hi/book` and so on:
 
 - the form, the price box, the save-my-price box and the "you are booked"
   screen are in the language, with the same prices as the English form
@@ -85,9 +107,10 @@ read it, and the page tells the customer what it says.
 
 ### They are in Google, though nobody fluent has read them yet
 
-Claude wrote all four translations on December 8, 2026. The same day you
-said "just post them", so all four are listed (`listed: true` in
-`config/languages.ts`):
+Claude wrote all seven translations on December 8, 2026. The same day you
+said "just post them", so all of them are listed (`listed: true` in
+`config/languages.ts`). Hindi, Punjabi and Arabic were listed the same way
+when you asked for them:
 
 - Google can list every translated page (except the thank-you pages);
 - the sitemap includes them;
@@ -105,7 +128,8 @@ set `listed: false` for it.
 
 ### Where the words are
 
-Each language has a folder: `src/content/es/`, `zh/`, `tl/` and `vi/`.
+Each language has a folder: `src/content/es/`, `zh/`, `tl/`, `vi/`, `hi/`,
+`pa/` and `ar/`.
 
 | To change | File in that folder |
 | --- | --- |
@@ -120,23 +144,33 @@ Each language has a folder: `src/content/es/`, `zh/`, `tl/` and `vi/`.
 | The re-clean promise, insurance and travel area | `local` near the bottom of `config/business.ts` |
 
 The pages themselves are shared by every language, in
-`src/components/intl/`, so a fix to the layout of one fixes all four.
+`src/components/intl/`, so a fix to the layout of one fixes them all.
 
 Prices, the phone number and the email are never typed in these files:
 they come from the same config as the English pages, so they always match.
 Change the re-clean promise, the insurance or the travel area in English,
 and the tests fail until every language's line in `config/business.ts`
 says the same numbers. Add a service or a job, and the tests fail until it
-has a name in all four languages. A service with an English page also
-needs its page words in all four (`serviceDetails.ts`), with as many
+has a name in every language. A service with an English page also needs
+its page words in every language (`serviceDetails.ts`), with as many
 "included" and "not included" lines as the English page.
+
+### Letters and fonts
+
+Hindi, Punjabi and Arabic letters are not in the site's two fonts, so
+those pages also load Noto Sans Devanagari, Noto Sans Gurmukhi or Noto
+Sans Arabic (`src/lib/fonts.ts`). Chrome has no Punjabi month and day
+names built in, so the Punjabi pages spell dates out themselves
+(`src/lib/localDates.ts`).
 
 ## Adding another language later
 
 Add an entry to `config/languages.ts`, copy one language's folder in
 `src/content/` and translate it, then copy that language's `(xx)` folder in
-`src/app` (a layout and six one-line page files) and change the language
-code in each. TypeScript stops the build until every word is there. Korean
-and Hindi would be the next most spoken. Right-to-left languages (Arabic,
-Persian, Hebrew) also need `dir="rtl"` on `<html>` and a check of every
-page in that direction. Ask Claude.
+`src/app` (a layout and the one-line page files) and change the language
+code in each. TypeScript stops the build until every word is there, and
+the tests stop it until the travel area, insurance and re-clean promise
+lines in `config/business.ts` say the same numbers. Korean would be the
+next most spoken. Another right-to-left language (Persian, Hebrew) copies
+the Arabic layout (`dir: "rtl"`); a new alphabet also needs its font in
+`src/lib/fonts.ts`. Ask Claude.

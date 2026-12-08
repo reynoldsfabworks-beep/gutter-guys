@@ -92,14 +92,14 @@ export function PricingPage({ t }: { t: Translation }) {
             aria-label={w.startingLabel}
             tabIndex={0}
           >
-            <table className="w-full text-left">
+            <table className="w-full text-start">
               <caption className="sr-only">{w.startingCaption}</caption>
               <thead>
                 <tr className="border-b-2 border-navy">
-                  <th scope="col" className="py-3 pr-4">
+                  <th scope="col" className="py-3 pe-4">
                     {w.colService}
                   </th>
-                  <th scope="col" className="py-3 pr-4">
+                  <th scope="col" className="py-3 pe-4">
                     {w.colFrom}
                   </th>
                   <th scope="col" className="py-3">
@@ -112,7 +112,7 @@ export function PricingPage({ t }: { t: Translation }) {
                   const link = bookHref(o.id);
                   return (
                     <tr key={o.id} className="border-b border-line">
-                      <th scope="row" className="py-3 pr-4 font-semibold">
+                      <th scope="row" className="py-3 pe-4 font-semibold">
                         <Link
                           href={link.href}
                           hrefLang={link.english ? "en" : undefined}
@@ -121,7 +121,7 @@ export function PricingPage({ t }: { t: Translation }) {
                           {t.offers[o.id].name}
                         </Link>
                       </th>
-                      <td className="py-3 pr-4 font-display text-lg whitespace-nowrap">
+                      <td className="py-3 pe-4 font-display text-lg whitespace-nowrap">
                         <Keep>{dollars(fromPrice(o))}</Keep>
                       </td>
                       <td className="py-3">{t.offers[o.id].blurb}</td>
@@ -131,10 +131,10 @@ export function PricingPage({ t }: { t: Translation }) {
                 {guardsFrom !== null &&
                 t.services["gutter-guard-installation"] ? (
                   <tr className="border-b border-line">
-                    <th scope="row" className="py-3 pr-4 font-semibold">
+                    <th scope="row" className="py-3 pe-4 font-semibold">
                       {t.services["gutter-guard-installation"].name}
                     </th>
-                    <td className="py-3 pr-4 font-display text-lg whitespace-nowrap">
+                    <td className="py-3 pe-4 font-display text-lg whitespace-nowrap">
                       <Keep>{formatMoney(guardsFrom)}</Keep>
                     </td>
                     <td className="py-3">{w.guardsHow}</td>
@@ -144,15 +144,15 @@ export function PricingPage({ t }: { t: Translation }) {
                   const min = quotedMinimum(s.slug);
                   return (
                     <tr key={s.slug} className="border-b border-line">
-                      <th scope="row" className="py-3 pr-4 font-semibold">
+                      <th scope="row" className="py-3 pe-4 font-semibold">
                         {t.services[s.slug].name}
                       </th>
                       {min !== null ? (
-                        <td className="py-3 pr-4 font-display text-lg whitespace-nowrap">
+                        <td className="py-3 pe-4 font-display text-lg whitespace-nowrap">
                           <Keep>{formatMoney(min)}</Keep>
                         </td>
                       ) : (
-                        <td className="py-3 pr-4">{t.ui.quoted}</td>
+                        <td className="py-3 pe-4">{t.ui.quoted}</td>
                       )}
                       <td className="py-3">
                         {min !== null ? (
@@ -257,13 +257,13 @@ export function PricingPage({ t }: { t: Translation }) {
             aria-label={w.tripLabel}
             tabIndex={0}
           >
-            <table className="w-full text-left">
+            <table className="w-full text-start">
               <caption className="sr-only">
                 {fill(w.tripCaption, { city: business.baseCity })}
               </caption>
               <thead>
                 <tr className="border-b-2 border-navy">
-                  <th scope="col" className="py-3 pr-4">
+                  <th scope="col" className="py-3 pe-4">
                     {fill(w.colDistance, { city: business.baseCity })}
                   </th>
                   <th scope="col" className="py-3">
@@ -274,7 +274,7 @@ export function PricingPage({ t }: { t: Translation }) {
               <tbody>
                 {zones.map((z) => (
                   <tr key={z.miles} className="border-b border-line">
-                    <th scope="row" className="py-3 pr-4 font-normal">
+                    <th scope="row" className="py-3 pe-4 font-normal">
                       {z.miles}
                     </th>
                     <td className="py-3">

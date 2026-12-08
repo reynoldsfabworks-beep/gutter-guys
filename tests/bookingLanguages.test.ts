@@ -68,6 +68,9 @@ const inEnglish: Record<Lang, RegExp> = {
   zh: /英語/,
   tl: /English/,
   vi: /tiếng Anh/,
+  hi: /अंग्रेज/,
+  pa: /ਅੰਗਰੇਜ/,
+  ar: /الإنجليزي/,
 };
 
 const listed = offers.filter((o) => !o.quiet);

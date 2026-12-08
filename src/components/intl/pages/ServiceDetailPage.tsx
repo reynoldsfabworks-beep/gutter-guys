@@ -249,7 +249,7 @@ export function ServiceDetailPage({
             {detail.excludes && detail.excludes.length > 0 ? (
               <div className="rounded-card bg-off-white p-6">
                 <h3 className="text-xl">{d.excludesHeading}</h3>
-                <ul className="mt-3 grid list-disc gap-2 pl-5 text-lg marker:text-navy">
+                <ul className="mt-3 grid list-disc gap-2 ps-5 text-lg marker:text-navy">
                   {detail.excludes.map((s) => (
                     <li key={s}>{s}</li>
                   ))}

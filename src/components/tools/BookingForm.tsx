@@ -582,7 +582,7 @@ export function BookingForm({ demo = false }: { demo?: boolean }) {
       {/* Honeypot: hidden from people and screen readers; bots fill it in. */}
       <div
         aria-hidden="true"
-        className="absolute -left-[9999px] h-px w-px overflow-hidden"
+        className="absolute -top-[9999px] h-px w-px overflow-hidden"
       >
         <label htmlFor={fieldId("company")}>Company (leave this empty)</label>
         <input

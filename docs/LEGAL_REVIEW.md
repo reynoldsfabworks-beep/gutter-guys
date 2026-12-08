@@ -907,9 +907,10 @@ Added December 5, 2026.
 ## 20. Pages in other languages
 
 Added Dec 8, 2026: Spanish first, then Chinese (Traditional), Tagalog and
-Vietnamese the same day. See `docs/TRANSLATIONS.md`.
+Vietnamese the same day, then Hindi, Punjabi and Arabic at Jacob's request
+that evening. See `docs/TRANSLATIONS.md`.
 
-- **All four are translations nobody fluent has checked.** They are in
+- **All seven are translations nobody fluent has checked.** They are in
   Google anyway, at Jacob's request (Dec 8, 2026), and every translated
   page says that the English page counts if the two differ. Have someone
   fluent read them when you can. The booking terms, privacy policy
@@ -917,14 +918,16 @@ Vietnamese the same day. See `docs/TRANSLATIONS.md`.
   to the English ones and say so.
 - **Say what language you speak, and keep to it.** Every translated page
   says calls, texts and visits are in English. Don't let an ad, a flyer or
-  a post suggest that you speak Spanish, Chinese, Tagalog or Vietnamese.
+  a post suggest that you speak any of these languages.
 - **Civil Code 1632 and the translated booking form.** In California, when
   a business negotiates certain kinds of contracts mainly in Spanish,
   Chinese, Tagalog, Vietnamese or Korean, the customer must get a
   translated copy before signing. On Dec 8, 2026 Jacob said the lawyer
   said it is OK to translate the booking form, so it now works in all four
-  languages (`/es/reservar`, `/zh/book`, `/tl/book`, `/vi/book`). What
-  the customer gets in their language:
+  languages (`/es/reservar`, `/zh/book`, `/tl/book`, `/vi/book`). The
+  same day it was also translated into Hindi, Punjabi and Arabic
+  (`/hi/book`, `/pa/book`, `/ar/book`), which section 1632 does not name;
+  the same setup applies. What the customer gets in their language:
   - the booking terms, translated point by point beside the form (the
     same seven points as the "What if I book online?" section of the
     English terms), with a link to the full English terms;
@@ -938,9 +941,10 @@ Vietnamese the same day. See `docs/TRANSLATIONS.md`.
   English, and the link says so. **Worth confirming with the lawyer:**
   that a translated summary of the booking terms beside the form, plus
   the full terms in English, is enough, or whether they want the whole
-  terms page translated too.
-- **The translated quote forms** (`/es/cotizacion`, `/zh/quote`,
-  `/tl/quote`, `/vi/quote`) only ask for a price; they book nothing and
+  terms page translated too, and that the same is fine for the Hindi,
+  Punjabi and Arabic booking forms added after their OK.
+- **The translated quote forms** (`/es/cotizacion`, `/zh/quote` and the
+  rest) only ask for a price; they book nothing and
   agree to no terms beyond being contacted. Each consent box says, in that
   language, that you will contact them in English by phone, text or email
   about this request, so the consent matches what you do. The privacy
@@ -984,6 +988,7 @@ Vietnamese the same day. See `docs/TRANSLATIONS.md`.
 - [ ] Never put door hangers in mailboxes, and skip "No soliciting" homes (section 18)
 - [ ] Before the first storefront job, ask your insurance agent about business properties and certificates of insurance (section 18)
 - [ ] Ask a lawyer before ever charging a card automatically for a plan (section 18)
+- [ ] Tell the lawyer the booking terms summary is now also in Hindi, Punjabi and Arabic, and confirm the summary plus the English terms is enough (section 20)
 - [ ] Ask your insurance agent whether holiday light hanging is covered, and never hardwire (section 19)
 - [ ] Ask a lawyer to check the gift certificate rules (section 19)
 - [ ] Refund prepaid visits not done when a plan stops (section 19)
