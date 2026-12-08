@@ -67,22 +67,25 @@ too, and the build stops if a translated page leaves it out. The text
 message button on those pages fills in the message in English, so you can
 read it, and the page tells the customer what it says.
 
-### They stay out of Google until someone fluent reads them
+### They are in Google, though nobody fluent has read them yet
 
-Claude wrote all four translations on December 8, 2026. Nobody fluent has
-checked them yet. Until someone does:
+Claude wrote all four translations on December 8, 2026. The same day you
+said "just post them", so all four are listed (`listed: true` in
+`config/languages.ts`):
 
-- every translated page is `noindex`, so Google does not list it;
-- the sitemap and the English pages do not point to it;
-- the footer says that if anything differs, the English page is the one
-  that counts.
+- Google can list every translated page (except the thank-you pages);
+- the sitemap includes them;
+- each English page tells Google about its versions in the other
+  languages (hreflang), and each translated page points back;
+- the footer of every translated page says that if anything differs, the
+  English page is the one that counts.
 
-When someone you trust who reads the language well has gone through every
-page in it and you have fixed what reads wrong, set `reviewed: true` for
-that language in `config/languages.ts`. Google can then list its pages,
-the sitemap includes them, and each English page tells Google about that
-version (hreflang). Each language is separate: Spanish can go live in
-Google while Vietnamese waits.
+Nobody fluent has checked them yet. Google can treat poor automatic
+translation as low quality, and a customer may book on what a page says,
+so have someone you trust who reads the language go through its pages
+when you can, starting with the booking form, the prices and each
+service's "not included" list. To take a language back out of Google,
+set `listed: false` for it.
 
 ### Where the words are
 

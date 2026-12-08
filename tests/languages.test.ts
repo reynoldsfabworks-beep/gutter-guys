@@ -154,13 +154,13 @@ describe.each(langs.map((l) => [languages[l].englishName, l] as const))(
       }
     });
 
-    it("stay out of Google until someone fluent reads them", () => {
+    it("stay out of Google until listed", () => {
       const meta = pageMetadata({
         ...t.pages.pricing,
         path: pathFor(lang, "pricing"),
         lang,
       });
-      if (languages[lang].reviewed) expect(meta.robots).toBeUndefined();
+      if (languages[lang].listed) expect(meta.robots).toBeUndefined();
       else expect(meta.robots).toEqual({ index: false, follow: true });
       expect(meta.openGraph?.locale).toBe(languages[lang].ogLocale);
     });
@@ -263,7 +263,7 @@ describe("English pages and the language list", () => {
     expect(mail.text).not.toContain("Sent from the");
   });
 
-  it("link to translated pages for search engines only once they are reviewed", () => {
+  it("link to translated pages for search engines only once they are listed", () => {
     const meta = pageMetadata({
       title: "Pricing",
       description: "x".repeat(60),
@@ -272,9 +272,9 @@ describe("English pages and the language list", () => {
     const links = meta.alternates?.languages as
       | Record<string, string>
       | undefined;
-    const reviewed = langs.filter((l) => languages[l].reviewed);
-    if (reviewed.length === 0) expect(links).toBeUndefined();
-    for (const l of reviewed)
+    const listed = langs.filter((l) => languages[l].listed);
+    if (listed.length === 0) expect(links).toBeUndefined();
+    for (const l of listed)
       expect(links?.[languages[l].htmlLang]).toContain(pathFor(l, "pricing"));
   });
 

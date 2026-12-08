@@ -21,7 +21,7 @@ export type MetaInput = {
   lang?: "en" | Lang;
 };
 
-/** hreflang links, as full addresses, once a translation is reviewed. */
+/** hreflang links, as full addresses, to each listed translation. */
 function languageLinks(path: string): Record<string, string> | undefined {
   const links = languageAlternates(path);
   return links
@@ -81,8 +81,8 @@ export function pageMetadata(input: MetaInput): Metadata {
   const title = fullTitle(input);
   const lang = input.lang && input.lang !== "en" ? input.lang : undefined;
   const links = languageLinks(input.path);
-  // Translated pages stay out of Google until someone fluent has read them.
-  const noindex = input.noindex || (lang && !languages[lang].reviewed);
+  // A language's pages stay out of Google until it is listed.
+  const noindex = input.noindex || (lang && !languages[lang].listed);
   return {
     title: { absolute: title },
     description: input.description,

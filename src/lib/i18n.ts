@@ -107,8 +107,8 @@ export function switchTo(to: Lang | "en", path: string): string {
 
 /**
  * hreflang links for an English or translated page: English plus every
- * reviewed language that has the same page. Undefined while none has been
- * reviewed, so nothing points search engines to unchecked translations.
+ * listed language that has the same page (config/languages.ts). Undefined
+ * while none is listed.
  * Paths, not full addresses.
  */
 export function languageAlternates(
@@ -120,17 +120,15 @@ export function languageAlternates(
     (p) => englishPages[p] === english && p !== "quoteSent",
   );
   if (!page && !slug) return undefined;
-  const reviewed = langs.filter(
-    (l) => languages[l].reviewed && (slug || linkablePages(l).includes(page!)),
+  const listed = langs.filter(
+    (l) => languages[l].listed && (slug || linkablePages(l).includes(page!)),
   );
-  if (reviewed.length === 0) return undefined;
+  if (listed.length === 0) return undefined;
   const there = (l: Lang) =>
     slug ? servicePath(l, slug) : localPages[l][page!];
   return {
     "en-US": english,
-    ...Object.fromEntries(
-      reviewed.map((l) => [languages[l].htmlLang, there(l)]),
-    ),
+    ...Object.fromEntries(listed.map((l) => [languages[l].htmlLang, there(l)])),
     "x-default": english,
   };
 }

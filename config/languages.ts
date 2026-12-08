@@ -8,9 +8,10 @@
  * built into phones and browsers. The business name, phone number, email and
  * prices are marked so those translators leave them alone.
  *
- * `reviewed: false` keeps a language's pages out of Google (noindex), out of
- * the sitemap, and out of the English pages' hreflang links. Set it to true
- * once someone fluent has read every page and fixed what reads wrong. See
+ * `listed: true` lets Google list a language's pages: they are indexable,
+ * in the sitemap, and the English pages point to them (hreflang). `false`
+ * keeps them out (noindex). All four were listed on Dec 8, 2026, when Jacob
+ * said "just post them", before anyone fluent had read them. See
  * docs/TRANSLATIONS.md.
  *
  * `quoteForm`: the photo quote form in that language. When false, its "send
@@ -31,7 +32,7 @@ export type Language = {
   htmlLang: string;
   /** For Open Graph. */
   ogLocale: string;
-  reviewed: boolean;
+  listed: boolean;
   quoteForm: boolean;
 };
 
@@ -41,9 +42,9 @@ export const languages = {
     englishName: "Spanish",
     htmlLang: "es-US",
     ogLocale: "es_US",
-    // Machine-quality draft written Dec 8, 2026. No Spanish speaker has
-    // read it yet.
-    reviewed: false,
+    // Written by Claude Dec 8, 2026, and listed in Google the same day at
+    // Jacob's request. No Spanish speaker has read it yet.
+    listed: true,
     quoteForm: true,
   },
   zh: {
@@ -53,8 +54,9 @@ export const languages = {
     englishName: "Chinese (Traditional)",
     htmlLang: "zh-Hant",
     ogLocale: "zh_TW",
-    // Draft written Dec 8, 2026. Not yet read by a Chinese speaker.
-    reviewed: false,
+    // Written by Claude Dec 8, 2026, and listed in Google the same day at
+    // Jacob's request. Not yet read by a Chinese speaker.
+    listed: true,
     quoteForm: true,
   },
   tl: {
@@ -62,8 +64,9 @@ export const languages = {
     englishName: "Tagalog",
     htmlLang: "tl",
     ogLocale: "tl_PH",
-    // Draft written Dec 8, 2026. Not yet read by a Tagalog speaker.
-    reviewed: false,
+    // Written by Claude Dec 8, 2026, and listed in Google the same day at
+    // Jacob's request. Not yet read by a Tagalog speaker.
+    listed: true,
     quoteForm: true,
   },
   vi: {
@@ -71,8 +74,9 @@ export const languages = {
     englishName: "Vietnamese",
     htmlLang: "vi",
     ogLocale: "vi_VN",
-    // Draft written Dec 8, 2026. Not yet read by a Vietnamese speaker.
-    reviewed: false,
+    // Written by Claude Dec 8, 2026, and listed in Google the same day at
+    // Jacob's request. Not yet read by a Vietnamese speaker.
+    listed: true,
     quoteForm: true,
   },
 } satisfies Record<string, Language>;

@@ -909,9 +909,10 @@ Added December 5, 2026.
 Added Dec 8, 2026: Spanish first, then Chinese (Traditional), Tagalog and
 Vietnamese the same day. See `docs/TRANSLATIONS.md`.
 
-- **All four are translations nobody fluent has checked.** They stay out
-  of Google until someone does, and every translated page says that the
-  English page counts if the two differ. The booking terms, privacy policy
+- **All four are translations nobody fluent has checked.** They are in
+  Google anyway, at Jacob's request (Dec 8, 2026), and every translated
+  page says that the English page counts if the two differ. Have someone
+  fluent read them when you can. The booking terms, privacy policy
   and other legal pages are only in English, and the translated pages link
   to the English ones and say so.
 - **Say what language you speak, and keep to it.** Every translated page
@@ -978,7 +979,7 @@ Vietnamese the same day. See `docs/TRANSLATIONS.md`.
 - [ ] Only real reviews on the site, each with the customer's OK, and never remove one for being negative (section 7)
 - [ ] Keep proof of your Encon Electronics training (section 14)
 - [ ] Call 811 at least two working days before digging a post hole or grinding a stump (section 14)
-- [ ] Have someone fluent read each language's pages (Spanish, Chinese, Tagalog, Vietnamese), then set `reviewed: true` for it (section 20)
+- [ ] Have someone fluent read each language's pages (Spanish, Chinese, Tagalog, Vietnamese); they are already in Google (section 20)
 - [ ] Ask the lawyer about Civil Code 1632 before the booking form gets a translated version (section 20)
 - [ ] Check the city's hauling rules before every junk removal quote (section 14)
 - [ ] Ask your insurance agent whether gate, garage door, welding, stump and hauling work is covered (section 14)

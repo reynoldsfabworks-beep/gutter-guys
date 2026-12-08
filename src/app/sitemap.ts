@@ -10,11 +10,11 @@ import { absoluteUrl } from "@/lib/site";
 /**
  * lastmod comes from real content dates (src/content/dates.ts and each
  * guide), not the build time. Translated pages join once their language is
- * marked reviewed in config/languages.ts.
+ * marked listed in config/languages.ts.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const translated = langs
-    .filter((l) => languages[l].reviewed)
+    .filter((l) => languages[l].listed)
     .flatMap((l) => [
       ...linkablePages(l).map((page) => pathFor(l, page)),
       ...translatedServiceSlugs(translations[l]).map((s) => servicePath(l, s)),
