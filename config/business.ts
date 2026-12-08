@@ -386,15 +386,16 @@ export const business: Business = {
     reClean,
   ],
 
-  // Google: Jacob's share link (Dec 8, 2026). It points to the profile
+  // Jacob's links (Dec 8, 2026), the same ones as on the /links page
+  // (public/links/index.html). Google is the share link to the profile
   // itself, so it keeps working after a name change.
-  // TODO(owner): paste the others once they exist.
+  // TODO(owner): add Angi once it exists.
   profiles: {
-    googleBusinessProfile: "https://maps.app.goo.gl/bfyS3MpEuxV9Ltxu5",
-    yelp: "",
-    facebook: "",
-    instagram: "",
-    nextdoor: "",
+    googleBusinessProfile: "https://maps.app.goo.gl/VAHy8EWJhXdyYTR3A",
+    yelp: "https://www.yelp.com/biz/gutter-guys-newark",
+    facebook: "https://www.facebook.com/profile.php?id=61597322366557",
+    instagram: "https://www.instagram.com/gutter_guys26/",
+    nextdoor: "https://nextdoor.com/page/reynolds-fabworks-llc-newark-ca",
     angi: "",
   },
 
