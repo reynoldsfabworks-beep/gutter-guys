@@ -748,3 +748,64 @@ describe("minimums for quoted jobs", () => {
       expect(quotedMinimum(slug)).toBeNull();
   });
 });
+
+/* ---------- Turf and grill cleaning, Dec 8, 2026 ---------- */
+
+describe("artificial turf cleaning", () => {
+  // Jacob asked for it to be relatively cheap: 50 cents a square foot, $99
+  // at least, below the Bay Area's usual $0.65 to $2.25.
+  const price = (input: Partial<JobInput>) =>
+    ok({
+      offer: "artificial-turf-cleaning",
+      qty: 400,
+      extras: {},
+      zip: NEWARK,
+      ...input,
+    } as JobInput).total;
+
+  it("costs 50 cents a square foot, $99 at least", () => {
+    expect(price({})).toBe(200);
+    expect(price({ qty: 1000 })).toBe(500);
+    expect(price({ qty: 100 })).toBe(99);
+  });
+
+  it("stays below what other Bay Area turf cleaners charge", () => {
+    for (const qty of [200, 400, 1000, 3000])
+      expect(price({ qty })).toBeLessThan(qty * 0.65);
+  });
+
+  it("takes plan discounts off each visit", () => {
+    expect(price({ plan: "every-3-months" })).toBe(180);
+    expect(price({ plan: "every-4-weeks" })).toBe(170);
+  });
+
+  it("is booked online now, not priced from photos", () => {
+    expect(business.pricing.quotedOnSite).not.toContain(
+      "artificial-turf-cleaning",
+    );
+  });
+});
+
+describe("BBQ grill cleaning", () => {
+  const price = (input: Partial<JobInput>) =>
+    ok({
+      offer: "bbq-grill-cleaning",
+      option: "small",
+      extras: {},
+      zip: NEWARK,
+      ...input,
+    } as JobInput).total;
+
+  it("is priced by grill size", () => {
+    expect(price({})).toBe(129);
+    expect(price({ option: "medium" })).toBe(159);
+    expect(price({ option: "large" })).toBe(199);
+  });
+
+  it("has a service page and a set price", () => {
+    expect(offers.find((o) => o.id === "bbq-grill-cleaning")?.service).toBe(
+      "bbq-grill-cleaning",
+    );
+    expect(business.pricing.quotedOnSite).not.toContain("bbq-grill-cleaning");
+  });
+});

@@ -642,7 +642,17 @@ Added December 4, 2026:
   Pesticide Regulation. Keep it that way in ads and posts too. Follow the
   label on any cleaner you use, keep pets off until the turf is dry, and
   don't hose debris or cleaner into the street or a storm drain. Ask your
-  insurance agent to confirm it is covered.
+  insurance agent to confirm it is covered. Since Dec 8, 2026 it has a set
+  price (50 cents a sq ft, $99 at least) and is booked online.
+- **BBQ grill cleaning** (added Dec 8, 2026). Low risk, with one firm
+  line: gas. The page says you shut off the gas and take out the parts,
+  and that repairs to gas lines, valves or the hookup are not included.
+  Don't disconnect or reconnect a natural gas line: that is plumbing work,
+  and a leak is on you. Turning off the valve and unhooking a propane tank
+  is fine. Check for gas smell before lighting, light it with the lid
+  open, and don't leave it lit. Like the turf page, it never says
+  "sanitize" or "disinfect". Ask your insurance agent to confirm it is
+  covered, since fire is the risk an insurer will ask about.
 
 ## 15. Promises on the site
 
@@ -921,6 +931,11 @@ Vietnamese the same day. See `docs/TRANSLATIONS.md`.
   language, that you will contact them in English by phone, text or email
   about this request, so the consent matches what you do. The privacy
   policy and terms they link to are in English, and the links say so.
+- **Each service has its own translated page** (what it includes, what it
+  leaves out, and its price from config). Those lines matter most for
+  customer expectations, so have the fluent reader check them first,
+  especially "not included" (gas lines on grills, electrical work on
+  lights, hazardous waste on junk removal).
 - **The translate button** (Chrome, Safari and others) is the customer's
   own tool. The site does not claim that its results are correct.
 
@@ -942,7 +957,7 @@ Vietnamese the same day. See `docs/TRANSLATIONS.md`.
 - [ ] Turn on Vercel Web Analytics (section 5)
 - [ ] Before your first hire: payroll, workers' comp and WOTC paperwork (section 13)
 - [x] Car repair removed from the site (section 14)
-- [ ] Get written confirmation from your insurance agent that every listed service is covered, including dryer vent cleaning, soft washing, solar panel, window and artificial turf cleaning (section 14)
+- [ ] Get written confirmation from your insurance agent that every listed service is covered, including dryer vent cleaning, soft washing, solar panel, window, artificial turf and BBQ grill cleaning (section 14)
 - [ ] Check city hauling rules before advertising junk removal (section 14)
 - [x] Add a time limit to the re-clean promise (section 15): 30 days since December 4, 2026 (was 3)
 - [ ] Ask your insurance agent about working inside a home when nobody is there (section 15)

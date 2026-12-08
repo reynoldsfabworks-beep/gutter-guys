@@ -67,6 +67,11 @@ export const services: Translation["services"] = {
     summary:
       "Quitamos hojas y basura, tratamos los olores de mascotas y cepillamos el pasto para que se levante de nuevo.",
   },
+  "bbq-grill-cleaning": {
+    name: "Limpieza de asadores (BBQ)",
+    summary:
+      "Raspamos, desengrasamos y tallamos las parrillas, los quemadores y el interior del asador, y luego lo armamos y lo encendemos.",
+  },
   "dumpster-area-cleaning": {
     name: "Limpieza del área de contenedores",
     summary:

@@ -212,6 +212,15 @@ export const TurfIcon = (p: IconProps) => (
   </Icon>
 );
 
+export const GrillIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M3 10h18" />
+    <path d="M4 10a8 6.5 0 0 0 16 0" />
+    <path d="M8.5 15.5 6.5 21M15.5 15.5l2 5.5M12 16.5V21" />
+    <path d="M9 2.5c-1 1.3 1 2.2 0 3.7M15 2.5c-1 1.3 1 2.2 0 3.7" />
+  </Icon>
+);
+
 export const LeafIcon = (p: IconProps) => (
   <Icon {...p}>
     <path d="M5 20c0-9 6-15 15-16-.5 9.5-6.5 15-15 16z" />
@@ -300,6 +309,7 @@ const serviceIcons: Record<
   driveway: DrivewayIcon,
   leaf: LeafIcon,
   turf: TurfIcon,
+  grill: GrillIcon,
   dumpster: DumpsterIcon,
   lights: LightsIcon,
   gate: GateIcon,

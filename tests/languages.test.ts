@@ -5,7 +5,8 @@ import { business } from "@config/business";
 import { langs, languages, type Lang } from "@config/languages";
 import { offers } from "@config/offers";
 import { enabledServices, handyman } from "@config/services";
-import type { Translation } from "@/content/i18n";
+import { fill, type Translation } from "@/content/i18n";
+import { serviceContent } from "@/content/services";
 import { translations } from "@/content/translations";
 import { formatQuoteEmail } from "@/lib/email";
 import {
@@ -13,6 +14,7 @@ import {
   langOf,
   localPages,
   pathFor,
+  servicePath,
   sourceLang,
   switchTo,
   toEnglish,
@@ -71,6 +73,52 @@ describe.each(langs.map((l) => [languages[l].englishName, l] as const))(
           (slug) => !t.services[slug]?.name || !t.services[slug]?.summary,
         );
       expect(missing).toEqual([]);
+    });
+
+    it("have its own page for every service with an English page", () => {
+      const slugs = enabledServices
+        .map((s) => s.slug)
+        .filter((slug) => serviceContent[slug]);
+      const file = join(
+        root,
+        `src/app/(${lang})`,
+        localPages[lang].services,
+        "[slug]",
+        "page.tsx",
+      );
+      expect(existsSync(file), file).toBe(true);
+      for (const slug of slugs) {
+        const en = serviceContent[slug];
+        const there = t.serviceDetails[slug];
+        expect(there?.answer, `${lang} ${slug}`).toBeTruthy();
+        // Every line of the English lists, so nothing is left out.
+        expect(there?.includes.length, `${lang} ${slug}`).toBe(
+          en.includes.length,
+        );
+        expect(there?.excludes?.length ?? 0, `${lang} ${slug}`).toBe(
+          en.excludes?.length ?? 0,
+        );
+        const path = servicePath(lang, slug);
+        expect(langOf(path)).toBe(lang);
+        expect(toEnglish(path)).toBe(`/services/${slug}`);
+        expect(toLanguage(lang, `/services/${slug}`)).toBe(path);
+        for (const other of langs)
+          expect(switchTo(other, path)).toBe(servicePath(other, slug));
+        expect(switchTo("en", path)).toBe(`/services/${slug}`);
+      }
+    });
+
+    it("keep service page search text to a sensible length", () => {
+      const [min, max] = lang === "zh" ? [25, 80] : [50, 160];
+      for (const s of enabledServices.filter((s) => serviceContent[s.slug])) {
+        const words = t.services[s.slug];
+        const text = fill(t.serviceDetail.description, {
+          name: words.name,
+          summary: words.summary,
+        });
+        expect(text.length, `${lang} ${s.slug}`).toBeGreaterThanOrEqual(min);
+        expect(text.length, `${lang} ${s.slug}`).toBeLessThanOrEqual(max);
+      }
     });
 
     it("name and describe every bookable job", () => {

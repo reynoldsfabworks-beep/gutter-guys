@@ -25,10 +25,16 @@ Spanish, Chinese, Tagalog and Vietnamese. Each has its own pages:
 | --- | --- | --- | --- | --- | --- |
 | Home | `/es` | `/zh` | `/tl` | `/vi` | `/` |
 | Services | `/es/servicios` | `/zh/services` | `/tl/services` | `/vi/services` | `/services` |
+| Each service (21) | `/es/servicios/gutter-cleaning` | `/zh/services/gutter-cleaning` | `/tl/services/gutter-cleaning` | `/vi/services/gutter-cleaning` | `/services/gutter-cleaning` |
 | Prices | `/es/precios` | `/zh/pricing` | `/tl/pricing` | `/vi/pricing` | `/pricing` |
 | Contact | `/es/contacto` | `/zh/contact` | `/tl/contact` | `/vi/contact` | `/contact` |
 | Photo quote form | `/es/cotizacion` | `/zh/quote` | `/tl/quote` | `/vi/quote` | `/quote` |
 | Thank-you page | `/es/cotizacion/enviada` | `/zh/quote/sent` | `/tl/quote/sent` | `/vi/quote/sent` | `/quote/sent` |
+
+Each service page says what the service is, what it includes and leaves
+out, and its price, and links to the longer English page for the steps and
+the questions and answers. The address keeps the English service name
+(`gutter-cleaning`) in every language, so each page maps to the others.
 
 The Chinese pages use **Traditional** characters (中文), which most Bay Area
 Chinese families read: Cantonese and Taiwanese speakers, and San
@@ -87,6 +93,7 @@ Each language has a folder: `src/content/es/`, `zh/`, `tl/` and `vi/`.
 | Menus, buttons, footer, the English-only note, the cookie panel | `ui.ts` |
 | Page titles, headings and opening answers, the three steps, prices page wording | `pages.ts` |
 | Service names and one-line summaries | `services.ts` |
+| Each service page: opening answer, what is and is not included | `serviceDetails.ts` |
 | Job names and descriptions on the prices page | `offers.ts` |
 | The photo quote form | `quoteForm.ts` |
 | The re-clean promise, insurance and travel area | `local` near the bottom of `config/business.ts` |
@@ -99,7 +106,9 @@ they come from the same config as the English pages, so they always match.
 Change the re-clean promise, the insurance or the travel area in English,
 and the tests fail until every language's line in `config/business.ts`
 says the same numbers. Add a service or a job, and the tests fail until it
-has a name in all four languages.
+has a name in all four languages. A service with an English page also
+needs its page words in all four (`serviceDetails.ts`), with as many
+"included" and "not included" lines as the English page.
 
 ## Adding another language later
 

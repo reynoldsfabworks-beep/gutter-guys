@@ -49,6 +49,8 @@ update it.
 | TV mounting (Dec 8, 2026) | $129 for the first TV, $99 each more, up to 6; 65 inches or bigger +$40; above a fireplace or on brick or stone +$50; cord cover +$35 | $129 | San Jose estimates about $125 to $400, average about $225 (2026 handyman cost guide) |
 | Handyman help by the hour (Dec 8, 2026) | $75 an hour, 1 to 8 hours | $75 | One San Jose handyman lists $65 an hour with a 2-hour minimum (thumbtack.com); area estimates $75 to $185 |
 | Trash can valet (Dec 8, 2026, weekly only) | $10 a week for up to 3 cans, $15 for 4 to 6 (about $43 or $65 a month) | $10 | A San Diego valet starts at $45 a month; apartment residents pay about $25 to $35 a month (propertymanagerinsider.com) |
+| Artificial turf cleaning (Dec 8, 2026, kept cheap at your request) | 50 cents a sq ft, pet odor treatment included; 100 to 3,000 sq ft. Every 3 months 10% off; every 4 weeks 15% off | $99 | San Francisco listings about $0.75 to $2.25 a sq ft, San Jose $0.65 to $2.00; pet cleaning with deodorizing about $0.65 to $1.10. A 400 sq ft yard is $200 here, against $260 or more at the cheapest of those |
+| BBQ grill cleaning (Dec 8, 2026) | $129 for up to 3 burners or a charcoal kettle, $159 for 4 or 5 burners, $199 for 6 or more or built-in; twice a year 10% off | $129 | No Bay Area company publishes prices. Angi puts it at $80 to $250, other cost guides $100 to $300 (about $180 typical); ProGrill, a California chain, starts at $349 |
 | Solar panel bird-proofing (built Dec 8, 2026, not on the site) | $35 a panel, 6 to 60 panels | $349 | US critter guards about $500 to $2,000 a system, or $8 to $30 a foot of panel edge (energysage.com and others). On hold until the pest control board says you may do it |
 
 Why a few of these are where they are:
@@ -175,3 +177,7 @@ as a guide.
 - Dog waste: HomeGuide, local San Jose companies
 - Mulch: HomeAdvisor, Inch Calculator
 - Trip fees: ServiceTitan, FieldCamp and other field-service guides
+- Artificial turf: turf-cleaning provider networks for San Francisco and
+  San Jose, pet turf cleaning cost guides
+- BBQ grills: Angi, LatestCost, Airtasker (US), ProGrill (California);
+  Bay Area grill cleaners list "contact for price"

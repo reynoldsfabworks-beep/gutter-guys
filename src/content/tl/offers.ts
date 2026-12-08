@@ -71,6 +71,15 @@ export const offers: Translation["offers"] = {
     blurb:
       "Paglilinis ng dahon, pagbubunot ng damo, pagpuputol ng sanga at mulch. Kayo ang pipili ng oras.",
   },
+  "artificial-turf-cleaning": {
+    name: "Paglilinis ng artificial turf",
+    blurb:
+      "Depende ang presyo sa laki ng turf, kasama na ang pag-alis ng amoy ng alagang hayop. Mas makakatipid sa regular na iskedyul.",
+  },
+  "bbq-grill-cleaning": {
+    name: "Paglilinis ng BBQ grill",
+    blurb: "Depende ang presyo sa laki ng grill, gas man o uling.",
+  },
   "trash-can-cleaning": {
     name: "Paghuhugas ng basurahan",
     blurb:

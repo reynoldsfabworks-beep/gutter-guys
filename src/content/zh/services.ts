@@ -57,6 +57,10 @@ export const services: Translation["services"] = {
     name: "人工草皮清潔",
     summary: "清走落葉和垃圾，處理寵物異味，再把草刷到重新立起來。",
   },
+  "bbq-grill-cleaning": {
+    name: "烤肉爐清潔",
+    summary: "刮除、去油並刷洗烤架、燃燒器和爐內，再組裝回去並點火測試。",
+  },
   "dumpster-area-cleaning": {
     name: "垃圾箱區清潔",
     summary: "為商家、屋主協會（HOA）和公寓高壓清洗垃圾箱和垃圾箱區。",

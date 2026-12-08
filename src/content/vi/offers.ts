@@ -68,6 +68,15 @@ export const offers: Translation["offers"] = {
     name: "Làm vườn theo giờ",
     blurb: "Dọn lá, nhổ cỏ dại, tỉa cây và rải lớp phủ. Quý khách chọn số giờ.",
   },
+  "artificial-turf-cleaning": {
+    name: "Vệ sinh cỏ nhân tạo",
+    blurb:
+      "Giá tùy theo diện tích cỏ, đã gồm khử mùi thú cưng. Tiết kiệm hơn khi đặt lịch cố định.",
+  },
+  "bbq-grill-cleaning": {
+    name: "Vệ sinh lò nướng BBQ",
+    blurb: "Giá tùy theo kích thước lò nướng, dùng ga hoặc than.",
+  },
   "trash-can-cleaning": {
     name: "Rửa thùng rác",
     blurb: "Rửa và khử mùi ngay ở lề đường. Đặt lịch vào ngày xe rác đến.",

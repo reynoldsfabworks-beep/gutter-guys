@@ -43,6 +43,27 @@ export const localPages: Record<Lang, Record<PageKey, string>> = {
 export const pathFor = (lang: Lang, page: PageKey): string =>
   localPages[lang][page];
 
+/**
+ * A service's own page in a language, under its services page:
+ * /es/servicios/gutter-cleaning. The slug stays in English, like the English
+ * page's (/services/gutter-cleaning), so each maps to the other. Every
+ * language has a page for every service that has an English one
+ * (tests/languages.test.ts checks).
+ */
+export const servicePath = (lang: Lang, slug: string): string =>
+  `${localPages[lang].services}/${slug}`;
+
+const slugPattern = /^[a-z0-9-]+$/;
+
+/** The service slug of a service page's path in `lang` ("en" for English). */
+export function serviceSlugOf(lang: Lang | "en", path: string): string | null {
+  const base =
+    lang === "en" ? englishPages.services : localPages[lang].services;
+  if (!path.startsWith(`${base}/`)) return null;
+  const slug = path.slice(base.length + 1);
+  return slugPattern.test(slug) ? slug : null;
+}
+
 /** Pages a language link can open: the thank-you page is not one. */
 export const linkablePages = (lang: Lang): PageKey[] => [
   "home",
@@ -60,6 +81,8 @@ export function langOf(path: string): Lang | undefined {
 
 /** English path → the same page in a language, or that language's home page. */
 export function toLanguage(lang: Lang, englishPath: string): string {
+  const slug = serviceSlugOf("en", englishPath);
+  if (slug) return servicePath(lang, slug);
   const page = linkablePages(lang).find((p) => englishPages[p] === englishPath);
   return localPages[lang][page ?? "home"];
 }
@@ -68,6 +91,8 @@ export function toLanguage(lang: Lang, englishPath: string): string {
 export function toEnglish(path: string): string {
   const lang = langOf(path);
   if (!lang) return path;
+  const slug = serviceSlugOf(lang, path);
+  if (slug) return `${englishPages.services}/${slug}`;
   const page = (Object.keys(localPages[lang]) as PageKey[]).find(
     (p) => localPages[lang][p] === path,
   );
@@ -90,18 +115,21 @@ export function languageAlternates(
   path: string,
 ): Record<string, string> | undefined {
   const english = langOf(path) ? toEnglish(path) : path;
+  const slug = serviceSlugOf("en", english);
   const page = (Object.keys(englishPages) as PageKey[]).find(
     (p) => englishPages[p] === english && p !== "quoteSent",
   );
-  if (!page) return undefined;
+  if (!page && !slug) return undefined;
   const reviewed = langs.filter(
-    (l) => languages[l].reviewed && linkablePages(l).includes(page),
+    (l) => languages[l].reviewed && (slug || linkablePages(l).includes(page!)),
   );
   if (reviewed.length === 0) return undefined;
+  const there = (l: Lang) =>
+    slug ? servicePath(l, slug) : localPages[l][page!];
   return {
     "en-US": english,
     ...Object.fromEntries(
-      reviewed.map((l) => [languages[l].htmlLang, localPages[l][page]]),
+      reviewed.map((l) => [languages[l].htmlLang, there(l)]),
     ),
     "x-default": english,
   };

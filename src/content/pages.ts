@@ -117,7 +117,7 @@ export const pages = {
       ? `Gutter cleaning from ${formatMoney(startingPrice())}, plus windows, dryer vents, soft washing, solar panels, driveways, yard care and holiday lights across the ${area}. Book online.`
       : `Gutter and window cleaning, dryer vents, soft washing, solar panels, driveways, yard care and holiday lights across the ${area}. ${business.freeQuotes ? "Free quotes: " : "Call or text "}${phone}.`,
     heading: brandLine,
-    answer: `${business.name}, based in ${city}, CA, serves homes across the San Francisco Bay Area. We offer ${offerList}. ${quoteVisitsOnline() ? `See your price and book online, or call or text ${phone}.` : `Call ${phone} or request a quote with a few photos.`}`,
+    answer: `${business.name}, based in ${city}, CA, serves homes across the San Francisco Bay Area. We offer ${offerList}. ${quoteVisitsOnline() ? `See prices and book online, or call or text ${phone}.` : `Call ${phone} or request a quote with a few photos.`}`,
   },
   services: {
     path: "/services",

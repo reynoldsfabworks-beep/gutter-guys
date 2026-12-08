@@ -30,6 +30,14 @@ export type PageCopy = {
   answer: string;
 };
 
+/** A service's own page in a language: what it is and what it includes. */
+export type ServiceDetail = {
+  /** The opening answer under the heading, like the English page's. */
+  answer: string;
+  includes: string[];
+  excludes?: string[];
+};
+
 export type ConsentWords = {
   heading: string;
   body: string;
@@ -125,6 +133,32 @@ export type Translation = {
   };
 
   services: Record<string, { name: string; summary: string }>;
+  /**
+   * Each service's own page, by slug. Every service turned on needs an
+   * entry (tests/languages.test.ts checks).
+   */
+  serviceDetails: Record<string, ServiceDetail>;
+  /** Words around the service pages. */
+  serviceDetail: {
+    /** {name}: for the browser tab and search results. */
+    title: string;
+    /** {name} and {summary}: for search results. */
+    description: string;
+    includesHeading: string;
+    excludesHeading: string;
+    priceHeading: string;
+    /** {price}: for each downspout, or for the whole home. */
+    perDownspout: string;
+    perHome: string;
+    /** Under the price of a job added to a gutter cleaning. */
+    addOnNote: string;
+    /** About the longer English page: steps, questions, photos. */
+    englishHeading: string;
+    englishBody: string;
+    englishLink: string;
+    /** Heading over the other services in the same group. */
+    relatedHeading: string;
+  };
   /** Headings for the service groups in config/services.ts. */
   groups: Record<
     "gutters" | "home" | "concrete" | "yard" | "lighting" | "repairs",

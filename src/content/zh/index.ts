@@ -12,6 +12,7 @@ import {
   servicesPage,
 } from "./pages";
 import { quoteForm } from "./quoteForm";
+import { serviceDetail, serviceDetails } from "./serviceDetails";
 import { groups, services } from "./services";
 import { consent, footer, server, ui } from "./ui";
 
@@ -26,6 +27,8 @@ export const zh: Translation = {
   consent,
   server,
   services,
+  serviceDetails,
+  serviceDetail,
   groups,
   offers,
   quoteForm,

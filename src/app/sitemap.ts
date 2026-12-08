@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 import { langs, languages } from "@config/languages";
 import { contentDates } from "@/content/dates";
-import { linkablePages, pathFor } from "@/lib/i18n";
+import { translations } from "@/content/translations";
+import { linkablePages, pathFor, servicePath } from "@/lib/i18n";
+import { translatedServiceSlugs } from "@/lib/intlServices";
 import { indexableRoutes } from "@/lib/routes";
 import { absoluteUrl } from "@/lib/site";
 
@@ -13,12 +15,14 @@ import { absoluteUrl } from "@/lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   const translated = langs
     .filter((l) => languages[l].reviewed)
-    .flatMap((l) =>
-      linkablePages(l).map((page) => ({
-        url: absoluteUrl(pathFor(l, page)),
-        lastModified: contentDates.translations,
-      })),
-    );
+    .flatMap((l) => [
+      ...linkablePages(l).map((page) => pathFor(l, page)),
+      ...translatedServiceSlugs(translations[l]).map((s) => servicePath(l, s)),
+    ])
+    .map((path) => ({
+      url: absoluteUrl(path),
+      lastModified: contentDates.translations,
+    }));
   return [
     ...indexableRoutes().map((r) => ({
       url: absoluteUrl(r.path),

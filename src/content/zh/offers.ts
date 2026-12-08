@@ -62,6 +62,14 @@ export const offers: Translation["offers"] = {
     name: "按小時計費的庭院工作",
     blurb: "清掃落葉、除草、修剪和鋪覆蓋物。時數由您決定。",
   },
+  "artificial-turf-cleaning": {
+    name: "人工草皮清潔",
+    blurb: "依草皮面積計價，包含寵物異味處理。固定排程更省錢。",
+  },
+  "bbq-grill-cleaning": {
+    name: "烤肉爐清潔",
+    blurb: "依烤肉爐大小計價，瓦斯或木炭都可以。",
+  },
   "trash-can-cleaning": {
     name: "垃圾桶清洗",
     blurb: "在路邊清洗並除臭。請預約在收垃圾的那一天。",

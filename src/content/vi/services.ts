@@ -59,6 +59,11 @@ export const services: Translation["services"] = {
     name: "Vệ sinh cỏ nhân tạo",
     summary: "Dọn lá và rác, khử mùi thú cưng và chải cỏ để cỏ dựng lên lại.",
   },
+  "bbq-grill-cleaning": {
+    name: "Vệ sinh lò nướng BBQ",
+    summary:
+      "Cạo, tẩy dầu mỡ và chà vỉ nướng, đầu đốt và bên trong lò, rồi lắp lại và bật lửa thử.",
+  },
   "dumpster-area-cleaning": {
     name: "Vệ sinh khu vực thùng rác lớn",
     summary:

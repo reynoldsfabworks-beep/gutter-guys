@@ -5,13 +5,16 @@ import { Keep } from "@/components/ui/Keep";
 import type { Translation } from "@/content/i18n";
 import { ctaIntl } from "@/lib/ctaIntl";
 import { jobsOnline } from "@/lib/cta";
+import { servicePath } from "@/lib/i18n";
+import { translatedServiceSlugs } from "@/lib/intlServices";
 import { dollars } from "@/lib/jobPrice";
 import { startingPriceFor } from "@/lib/startingPrice";
 
 /**
  * One card per service, in the page's language, with its starting price
  * from config and a button to price it. `only` picks and orders the
- * services. The English service page is linked for more detail.
+ * services. "More info" opens the service's own page in the same language;
+ * the handyman card, which has none, opens the English services page.
  */
 export function ServiceCards({
   t,
@@ -27,18 +30,30 @@ export function ServiceCards({
         .map((slug) => enabledServices.find((s) => s.slug === slug))
         .filter((s) => s !== undefined)
     : enabledServices;
+  const own = translatedServiceSlugs(t);
   const cards = [
-    ...picked.map((s) => ({
-      slug: s.slug,
-      icon: s.icon,
-      more: `/services/${s.slug}`,
-    })),
+    ...picked.map((s) =>
+      own.includes(s.slug)
+        ? {
+            slug: s.slug,
+            icon: s.icon,
+            more: servicePath(t.lang, s.slug),
+            english: false,
+          }
+        : {
+            slug: s.slug,
+            icon: s.icon,
+            more: `/services/${s.slug}`,
+            english: true,
+          },
+    ),
     ...(withHandyman && handyman.enabled
       ? [
           {
             slug: handyman.slug,
             icon: handyman.icon,
             more: `/services#${handyman.slug}`,
+            english: true,
           },
         ]
       : []),
@@ -88,10 +103,11 @@ export function ServiceCards({
               </Link>
               <Link
                 href={c.more}
-                hrefLang="en"
+                hrefLang={c.english ? "en" : undefined}
                 className="inline-flex min-h-11 items-center font-semibold text-navy underline"
               >
-                {t.ui.moreInfo} {t.ui.inEnglish}
+                {t.ui.moreInfo}
+                {c.english ? ` ${t.ui.inEnglish}` : null}
                 <span className="sr-only">: {words.name.toLowerCase()}</span>
               </Link>
             </div>

@@ -223,6 +223,12 @@ const holidayLights = {
 };
 const rooflineHint =
   "Measure along the edge of the roof where the lights go, or pace it off on the ground below.";
+/** Artificial turf cleaning, per square foot (see the offer below). */
+const turf = { perSqFt: 0.5, minimum: 99 };
+
+/** BBQ grill cleaning, by grill size (see the offer below). */
+const grill = { small: 129, medium: 159, large: 199 };
+
 const moveInPerSqFt: Record<Stories, number> = {
   1: p.perSqFt[1] * moveIn.gutterFactor,
   2: p.perSqFt[2] * moveIn.gutterFactor,
@@ -857,6 +863,106 @@ export const offers: Offer[] = [
         label: "Every 4 weeks",
         everyWeeks: 4,
         factor: 1,
+      },
+    ],
+  },
+  /**
+   * Artificial turf cleaning. Jacob, Dec 8, 2026: "Make the turf cleaning
+   * relatively cheap." Bay Area turf cleaners charge about $0.65 to $2.25 a
+   * square foot, and $0.65 to $1.10 for pet cleaning with deodorizing
+   * (docs/PRICING.md), so 50 cents a square foot, pet odor treatment
+   * included, sits below all of them. A 400 sq ft yard comes to $200.
+   */
+  {
+    id: "artificial-turf-cleaning",
+    name: "Artificial turf cleaning",
+    service: "artificial-turf-cleaning",
+    blurb:
+      "Priced by the size of the turf, with pet odor treatment included. Save with a regular schedule.",
+    includes:
+      "Leaves and pet waste cleared, the turf rinsed, pet areas treated for odor and the blades brushed back up.",
+    prep: "Please pick up toys and furniture from the turf, unlock any side gates and keep pets inside while we work.",
+    remindMonths: 6,
+    measure: {
+      kind: "count",
+      label: "Size of the turf",
+      unit: "square foot",
+      units: "square feet",
+      first: turf.perSqFt,
+      each: turf.perSqFt,
+      min: 100,
+      max: 3000,
+      default: 400,
+      minutesEach: 0.08,
+      hint: "Length times width, in feet. A 20 by 20 foot yard is 400 square feet.",
+    },
+    extras: [],
+    minimum: turf.minimum,
+    baseMinutes: 20,
+    plans: [
+      {
+        id: "every-3-months",
+        label: "Every 3 months",
+        everyWeeks: 13,
+        factor: 0.9,
+      },
+      {
+        id: "every-4-weeks",
+        label: "Every 4 weeks, for yards with dogs",
+        everyWeeks: 4,
+        factor: 0.85,
+      },
+    ],
+  },
+  /**
+   * BBQ grill cleaning, added Dec 8, 2026 at Jacob's request ("add grill
+   * cleaning like BBQ grill cleaning service"). Claude set the prices:
+   * national cost guides put a typical home grill at about $100 to $250
+   * (Angi $80 to $250), and the one California chain with a public price
+   * starts at $349 (docs/PRICING.md).
+   */
+  {
+    id: "bbq-grill-cleaning",
+    name: "BBQ grill cleaning",
+    service: "bbq-grill-cleaning",
+    blurb: "Priced by the size of the grill, gas or charcoal.",
+    includes:
+      "The grates, burners, flavor bars and inside of the firebox scraped, degreased and scrubbed, the outside wiped down, and the grill put back together and lit to check the flame.",
+    prep: "Please let the grill cool, make sure there is gas in the tank, and empty any ash from a charcoal grill.",
+    remindMonths: 12,
+    measure: {
+      kind: "choice",
+      label: "Grill size",
+      options: [
+        {
+          id: "small",
+          label: "Small: up to 3 burners, or a charcoal kettle",
+          price: grill.small,
+          minutes: 60,
+        },
+        {
+          id: "medium",
+          label: "Medium: 4 or 5 burners",
+          price: grill.medium,
+          minutes: 90,
+        },
+        {
+          id: "large",
+          label: "Large: 6 or more burners, or built into an outdoor kitchen",
+          price: grill.large,
+          minutes: 120,
+        },
+      ],
+    },
+    extras: [],
+    minimum: grill.small,
+    baseMinutes: 15,
+    plans: [
+      {
+        id: "twice-a-year",
+        label: "Twice a year",
+        everyWeeks: 26,
+        factor: 0.9,
       },
     ],
   },

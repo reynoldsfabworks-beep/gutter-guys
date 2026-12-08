@@ -72,6 +72,15 @@ export const offers: Translation["offers"] = {
     blurb:
       "Limpieza de hojas, deshierbe, poda y mantillo. Usted elige las horas.",
   },
+  "artificial-turf-cleaning": {
+    name: "Limpieza de pasto artificial",
+    blurb:
+      "El precio depende del tamaño del pasto, con el tratamiento contra olores de mascotas incluido. Ahorra con un horario fijo.",
+  },
+  "bbq-grill-cleaning": {
+    name: "Limpieza de asador (BBQ)",
+    blurb: "El precio depende del tamaño del asador, de gas o de carbón.",
+  },
   "trash-can-cleaning": {
     name: "Lavado de botes de basura",
     blurb:

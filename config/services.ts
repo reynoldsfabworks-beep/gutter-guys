@@ -36,7 +36,8 @@ export type ServiceConfig = {
     | "spark"
     | "stump"
     | "truck"
-    | "turf";
+    | "turf"
+    | "grill";
   /**
    * Groups the services page: gutter work, driveways and concrete, yard
    * care, other cleaning around the home, lighting, or repairs and hauling.
@@ -193,8 +194,9 @@ export const services: ServiceConfig[] = [
   },
   // Added Dec 8, 2026 at Jacob's request: a job he enjoys and wants people
   // to notice, without leading the site. On the home page in every season
-  // and featured in spring and summer (src/content/seasonal.ts). Priced from
-  // photos until Jacob sets a price (`quotedOnSite` in config/business.ts).
+  // and featured in spring and summer (src/content/seasonal.ts). Set price
+  // since Dec 8, 2026: the `artificial-turf-cleaning` offer in
+  // config/offers.ts, kept cheap at Jacob's request.
   {
     slug: "artificial-turf-cleaning",
     name: "Artificial Turf Cleaning",
@@ -212,6 +214,28 @@ export const services: ServiceConfig[] = [
       "artificial turf pet odor",
       "dog urine smell artificial grass",
       "turf deodorizing",
+    ],
+  },
+  // Added Dec 8, 2026 at Jacob's request ("add grill cleaning like BBQ
+  // grill cleaning service"). Set prices: the `bbq-grill-cleaning` offer in
+  // config/offers.ts.
+  {
+    slug: "bbq-grill-cleaning",
+    name: "BBQ Grill Cleaning",
+    noun: "BBQ grill cleaning",
+    short: "BBQ grills",
+    enabled: true,
+    summary:
+      "Grates, burners and the inside of the grill scraped, degreased and scrubbed, then put back together and lit.",
+    icon: "grill",
+    group: "home",
+    keywords: [
+      "grill cleaning",
+      "barbecue grill cleaning",
+      "gas grill cleaning",
+      "BBQ cleaning service",
+      "outdoor kitchen grill cleaning",
+      "grill deep cleaning",
     ],
   },
   // Added Dec 6, 2026 (Jacob). Set prices approved Dec 7, 2026: the

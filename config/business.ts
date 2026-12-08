@@ -565,7 +565,6 @@ export const business: Business = {
       "welding-repairs",
       "stump-grinding",
       "junk-removal",
-      "artificial-turf-cleaning",
     ],
     // Owner's minimums, Dec 8, 2026. Each job is still priced after seeing it.
     quotedMinimums: {

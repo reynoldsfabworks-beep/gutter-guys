@@ -801,7 +801,7 @@ export const serviceContent: Record<string, ServiceContent> = {
   "artificial-turf-cleaning": {
     heading: "Artificial turf cleaning in the Bay Area",
     title: "Artificial Turf Cleaning in the Bay Area",
-    description: `Artificial turf cleaning for Bay Area yards: leaves and debris cleared, pet odors treated and the blades brushed up. Call ${business.phone.display}.`,
+    description: `Artificial turf cleaning for Bay Area yards at a low set price: leaves and debris cleared, pet odors treated and the blades brushed up. Book online.`,
     answer:
       "Artificial turf cleaning means clearing the leaves and debris out of the blades, treating the spots where pets go so they stop smelling, and brushing the blades back up so the turf looks even again. Bay Area summers bake pet smells into turf, so yards with dogs need it most.",
     includes: [
@@ -860,11 +860,86 @@ export const serviceContent: Record<string, ServiceContent> = {
         ],
       },
     ],
-    faqIds: ["quote", "trip-fee", "be-home"],
+    faqIds: ["book-online", "trip-fee", "be-home"],
     guides: [],
     cta: {
       heading: "Turf looking tired?",
-      body: photoBody("your turf and how big the area is"),
+      body: bookBody("an artificial turf cleaning"),
+    },
+  },
+
+  "bbq-grill-cleaning": {
+    heading: "BBQ grill cleaning in the Bay Area",
+    title: "BBQ Grill Cleaning in the Bay Area",
+    description: `BBQ grill cleaning for Bay Area homes at a set price: grates, burners and firebox degreased and scrubbed, and the grill lit to check the flame.`,
+    answer:
+      "BBQ grill cleaning means taking the grill apart, scraping and degreasing the grates, burners, flavor bars and the inside of the firebox, and putting it back together. Built-up grease is what causes flare-ups and uneven heat, so a clean grill cooks better and is less likely to catch fire.",
+    includes: [
+      "Taking out the grates, flavor bars or heat plates and the grease tray",
+      "Scraping and degreasing the grates",
+      "Brushing off the burners and clearing their gas holes",
+      "Scraping the grease and carbon out of the firebox and the lid",
+      "Emptying and cleaning the grease tray or drip pan",
+      "Wiping down the outside, knobs and side shelves",
+      "Putting it back together and lighting it to check the flame",
+    ],
+    excludes: [
+      "Repairs to gas lines, valves or the gas hookup",
+      "Replacing burners, igniters or grates (we tell you what looks worn)",
+      "Smokers, pizza ovens and other cookers (ask us for a price)",
+    ],
+    signs: [
+      "Flare-ups every time you cook",
+      "Hot and cold spots, or burners with weak or yellow flames",
+      "Black flakes falling onto the food",
+      "Grease dripping from under the grill",
+      "A grill that has not been cleaned since last summer",
+    ],
+    steps: [
+      {
+        title: "Take it apart",
+        body: "We shut off the gas and take out the grates, flavor bars and grease tray.",
+      },
+      {
+        title: "Degrease and scrub",
+        body: "Each part is scraped, degreased and scrubbed, and the firebox and lid are scraped clean.",
+      },
+      {
+        title: "Put it back and test",
+        body: "We put the grill back together, light it to check the flame and tell you about any worn parts.",
+      },
+    ],
+    sections: [
+      {
+        heading: "How often should a grill be cleaned?",
+        blocks: [
+          p(
+            "Once a year is enough for most families, before the summer grilling season. If you grill several times a week, twice a year keeps the grease from building up. Brushing the grates while they are still warm after each cook helps in between.",
+          ),
+        ],
+      },
+      {
+        heading: "Do you clean charcoal grills too?",
+        blocks: [
+          p(
+            "Yes. Please empty the ash before we come. We clean the grates, the bowl and the lid the same way.",
+          ),
+        ],
+      },
+      {
+        heading: "When can I cook on it again?",
+        blocks: [
+          p(
+            "Right away. We rinse off the cleaner and light the grill before we leave.",
+          ),
+        ],
+      },
+    ],
+    faqIds: ["book-online", "trip-fee", "be-home"],
+    guides: [],
+    cta: {
+      heading: "Grill ready for the next cookout?",
+      body: bookBody("a BBQ grill cleaning"),
     },
   },
 

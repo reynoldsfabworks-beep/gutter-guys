@@ -68,6 +68,11 @@ export const services: Translation["services"] = {
     summary:
       "Inaalis namin ang mga dahon at kalat, ginagamot ang amoy ng alagang hayop, at sinusuklay ang turf para tumayo ulit.",
   },
+  "bbq-grill-cleaning": {
+    name: "Paglilinis ng BBQ grill",
+    summary:
+      "Kinakayod, tinatanggalan ng mantika at kinukuskos ang grates, burner at loob ng grill, saka ibinabalik at sinisindihan.",
+  },
   "dumpster-area-cleaning": {
     name: "Paglilinis ng lugar ng dumpster",
     summary:
