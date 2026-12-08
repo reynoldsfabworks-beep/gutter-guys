@@ -17,11 +17,13 @@
  * `quoteForm`: the photo quote form in that language. When false, its "send
  * photos" buttons open the English form and say so.
  *
- * The booking form is in English only, for every language: booking agrees
- * to the terms, which are in English, and California's Civil Code 1632 names
- * exactly these four languages. Ask the lawyer before translating it
- * (docs/LEGAL_REVIEW.md, section 20). The "see prices and book" buttons open
- * the English form and say "(in English)" in the page's language.
+ * `bookingForm`: the online booking form in that language, with the
+ * booking terms translated next to it, at /es/reservar (/zh/book and so
+ * on). Booking agrees to the terms, and California's Civil Code 1632 names
+ * exactly these four languages, so this waited for the lawyer: on Dec 8,
+ * 2026 Jacob said the lawyer said it is OK (docs/LEGAL_REVIEW.md, section
+ * 20). When false, the "see prices and book" buttons open the English form
+ * and say "(in English)" in the page's language.
  */
 export type Language = {
   /** The name in its own language, for language links. */
@@ -34,6 +36,7 @@ export type Language = {
   ogLocale: string;
   listed: boolean;
   quoteForm: boolean;
+  bookingForm: boolean;
 };
 
 export const languages = {
@@ -46,6 +49,7 @@ export const languages = {
     // Jacob's request. No Spanish speaker has read it yet.
     listed: true,
     quoteForm: true,
+    bookingForm: true,
   },
   zh: {
     // Traditional characters: what most Bay Area Chinese readers (Cantonese
@@ -58,6 +62,7 @@ export const languages = {
     // Jacob's request. Not yet read by a Chinese speaker.
     listed: true,
     quoteForm: true,
+    bookingForm: true,
   },
   tl: {
     name: "Tagalog",
@@ -68,6 +73,7 @@ export const languages = {
     // Jacob's request. Not yet read by a Tagalog speaker.
     listed: true,
     quoteForm: true,
+    bookingForm: true,
   },
   vi: {
     name: "Tiếng Việt",
@@ -78,6 +84,7 @@ export const languages = {
     // Jacob's request. Not yet read by a Vietnamese speaker.
     listed: true,
     quoteForm: true,
+    bookingForm: true,
   },
 } satisfies Record<string, Language>;
 

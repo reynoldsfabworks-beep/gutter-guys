@@ -47,6 +47,20 @@ export const pages: Translation["pages"] = {
     heading: "索取報價",
     answer: `告訴我們您需要什麼工作、在哪個城市，最多附上三張照片，我們會回覆${business.freeQuotes ? "免費" : ""}報價。固定價格的工作，例如簷槽清潔，可以馬上上網查看價格並預約。`,
   },
+  book: {
+    title: "線上預約，價格固定",
+    description: `查看價格並線上預約 ${business.name}：簷槽、窗戶、烘乾機排氣管、低壓清洗、太陽能板、車道和庭院。`,
+    heading: "查看價格並預約",
+    answer:
+      "選擇工作，填幾項資料（例如房屋面積），馬上就能看到價格。然後選一天和兩小時的到達時段。預約時不用付任何費用。只要工作和您填的一樣，價格就是這樣；如果不一樣，我們會在開工前告訴您，您可以拒絕。",
+  },
+  bookManage: {
+    title: "您的預約",
+    description: `查看或取消您向 ${business.name} 的預約，或停止定期方案。`,
+    heading: "您的預約",
+    answer:
+      "您可以在這裡查看或取消預約，或停止定期方案。如要改到其他時間，請打電話或傳簡訊給我們（英語）。",
+  },
   quoteSent: {
     title: "詢價已送出",
     description:
@@ -112,7 +126,7 @@ export const pricing: Translation["pricing"] = {
   guardsHow: "依房屋大小和樓層計價，包含清潔。",
   quotedMinHow: "看過工作（照片或現場）後按件報價，最低 {min}。",
   quotedHow: "看過工作（照片或現場）後報價。",
-  linksOpenBooking: "連結會打開預約表格，表格是英文的。",
+  linksOpenBooking: "連結會打開中文的預約表格。",
   gutterHeading: "清潔簷槽要多少錢？",
   gutterIntroOnline:
     "依房屋大小列出的一般清潔總價，不含額外項目。預約時輸入房屋大小，就能看到確切價格。",

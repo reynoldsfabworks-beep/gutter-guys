@@ -10,6 +10,7 @@ import { Keep } from "@/components/ui/Keep";
 import { CameraIcon, CheckIcon, PhoneIcon } from "@/components/ui/icons";
 import type { Translation } from "@/content/i18n";
 import { jobsOnline } from "@/lib/cta";
+import { bookLink } from "@/lib/ctaIntl";
 import { pathFor } from "@/lib/i18n";
 
 /** The photo quote form in the page's language. Replies come in English. */
@@ -17,6 +18,7 @@ export function QuotePage({ t }: { t: Translation }) {
   const copy = t.pages.quote;
   const w = t.quotePage;
   const online = jobsOnline();
+  const book = bookLink(t);
   return (
     <>
       <PageIntro
@@ -39,13 +41,13 @@ export function QuotePage({ t }: { t: Translation }) {
                 <p className="mt-3">
                   {w.fasterBody}{" "}
                   <Link
-                    href="/book"
-                    hrefLang="en"
+                    href={book.href}
+                    hrefLang={book.english ? "en" : undefined}
                     className="font-semibold underline"
                   >
                     {w.fasterLink}
-                  </Link>{" "}
-                  {t.ui.inEnglish}
+                  </Link>
+                  {book.english ? ` ${t.ui.inEnglish}` : null}
                 </p>
               </div>
             ) : null}

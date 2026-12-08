@@ -1,17 +1,23 @@
 import type { Metadata } from "next";
 import type { PageKey, Translation } from "@/content/i18n";
+import { bookingMode } from "@/lib/bookingStatus";
 import { pathFor } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
 /** Title, description, canonical address and noindex for a translated page. */
 export function intlMetadata(t: Translation, page: PageKey): Metadata {
+  // With online booking off, the booking address shows the photo quote form,
+  // with the quote page's words, as in English.
+  const copy =
+    page === "book" && bookingMode() === "off" ? t.pages.quote : t.pages[page];
   return pageMetadata({
-    ...t.pages[page],
+    ...copy,
     path: pathFor(t.lang, page),
     lang: t.lang,
     absoluteTitle: page === "home",
-    // The thank-you page is never for search results.
-    noindex: page === "quoteSent",
+    // The thank-you page and each customer's booking page are never for
+    // search results.
+    noindex: page === "quoteSent" || page === "bookManage",
   });
 }
 

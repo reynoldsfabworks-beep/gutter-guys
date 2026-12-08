@@ -48,6 +48,20 @@ export const pages: Translation["pages"] = {
     heading: "Pida un precio",
     answer: `Díganos qué trabajo necesita y en qué ciudad, agregue hasta tres fotos y le respondemos con un precio${business.freeQuotes ? " sin costo" : ""}. Para trabajos con precio fijo, como la limpieza de canaletas, puede ver el precio y reservar en línea al momento.`,
   },
+  book: {
+    title: "Reserve en línea a precio fijo",
+    description: `Vea su precio y reserve en línea con ${business.name}: canaletas, ventanas, ductos de secadora, lavado a baja presión, paneles solares, entradas y jardín.`,
+    heading: "Vea su precio y reserve",
+    answer:
+      "Elija el trabajo, escriba unos datos como el tamaño de su casa y vea su precio al momento. Luego elija un día y un horario de llegada de dos horas. No paga nada al reservar. Si el trabajo es como lo describió, ese es el precio; si no, se lo decimos antes de empezar y puede decir que no.",
+  },
+  bookManage: {
+    title: "Su reserva",
+    description: `Vea o cancele una reserva con ${business.name}, o deje un plan de visitas.`,
+    heading: "Su reserva",
+    answer:
+      "Aquí puede ver o cancelar su reserva, o dejar un plan de visitas. Para cambiarla a otro horario, llámenos o mándenos un texto (en inglés).",
+  },
   quoteSent: {
     title: "Solicitud enviada",
     description:
@@ -122,8 +136,7 @@ export const pricing: Translation["pricing"] = {
     "El precio se da por trabajo después de verlo, en fotos o en persona, con un mínimo de {min}.",
   quotedHow:
     "El precio se da después de ver el trabajo, en fotos o en persona.",
-  linksOpenBooking:
-    "Los enlaces abren el formulario de reserva, que está en inglés.",
+  linksOpenBooking: "Los enlaces abren el formulario de reserva, en español.",
   gutterHeading: "¿Cuánto cuesta limpiar las canaletas?",
   gutterIntroOnline:
     "Totales típicos de una limpieza según el tamaño de la casa, sin extras. Ponga el tamaño de su casa al reservar para ver su precio exacto.",

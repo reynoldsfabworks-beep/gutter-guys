@@ -53,8 +53,10 @@ function strings(value: unknown, path = ""): [string, string][] {
   return [];
 }
 
-const braces = (s: string) =>
-  [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
+/** The {braces} a sentence fills in, each once. */
+const braces = (s: string) => [
+  ...new Set([...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort()),
+];
 
 describe.each(langs.map((l) => [languages[l].englishName, l] as const))(
   "%s pages",
@@ -144,11 +146,18 @@ describe.each(langs.map((l) => [languages[l].englishName, l] as const))(
 
     it("fill in the same {braces} as the Spanish words", () => {
       // Spanish was written first, so it is the reference. Chinese writes
-      // the state as 加州 rather than {state}.
+      // the state as 加州 rather than {state}, and puts the unit in the
+      // field's own label ("籬笆長度（英尺）") rather than {units}.
       const reference = new Map(strings(translations.es));
       for (const [path, text] of strings(t)) {
         const want = braces(reference.get(path) ?? "").filter(
-          (b) => !(lang === "zh" && b === "state"),
+          (b) =>
+            !(lang === "zh" && b === "state") &&
+            !(
+              lang === "zh" &&
+              path === "bookingForm.form.countLabel" &&
+              b === "units"
+            ),
         );
         expect(braces(text), `${lang} ${path}`).toEqual(want);
       }
@@ -171,8 +180,9 @@ describe.each(langs.map((l) => [languages[l].englishName, l] as const))(
         expect(existsSync(file), file).toBe(true);
         expect(langOf(path)).toBe(lang);
         const english = englishPages[page as keyof typeof englishPages];
-        if (page === "quoteSent") {
-          // A language link on a thank-you page goes to the home page.
+        if (page === "quoteSent" || page === "bookManage") {
+          // A language link on a thank-you or cancel page goes to the home
+          // page (the cancel page needs the customer's own link).
           expect(toEnglish(path)).toBe("/");
           expect(toLanguage(lang, english)).toBe(pathFor(lang, "home"));
         } else {

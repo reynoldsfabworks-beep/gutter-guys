@@ -1,4 +1,5 @@
 import { connection } from "next/server";
+import { isLang } from "@config/languages";
 import {
   bookingDeps,
   clientIp,
@@ -12,7 +13,7 @@ import { cancelByToken, viewVisit } from "@/lib/visits";
 const limiter = createRateLimiter({ limit: 20, windowMs: 10 * 60 * 1000 });
 
 /**
- * POST /api/booking/manage { token, action: "view" | "cancel" }
+ * POST /api/booking/manage { token, action: "view" | "cancel", lang? }
  * The token comes from the link fragment, so it never reaches server logs.
  */
 export async function POST(request: Request) {
@@ -27,7 +28,7 @@ export async function POST(request: Request) {
   const deps = bookingDeps();
   if (deps instanceof Response) return deps;
 
-  let body: { token?: unknown; action?: unknown };
+  let body: { token?: unknown; action?: unknown; lang?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -40,7 +41,12 @@ export async function POST(request: Request) {
       const r = await cancelByToken(deps, token);
       return json(r, r.ok ? 200 : r.error === "too_late" ? 409 : 404);
     }
-    const r = await viewVisit(deps, token);
+    // A translated cancel page sends its language ("es", "zh", "tl", "vi").
+    const lang =
+      typeof body.lang === "string" && isLang(body.lang)
+        ? body.lang
+        : undefined;
+    const r = await viewVisit(deps, token, lang);
     return json(r, r.ok ? 200 : 404);
   } catch (err) {
     return storeFailure(

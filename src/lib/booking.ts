@@ -131,8 +131,8 @@ export function addMonths(date: string, months: number): string {
 }
 
 /** "December 2027" */
-export function formatMonth(date: string): string {
-  return new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", {
+export function formatMonth(date: string, locale = "en-US"): string {
+  return new Date(`${date}T12:00:00Z`).toLocaleDateString(locale, {
     month: "long",
     year: "numeric",
     timeZone: "UTC",
@@ -279,7 +279,15 @@ export function formatClock(time: string): string {
 export function formatWindow(
   slot: Pick<Slot, "start" | "arrivalEnd">,
   timeZone: string,
+  locale = "en-US",
 ): string {
+  // Other languages: the browser's own words, "8:00–10:00 a.m.".
+  if (locale !== "en-US")
+    return new Intl.DateTimeFormat(locale, {
+      hour: "numeric",
+      minute: "2-digit",
+      timeZone,
+    }).formatRange(slot.start, slot.arrivalEnd);
   const from = localParts(slot.start, timeZone).time;
   const to = localParts(slot.arrivalEnd, timeZone).time;
   const a = formatClock(from);
@@ -291,8 +299,8 @@ export function formatWindow(
 }
 
 /** "Thursday, December 10" */
-export function formatDay(date: string): string {
-  return new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", {
+export function formatDay(date: string, locale = "en-US"): string {
+  return new Date(`${date}T12:00:00Z`).toLocaleDateString(locale, {
     weekday: "long",
     month: "long",
     day: "numeric",

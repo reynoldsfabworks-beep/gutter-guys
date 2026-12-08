@@ -54,6 +54,8 @@ import type {
 import { absoluteUrl } from "./site";
 import { ownerReferrals, undoReferrals, type OwnerReferral } from "./referrals";
 import { zipZone } from "./zipZones";
+import { bookingLang } from "./bookingIntl";
+import type { Lang } from "@config/languages";
 
 /**
  * Free quote visits on the site's own calendar. The database and email come
@@ -99,11 +101,15 @@ export type PublicSlot = {
   nearby?: boolean;
 };
 
-export const toPublic = (s: Slot, tz: string): PublicSlot => ({
+export const toPublic = (
+  s: Slot,
+  tz: string,
+  locale = "en-US",
+): PublicSlot => ({
   id: s.id,
   date: s.date,
-  day: formatDay(s.date),
-  window: formatWindow(s, tz),
+  day: formatDay(s.date, locale),
+  window: formatWindow(s, tz, locale),
 });
 
 export const serviceLabels = (values: string[]) =>
@@ -178,6 +184,7 @@ export async function listOpenSlots(
   deps: Deps,
   job?: JobLength,
   zip?: string,
+  locale?: string,
 ): Promise<PublicSlot[]> {
   const b = settings();
   const all = candidateSlots(b, deps.now(), job);
@@ -189,7 +196,7 @@ export async function listOpenSlots(
     zip ? nearbyDates(deps.store, zip, from, to) : new Set<string>(),
   ]);
   return openSlots(all, busy).map((s) => ({
-    ...toPublic(s, b.timeZone),
+    ...toPublic(s, b.timeZone, locale),
     ...(near.has(s.date) ? { nearby: true } : {}),
   }));
 }
@@ -481,12 +488,22 @@ async function loadByToken(deps: Deps, token: string) {
 export async function viewVisit(
   deps: Deps,
   token: string,
+  /** A translated cancel page: names, days and times in its language. */
+  lang?: Lang,
 ): Promise<ViewResult> {
   const r = await loadByToken(deps, token);
   if (r.error !== undefined) return { ok: false, error: r.error };
   const b = settings();
+  const l = lang ? bookingLang(lang) : null;
+  const jobName = (offer: string, name: string) =>
+    l ? l.jobName(offer, name) : name;
   const plan = r.plan
-    ? { plan: { label: r.plan.label, name: r.plan.name } }
+    ? {
+        plan: {
+          label: l ? l.planLabel(r.plan.offer, r.plan.label) : r.plan.label,
+          name: jobName(r.plan.offer, r.plan.name),
+        },
+      }
     : {};
   if (!r.visit)
     return {
@@ -501,13 +518,27 @@ export async function viewVisit(
   return {
     ok: true,
     status: v.start <= deps.now() ? "past" : "booked",
-    day: formatDay(v.date),
+    day: formatDay(v.date, l?.locale),
     window: formatWindow(
       { start: v.start, arrivalEnd: v.arrivalEnd },
       b.timeZone,
+      l?.locale,
     ),
-    services: v.job ? [v.job.name] : serviceLabels(v.services),
-    ...(v.job ? { job: { name: v.job.name, total: v.job.total } } : {}),
+    services: v.job
+      ? [jobName(v.job.offer, v.job.name)]
+      : v.services.map((slug, i) =>
+          l
+            ? l.serviceName(slug, serviceLabels(v.services)[i])
+            : serviceLabels(v.services)[i],
+        ),
+    ...(v.job
+      ? {
+          job: {
+            name: jobName(v.job.offer, v.job.name),
+            total: v.job.total,
+          },
+        }
+      : {}),
     ...plan,
   };
 }

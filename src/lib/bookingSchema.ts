@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { langs, type Lang } from "@config/languages";
 import { serviceOptions } from "./quoteSchema";
 import { DATE_RE, END_TIME_RE, TIME_RE } from "./booking";
 
@@ -6,66 +7,76 @@ import { DATE_RE, END_TIME_RE, TIME_RE } from "./booking";
 export const visitServiceOptions = serviceOptions;
 
 const phoneDigits = (v: string) => v.replace(/\D/g, "");
+
+/**
+ * The form's error messages in English. A translated booking form shows its
+ * own words for each (src/content/<lang>/bookingForm.ts), matched by key.
+ */
+export const bookingMessages = {
+  name: "Please tell us your name.",
+  nameLong: "That name is too long.",
+  phone: "Please enter a 10-digit phone number.",
+  email: "Please enter a valid email address.",
+  emailLong: "That email address is too long.",
+  street: "Please enter the street address of the home.",
+  streetLong: "That address is too long.",
+  city: "Please enter the city.",
+  cityLong: "That city name is too long.",
+  zip: "Please enter a 5-digit ZIP code.",
+  notesLong: "Please keep notes under 500 characters.",
+  consent: "Please tick the box to agree to the booking terms.",
+  slot: "Please pick a day and arrival window.",
+  giftLong: "That gift certificate code is too long.",
+} as const;
+
+export type BookingMessageKey = keyof typeof bookingMessages;
+
+/** The message in another language's words, by matching the English one. */
+export function translateBookingMessage(
+  message: string,
+  words: Record<BookingMessageKey, string>,
+): string {
+  const key = (Object.keys(bookingMessages) as BookingMessageKey[]).find(
+    (k) => bookingMessages[k] === message,
+  );
+  return key ? words[key] : message;
+}
+
+const m = bookingMessages;
 const serviceValues = visitServiceOptions.map((o) => o.value);
 
 /** Who and where: the same on a quote visit and a booked job. */
 const contactFields = {
-  name: z
-    .string()
-    .trim()
-    .min(1, "Please tell us your name.")
-    .max(100, "That name is too long."),
+  name: z.string().trim().min(1, m.name).max(100, m.nameLong),
   phone: z
     .string()
     .trim()
     .max(30)
     .refine(
       (v) => phoneDigits(v).length >= 10 && phoneDigits(v).length <= 11,
-      "Please enter a 10-digit phone number.",
+      m.phone,
     ),
   email: z
     .string()
     .trim()
-    .pipe(
-      z.union([
-        z.literal(""),
-        z
-          .email("Please enter a valid email address.")
-          .max(200, "That email address is too long."),
-      ]),
-    ),
-  street: z
-    .string()
-    .trim()
-    .min(3, "Please enter the street address of the home.")
-    .max(120, "That address is too long."),
-  city: z
-    .string()
-    .trim()
-    .min(2, "Please enter the city.")
-    .max(60, "That city name is too long."),
+    .pipe(z.union([z.literal(""), z.email(m.email).max(200, m.emailLong)])),
+  street: z.string().trim().min(3, m.street).max(120, m.streetLong),
+  city: z.string().trim().min(2, m.city).max(60, m.cityLong),
   zip: z
     .string()
     .trim()
-    .regex(/^\d{5}(-\d{4})?$/, "Please enter a 5-digit ZIP code."),
-  notes: z
-    .string()
-    .trim()
-    .max(500, "Please keep notes under 500 characters.")
-    .default(""),
+    .regex(/^\d{5}(-\d{4})?$/, m.zip),
+  notes: z.string().trim().max(500, m.notesLong).default(""),
   consent: z.literal("yes", {
-    error: "Please tick the box to agree to the booking terms.",
+    error: m.consent,
   }),
   /** Honeypot: people never see or fill this. */
   company: z.string().max(200).default(""),
 };
 
 const slotField = z
-  .string({ error: "Please pick a day and arrival window." })
-  .regex(
-    /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/,
-    "Please pick a day and arrival window.",
-  );
+  .string({ error: m.slot })
+  .regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, m.slot);
 
 export const visitSchema = z.object({
   services: z
@@ -106,12 +117,16 @@ export const jobSchema = z.object({
   remind: z.string().max(5).optional(),
   /** "yes" to pay for a plan's first year up front. */
   prepay: z.string().max(5).optional(),
+  /**
+   * The language of the booking page ("es", "zh", "tl", "vi"); left out on
+   * the English page. The customer's confirmation is sent in it.
+   */
+  lang: z
+    .enum(langs as [Lang, ...Lang[]])
+    .optional()
+    .catch(undefined),
   /** A gift certificate code, as typed. */
-  gift: z
-    .string()
-    .trim()
-    .max(20, "That gift certificate code is too long.")
-    .default(""),
+  gift: z.string().trim().max(20, m.giftLong).default(""),
   ...contactFields,
 });
 

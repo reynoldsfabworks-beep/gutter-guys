@@ -42,6 +42,14 @@ import {
   unusedPrepaid,
 } from "./homePlans";
 import { absoluteUrl } from "./site";
+import { languages } from "@config/languages";
+import {
+  bookingEn,
+  lowerFirst,
+  type BookingWords,
+} from "@/content/bookingForm";
+import { fill } from "@/content/i18n";
+import { bookingLang } from "./bookingIntl";
 import { applyReferrals, saveReferrals, type ReferralUse } from "./referrals";
 import { bestPromo, promoDeals, promoSavingLabel } from "./promoDiscount";
 import { livePromos, promoToday } from "./promos";
@@ -147,36 +155,57 @@ export type JobBookResult =
     };
 
 /** Discounts taken off a job's total, in the order they were applied. */
-const savingsOf = (j: JobDetails) => [
+const savingsOf = (j: JobDetails, w: BookingWords = bookingEn) => [
   ...(j.secondPlanOff
-    ? [{ label: "Second plan at your home", amount: j.secondPlanOff }]
+    ? [{ label: w.savings.secondPlan, amount: j.secondPlanOff }]
     : []),
   ...(j.prepaid?.off
-    ? [{ label: "Year paid up front", amount: j.prepaid.off }]
+    ? [{ label: w.savings.prepaid, amount: j.prepaid.off }]
     : []),
   ...(j.promoOff
-    ? [{ label: promoSavingLabel(j.promo), amount: j.promoOff }]
+    ? [{ label: promoSavingLabel(j.promo, w), amount: j.promoOff }]
     : []),
-  ...(j.neighborOff ? [{ label: "Neighbor deal", amount: j.neighborOff }] : []),
+  ...(j.neighborOff
+    ? [{ label: w.savings.neighbor, amount: j.neighborOff }]
+    : []),
   ...(j.referralOff
-    ? [{ label: "Friend referral", amount: j.referralOff }]
+    ? [{ label: w.savings.friend, amount: j.referralOff }]
     : []),
-  ...(j.creditOff
-    ? [{ label: "Your referral credit", amount: j.creditOff }]
-    : []),
+  ...(j.creditOff ? [{ label: w.savings.credit, amount: j.creditOff }] : []),
 ];
 
-const toSummary = (j: JobDetails, perVisit?: number): JobSummary => {
-  const savings = savingsOf(j);
+/**
+ * The job's words in the customer's language: name, size, price lines and
+ * plan. The amounts are the English job's, line for line.
+ */
+type JobWords = Pick<JobDetails, "name" | "size" | "lines"> & {
+  plan?: string;
+  w: BookingWords;
+};
+
+const englishWords = (j: JobDetails): JobWords => ({
+  name: j.name,
+  size: j.size,
+  lines: j.lines,
+  plan: j.plan?.label,
+  w: bookingEn,
+});
+
+const toSummary = (
+  j: JobDetails,
+  perVisit?: number,
+  jw: JobWords = englishWords(j),
+): JobSummary => {
+  const savings = savingsOf(j, jw.w);
   return {
-    name: j.name,
-    size: j.size,
-    lines: j.lines,
+    name: jw.name,
+    size: jw.size,
+    lines: jw.lines,
     tripFee: j.tripFee,
     total: j.total,
-    length: formatMinutes(j.minutes),
+    length: formatMinutes(j.minutes, jw.w.quote),
     ...(j.plan && perVisit !== undefined
-      ? { plan: { label: j.plan.label, perVisit } }
+      ? { plan: { label: jw.plan ?? j.plan.label, perVisit } }
       : {}),
     ...(savings.length > 0 ? { savings } : {}),
     ...(j.prepaid
@@ -193,17 +222,30 @@ const toSummary = (j: JobDetails, perVisit?: number): JobSummary => {
 };
 
 /** Plain-text price lines for emails. */
-const priceLines = (j: JobDetails) => [
-  ...j.lines.map((l) => `  ${l.label}: ${dollars(l.amount)}`),
-  ...(j.tripFee ? [`  Trip fee: ${dollars(j.tripFee)}`] : []),
-  ...savingsOf(j).map((s) => `  ${s.label}: ${dollars(-s.amount)}`),
-  `  Total: ${dollars(j.total)}`,
-  ...(j.prepaid
-    ? [
-        `  Paid at this visit for the plan's first year: ${j.prepaid.visits} visits, ${dollars(j.prepaid.total)}`,
-      ]
-    : []),
-];
+const priceLines = (j: JobDetails, jw: JobWords = englishWords(j)) => {
+  const e = jw.w.email;
+  return [
+    ...jw.lines.map((l) => `  ${l.label}: ${dollars(l.amount)}`),
+    ...(j.tripFee ? [`  ${e.tripFee}: ${dollars(j.tripFee)}`] : []),
+    ...savingsOf(j, jw.w).map((s) => `  ${s.label}: ${dollars(-s.amount)}`),
+    `  ${e.total}: ${dollars(j.total)}`,
+    ...(j.prepaid
+      ? [
+          `  ${fill(e.prepaidLine, {
+            visits: j.prepaid.visits,
+            total: dollars(j.prepaid.total),
+          })}`,
+        ]
+      : []),
+  ];
+};
+
+/** "When:   ", lined up: each label padded to the longest, plus two spaces. */
+const labeler = (labels: string[]) => {
+  const width = Math.max(...labels.map((l) => l.length + 1)) + 2;
+  return (label: string, value: string) =>
+    `${`${label}:`.padEnd(width)}${value}`;
+};
 
 /** Books a job at its price: checks the price, the area and the time, saves it, sends emails. */
 export async function bookJob(deps: Deps, d: JobData): Promise<JobBookResult> {
@@ -215,6 +257,13 @@ export async function bookJob(deps: Deps, d: JobData): Promise<JobBookResult> {
     return { ok: false, error: "invalid" };
   }
   const q = priced.quote;
+  // A translated booking page: the customer's words come from the same job
+  // priced in their language. Owner emails and the calendar stay in English.
+  const l = d.lang ? bookingLang(d.lang) : null;
+  const local = l
+    ? quoteJob({ ...d.job, zip: d.zip }, { offers: l.offers, words: l.w.quote })
+    : null;
+  const lq = local?.ok ? local.quote : null;
   const length = jobLength(q);
   if (candidateSlots(b, deps.now(), length).length === 0)
     return { ok: false, error: "too_long" };
@@ -415,7 +464,6 @@ export async function bookJob(deps: Deps, d: JobData): Promise<JobBookResult> {
     { name: d.name, phone: d.phone },
     refs,
   );
-  const refLink = own ? absoluteUrl(`/book?ref=${own.code}`) : null;
   const referralNote = refs.referrer
     ? `Referred by ${refs.referrer.name} (${refs.referrer.phone}). They now have ${refs.referrer.credits} referral ${refs.referrer.credits === 1 ? "credit" : "credits"} for ${referral?.referrerPercent}% off their next job.`
     : "";
@@ -440,12 +488,34 @@ export async function bookJob(deps: Deps, d: JobData): Promise<JobBookResult> {
   const remindAround = reminder ? formatMonth(reminder.due) : null;
 
   const pub = toPublic(slot, b.timeZone);
+  const locale = l?.locale;
+  // The customer's day, window and month, in their language.
+  const theirs = {
+    slot: toPublic(slot, b.timeZone, locale),
+    remindAround: reminder ? formatMonth(reminder.due, locale) : null,
+  };
   const address = addressOf(visit);
   const token = visitToken(deps.linkSecret, visit.id);
   const share =
     neighborDiscount > 0 ? neighborToken(deps.linkSecret, visit.id) : null;
   const job = visit.job!;
-  const verb = business.phone.texts ? "call or text" : "call";
+  const w = l?.w ?? bookingEn;
+  const jw: JobWords =
+    l && lq && lq.lines.length === job.lines.length
+      ? {
+          name: lq.offer.name,
+          size: lq.size,
+          lines: job.lines.map((line, i) => ({
+            label: lq.lines[i].label,
+            amount: line.amount,
+          })),
+          plan: lq.plan?.label,
+          w,
+        }
+      : englishWords(job);
+  const theirVerb = business.phone.texts ? w.verb.callOrText : w.verb.call;
+  const bookPath = l?.bookPath ?? "/book";
+  const managePath = l?.managePath ?? "/quote/manage";
   const planLine = plan
     ? `Plan:    ${plan.label}, ${dollars(plan.perVisit)} each visit, same weekday and window`
     : null;
@@ -512,6 +582,12 @@ export async function bookJob(deps: Deps, d: JobData): Promise<JobBookResult> {
       ...(job.creditOff
         ? ["", "Referral credit: this customer used one of their credits."]
         : []),
+      ...(l
+        ? [
+            "",
+            `Language: booked on the ${languages[l.lang].englishName} page. Their confirmation email is in ${languages[l.lang].englishName}; calls, texts and the visit are in English.`,
+          ]
+        : []),
       "",
       `Name:    ${visit.name}`,
       `Phone:   ${visit.phone}`,
@@ -527,59 +603,96 @@ export async function bookJob(deps: Deps, d: JobData): Promise<JobBookResult> {
     ics: { filename: "job.ics", content: visitIcs(visit, true, deps.now()) },
   });
 
-  const prep = getOffer(job.offer)?.prep;
+  const prep = (l ? lq?.offer : getOffer(job.offer))?.prep;
+  const e = w.email;
+  const row = labeler([e.when, e.where, e.what, ...(plan ? [e.plan] : [])]);
+  const theirPlan =
+    plan && jw.plan
+      ? fill(e.planValue, { label: jw.plan, price: dollars(plan.perVisit) })
+      : null;
   const emailed = visit.email
     ? await deps.notify({
         to: visit.email,
-        subject: `Booked: ${job.name} with ${business.name}, ${pub.day}, ${pub.window}`,
+        subject: fill(e.subject, {
+          job: jw.name,
+          name: business.name,
+          day: theirs.slot.day,
+          window: theirs.slot.window,
+        }),
         text: [
-          `Hi ${visit.name},`,
+          fill(e.hi, { name: visit.name }),
           "",
-          `Your ${job.name.toLowerCase()} with ${business.name} is booked.`,
+          fill(e.booked, { job: lowerFirst(jw.name), name: business.name }),
           "",
-          `When:   ${pub.day}, arrival window ${pub.window}`,
-          `Where:  ${address}`,
-          `What:   ${job.name} (${job.size})`,
-          ...(planLine ? [planLine.replace("Plan:    ", "Plan:   ")] : []),
+          row(
+            e.when,
+            fill(w.booked.whenValue, {
+              day: theirs.slot.day,
+              window: theirs.slot.window,
+            }),
+          ),
+          row(e.where, address),
+          row(e.what, fill(e.whatValue, { job: jw.name, size: jw.size })),
+          ...(theirPlan ? [row(e.plan, theirPlan)] : []),
           "",
-          "Your price:",
-          ...priceLines(job),
+          e.yourPrice,
+          ...priceLines(job, jw),
           "",
-          "This is the price as long as the job matches what you entered. If it does not, we tell you the new price before we start, and you can say no at no charge.",
-          ...(prepaidLine
+          e.priceNote,
+          ...(plan?.prepaid && job.prepaid
             ? [
                 "",
-                `${prepaidLine} If you stop the plan, we refund the visits you have not had.`,
+                fill(e.prepaid, {
+                  visits: job.prepaid.visits,
+                  until: formatDay(plan.prepaid.until, locale),
+                  total: dollars(job.prepaid.total),
+                }),
               ]
             : []),
           ...(job.gift
             ? [
                 "",
-                `Gift certificate ${job.gift.code}: it has ${dollars(job.gift.balance)} left, and we take it off your total when we finish.`,
+                fill(e.gift, {
+                  code: job.gift.code,
+                  balance: dollars(job.gift.balance),
+                }),
               ]
             : []),
-          ...(prep ? ["", `Before we come: ${prep}`] : []),
-          ...(remindAround
+          ...(prep ? ["", fill(e.before, { prep })] : []),
+          ...(theirs.remindAround
             ? [
                 "",
-                `Reminder: you asked for a text when your ${job.name.toLowerCase()} is due again. We will send it around ${remindAround}. If you change your mind, just tell us.`,
+                fill(e.reminder, {
+                  job: lowerFirst(jw.name),
+                  month: theirs.remindAround,
+                }),
               ]
             : []),
           ...(share
             ? [
                 "",
-                `Neighbor deal: send this link to a neighbor in your ZIP code. If they book a job for the same day, you each get ${dollars(neighborDiscount)} off: ${absoluteUrl(`/book?neighbor=${share}`)}`,
+                fill(e.neighbor, {
+                  amount: dollars(neighborDiscount),
+                  url: absoluteUrl(`${bookPath}?neighbor=${share}`),
+                }),
               ]
             : []),
-          ...(refLink && referral
+          ...(own && referral
             ? [
                 "",
-                `Refer a friend: send them this link. They get ${referral.friendPercent}% off their first job, and you get ${referral.referrerPercent}% off your next one: ${refLink}`,
+                fill(e.refer, {
+                  friend: referral.friendPercent,
+                  referrer: referral.referrerPercent,
+                  url: absoluteUrl(`${bookPath}?ref=${own.code}`),
+                }),
               ]
             : []),
           "",
-          `To cancel${plan ? " or stop your plan" : ""}, use this link: ${absoluteUrl(`/quote/manage#${token}`)}`,
-          `To change the time, ${verb} ${business.phone.display}.`,
+          fill(plan ? e.cancelPlan : e.cancel, {
+            url: absoluteUrl(`${managePath}#${token}`),
+          }),
+          fill(e.change, { verb: theirVerb, phone: business.phone.display }),
+          ...(e.translated ? ["", e.translated] : []),
           "",
           business.name,
         ].join("\n"),
@@ -594,11 +707,11 @@ export async function bookJob(deps: Deps, d: JobData): Promise<JobBookResult> {
     ok: true,
     token,
     neighbor: share,
-    slot: pub,
+    slot: theirs.slot,
     address,
-    job: toSummary(job, plan?.perVisit),
+    job: toSummary(job, plan?.perVisit, jw),
     ...(own ? { refCode: own.code } : {}),
-    ...(remindAround ? { remindAround } : {}),
+    ...(theirs.remindAround ? { remindAround: theirs.remindAround } : {}),
     emailed,
     ics: {
       uid: `${visit.id}@gutter-guys`,

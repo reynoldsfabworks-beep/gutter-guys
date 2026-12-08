@@ -114,5 +114,15 @@ export function promoBookNote(off: PromoOff): string {
 }
 
 /** The line in a price summary, receipt or email. */
-export const promoSavingLabel = (headline?: string) =>
-  headline ? `Promotion: ${headline}` : "Promotion";
+export const promoSavingLabel = (
+  headline?: string,
+  /** A translated booking form's words; the headline stays as written. */
+  w?: { savings: { promo: string; promoPlain: string } },
+) =>
+  w
+    ? headline
+      ? w.savings.promo.replace("{headline}", headline)
+      : w.savings.promoPlain
+    : headline
+      ? `Promotion: ${headline}`
+      : "Promotion";

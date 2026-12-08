@@ -48,6 +48,20 @@ export const pages: Translation["pages"] = {
     heading: "Hỏi giá",
     answer: `Cho chúng tôi biết quý khách cần làm việc gì và ở thành phố nào, thêm tối đa ba tấm hình, chúng tôi sẽ trả lời với giá${business.freeQuotes ? " miễn phí" : ""}. Với các việc có giá cố định, như vệ sinh máng xối, quý khách có thể xem giá và đặt lịch ngay trên mạng.`,
   },
+  book: {
+    title: "Đặt lịch trực tuyến với giá cố định",
+    description: `Xem giá và đặt lịch trực tuyến với ${business.name}: máng xối, cửa sổ, ống thông hơi máy sấy, rửa áp lực thấp, tấm pin mặt trời, lối xe chạy và sân vườn.`,
+    heading: "Xem giá và đặt lịch",
+    answer:
+      "Chọn công việc, nhập vài thông tin như diện tích nhà, và xem giá ngay. Sau đó chọn ngày và khung giờ đến hai tiếng. Không phải trả gì khi đặt lịch. Nếu công việc đúng như quý khách đã nhập, đó là giá; nếu không, chúng tôi sẽ báo trước khi bắt đầu và quý khách có thể từ chối.",
+  },
+  bookManage: {
+    title: "Lịch hẹn của quý khách",
+    description: `Xem hoặc hủy lịch hẹn với ${business.name}, hoặc ngừng gói định kỳ.`,
+    heading: "Lịch hẹn của quý khách",
+    answer:
+      "Tại đây quý khách có thể xem hoặc hủy lịch hẹn, hoặc ngừng gói định kỳ. Để đổi sang giờ khác, xin gọi hoặc nhắn tin cho chúng tôi (bằng tiếng Anh).",
+  },
   quoteSent: {
     title: "Đã gửi yêu cầu",
     description:
@@ -119,7 +133,7 @@ export const pricing: Translation["pricing"] = {
   quotedMinHow:
     "Báo giá theo từng việc sau khi xem, qua hình hoặc tận nơi, tối thiểu {min}.",
   quotedHow: "Báo giá sau khi xem công việc, qua hình hoặc tận nơi.",
-  linksOpenBooking: "Các liên kết mở mẫu đặt lịch, mẫu này bằng tiếng Anh.",
+  linksOpenBooking: "Các liên kết mở mẫu đặt lịch bằng tiếng Việt.",
   gutterHeading: "Vệ sinh máng xối giá bao nhiêu?",
   gutterIntroOnline:
     "Tổng giá thông thường của một lần vệ sinh theo diện tích nhà, chưa tính phần thêm. Nhập diện tích nhà khi đặt lịch để xem giá chính xác.",

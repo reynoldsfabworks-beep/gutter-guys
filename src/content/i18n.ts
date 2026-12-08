@@ -1,4 +1,5 @@
 import type { Lang } from "@config/languages";
+import type { BookingWords } from "./bookingForm";
 import type { QuoteFormWords } from "./quoteForm";
 
 /**
@@ -19,7 +20,9 @@ export type PageKey =
   | "pricing"
   | "contact"
   | "quote"
-  | "quoteSent";
+  | "quoteSent"
+  | "book"
+  | "bookManage";
 
 export type PageCopy = {
   /** For the browser tab and search results. */
@@ -28,6 +31,65 @@ export type PageCopy = {
   description: string;
   heading: string;
   answer: string;
+};
+
+/**
+ * The rest of a job's words on the booking form, besides its name and blurb
+ * (`offers`), keyed like config/offers.ts. Prices and times always come
+ * from there.
+ */
+export type OfferWords = {
+  /** What the price covers. */
+  includes: string;
+  /** How to get ready, when the English offer has it. */
+  prep?: string;
+  /** For jobs priced by a size choice, a count or hours. */
+  measure?: {
+    label: string;
+    unit?: string;
+    units?: string;
+    hint?: string;
+    /** Size choices, by option id. */
+    options?: Record<string, string>;
+  };
+  /** Add-ons, by extra id. */
+  extras?: Record<
+    string,
+    { label: string; hint?: string; unit?: string; units?: string }
+  >;
+  /** Repeat plans, by plan id. */
+  plans?: Record<string, string>;
+  bundle?: string;
+};
+
+/** The booking page around the form. */
+export type BookPageWords = {
+  /** Breadcrumb. */
+  trail: string;
+  howHeading: string;
+  /** {hours} is the arrival window. */
+  points: string[];
+  /** {near}, {city} and {fees}: the trip fee point. */
+  tripPoint: string;
+  /** {fee} {miles}: one trip fee, joined with ", ". */
+  tripFee: string;
+  /** The booking terms, translated (docs/LEGAL_REVIEW.md, section 20). */
+  termsHeading: string;
+  termsIntro: string;
+  /**
+   * The booking section of the English terms, point by point. {miles},
+   * {city}, {hours}, {free} (the free-visit sentence or nothing) and
+   * {verbing} ("calling or texting").
+   */
+  terms: string[];
+  termsFree: string;
+  termsVerbing: { callOrText: string; call: string };
+  termsFull: string;
+  notListedHeading: string;
+  /** {link} {phone}: with texting on, and off. */
+  notListed: string;
+  notListedNoText: string;
+  notListedLink: string;
 };
 
 /** A service's own page in a language: what it is and what it includes. */
@@ -166,6 +228,11 @@ export type Translation = {
   >;
   offers: Record<string, { name: string; blurb: string }>;
   quoteForm: QuoteFormWords;
+  /** The booking form's own words, and the rest of each job's words. */
+  bookingForm: BookingWords;
+  bookingOffers: Record<string, OfferWords>;
+  /** The booking page around the form. */
+  bookPage: BookPageWords;
 
   home: {
     servicesHeading: string;

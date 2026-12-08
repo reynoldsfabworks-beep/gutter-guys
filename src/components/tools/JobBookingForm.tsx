@@ -14,6 +14,7 @@ import {
   tripFees,
   type Offer,
 } from "@config/offers";
+import type { Lang } from "@config/languages";
 import { trackEvent } from "@/lib/analytics";
 import {
   addMonths,
@@ -25,7 +26,7 @@ import {
   slotsByDay,
   type JobLength,
 } from "@/lib/booking";
-import { jobSchema } from "@/lib/bookingSchema";
+import { jobSchema, translateBookingMessage } from "@/lib/bookingSchema";
 import { prepayFor } from "@/lib/homePlans";
 import {
   bestPromo,
@@ -38,7 +39,6 @@ import {
   dollars,
   formatMinutes,
   fromPrice,
-  getOffer,
   inSeason,
   planAllowed,
   priceText,
@@ -52,7 +52,14 @@ import { workPromise } from "@/lib/workPromise";
 import { zipZone } from "@/lib/zipZones";
 import { FieldError, TextField, cardClass, inputClass } from "./BookingForm";
 import { SavePrice } from "./SavePrice";
+import { Fill } from "@/components/ui/Fill";
 import { Keep } from "@/components/ui/Keep";
+import {
+  bookingEn,
+  lowerFirst,
+  type BookingWords,
+} from "@/content/bookingForm";
+import { fill } from "@/content/i18n";
 
 type PublicSlot = {
   id: string;
@@ -131,43 +138,71 @@ type Booked = {
 };
 
 /** "a year", "6 months" */
-const inAbout = (months: number) =>
+const inAbout = (months: number, w: BookingWords) =>
   months === 12
-    ? "a year"
+    ? w.form.inAboutYear
     : months % 12 === 0
-      ? `${months / 12} years`
-      : `${months} months`;
+      ? fill(w.form.inAboutYears, { n: months / 12 })
+      : fill(w.form.inAboutMonths, { n: months });
 
-const verb = business.phone.texts ? "call or text" : "call";
 const sms = `sms:${business.phone.e164}`;
 
-const quoteMessages: Record<QuoteError, [Field, string]> = {
-  offer: ["offer", "Please choose a service."],
+/** The form's messages for problems the price check finds. */
+const quoteMessages = (
+  w: BookingWords,
+): Record<QuoteError, [Field, string]> => ({
+  offer: ["offer", w.errors.offer],
   size: [
     "size",
-    `Please enter the home's size, between ${MIN_SQFT.toLocaleString("en-US")} and ${MAX_SQFT.toLocaleString("en-US")} sq ft.`,
+    fill(w.errors.size, {
+      min: MIN_SQFT.toLocaleString("en-US"),
+      max: MAX_SQFT.toLocaleString("en-US"),
+    }),
   ],
-  option: ["option", "Please choose a size."],
-  qty: ["qty", "Please enter a number in the range shown."],
-  extra: ["extra", "Please check the number for the extras."],
-  plan: ["plan", "Please choose how often."],
-  plan_zone: [
-    "plan",
-    "Repeat plans this often are only for homes near Newark. Pick one time, or text us.",
-  ],
-  zone: [
-    "zip",
-    "That ZIP code is outside the area we can book online. Please call or text us.",
-  ],
-};
+  option: ["option", w.errors.option],
+  qty: ["qty", w.errors.qty],
+  extra: ["extra", w.errors.extra],
+  plan: ["plan", w.errors.plan],
+  plan_zone: ["plan", fill(w.errors.planZone, { city: business.baseCity })],
+  zone: ["zip", w.errors.zone],
+});
 
 /** Offer to preselect from ?offer= or ?service=. */
-function offerFromUrl(params: URLSearchParams): Offer | undefined {
+function offerFromUrl(
+  params: URLSearchParams,
+  list: Offer[],
+): Offer | undefined {
   const id = params.get("offer");
-  if (id) return getOffer(id);
+  if (id) return list.find((o) => o.id === id);
   const service = params.get("service");
-  return service ? offers.find((o) => o.service === service) : undefined;
+  return service ? list.find((o) => o.service === service) : undefined;
 }
+
+/** Where the form's links go. Translated pages link to their own pages. */
+export type BookingLinks = {
+  /** The photo quote form. */
+  quote: string;
+  /** The booking terms the consent box agrees to. */
+  terms: string;
+  privacy: string;
+  /** This booking page, for neighbor and referral links. */
+  book: string;
+  /** The page that cancels a booking; the token goes after "#". */
+  manage: string;
+  /** Links that open an English page from a translated one. */
+  english?: ("quote" | "terms" | "privacy")[];
+};
+
+const englishLinks: BookingLinks = {
+  quote: "/quote",
+  terms: "/terms#booking",
+  privacy: "/privacy",
+  book: "/book",
+  manage: "/quote/manage",
+};
+
+/** The owner's promise, in the page's language. */
+export type PromiseWords = { short: string; detail: string };
 
 /** A fresh form for an offer: its defaults, nothing chosen yet. */
 function freshInput(o: Offer): JobInput {
@@ -183,7 +218,11 @@ function freshInput(o: Offer): JobInput {
   };
 }
 
-function sampleSlots(job: JobLength, zip: string): PublicSlot[] {
+function sampleSlots(
+  job: JobLength,
+  zip: string,
+  locale: string,
+): PublicSlot[] {
   const b = business.booking;
   if (!b) return [];
   const all = candidateSlots(b, Date.now(), job);
@@ -192,8 +231,8 @@ function sampleSlots(job: JobLength, zip: string): PublicSlot[] {
   return all.map((s) => ({
     id: s.id,
     date: s.date,
-    day: formatDay(s.date),
-    window: formatWindow(s, b.timeZone),
+    day: formatDay(s.date, locale),
+    window: formatWindow(s, b.timeZone, locale),
     ...(s.date === near ? { nearby: true } : {}),
   }));
 }
@@ -213,14 +252,40 @@ const clockMinutes = (t: string) => {
 export function JobBookingForm({
   demo = false,
   deals = [],
+  lang,
+  words = bookingEn,
+  offerList,
+  links = englishLinks,
+  promise,
 }: {
   demo?: boolean;
   /** Promotions with money off running today (owner page, Promotions tab). */
   deals?: PromoDeal[];
+  /** A translated booking page's language; left out on the English page. */
+  lang?: Lang;
+  words?: BookingWords;
+  /** The offers in the page's language (src/lib/localOffers.ts). */
+  offerList?: Offer[];
+  links?: BookingLinks;
+  /** The owner's promise in the page's language, if it has one. */
+  promise?: PromiseWords;
 }) {
   const uid = useId();
   const fieldId = (name: string) => `${uid}-${name}`;
   const b = business.booking;
+  const w = words;
+  const f = w.form;
+  const list = offerList ?? offers;
+  const getOffer = (id: string) => list.find((o) => o.id === id);
+  // English prices with the English words; other languages with theirs.
+  const quoteOpts = offerList ? { offers: offerList, words: w.quote } : {};
+  const seasonOpts = offerList
+    ? { locale: w.locale, words: w.quote }
+    : undefined;
+  const messages = quoteMessages(w);
+  const verb = business.phone.texts ? w.verb.callOrText : w.verb.call;
+  const english = (k: "quote" | "terms" | "privacy") =>
+    links.english?.includes(k) ? "en" : undefined;
 
   const [input, setInput] = useState<JobInput>({ offer: "", extras: {} });
   const [zip, setZip] = useState("");
@@ -249,7 +314,9 @@ export function JobBookingForm({
     : "home";
   const zip5 = /^\d{5}/.test(zip) ? zip.slice(0, 5) : "";
   const zone = zip5 ? zipZone(zip5) : null;
-  const priced = offer ? quoteJob({ ...input, zip: zip5 || undefined }) : null;
+  const priced = offer
+    ? quoteJob({ ...input, zip: zip5 || undefined }, quoteOpts)
+    : null;
   const quote = priced?.ok ? priced.quote : null;
   // The year paid up front, before any second-plan saving (the server
   // works out the exact amount).
@@ -278,7 +345,7 @@ export function JobBookingForm({
   // Read ?offer=, ?service=, ?plan=, ?location=, ?neighbor= and ?ref= once.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const o = offerFromUrl(params);
+    const o = offerFromUrl(params, list);
     const planId = params.get("plan") ?? "";
     const plan = o?.plans?.some((p) => p.id === planId) ? planId : undefined;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of the URL after hydration
@@ -289,6 +356,7 @@ export function JobBookingForm({
     if (/^v_[0-9a-f]{20}\.[A-Za-z0-9_-]{16}$/.test(n)) setNeighbor(n);
     const r = params.get("ref")?.trim() ?? "";
     if (/^r_[0-9a-f]{20}$/.test(r)) setFriendRef(r);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- read once
   }, []);
 
   const loadSlots = useCallback(
@@ -296,11 +364,11 @@ export function JobBookingForm({
       setSlots((s) => ({ status: "loading", list: s.list }));
       let list: PublicSlot[] = [];
       if (demo) {
-        list = sampleSlots(job, zipCode);
+        list = sampleSlots(job, zipCode, w.locale);
       } else {
         try {
           const res = await fetch(
-            `/api/booking/slots?minutes=${job.workMinutes}${zipCode ? `&zip=${zipCode}` : ""}`,
+            `/api/booking/slots?minutes=${job.workMinutes}${zipCode ? `&zip=${zipCode}` : ""}${lang ? `&lang=${lang}` : ""}`,
             { headers: { Accept: "application/json" } },
           );
           const body = (await res.json().catch(() => ({}))) as {
@@ -312,9 +380,7 @@ export function JobBookingForm({
               status: "error",
               list: [],
               message:
-                res.status === 429
-                  ? "Too many tries in a short time. Please wait a few minutes."
-                  : "Open times could not be loaded right now.",
+                res.status === 429 ? w.errors.rate : w.errors.slotsFailed,
             });
             return;
           }
@@ -323,8 +389,7 @@ export function JobBookingForm({
           setSlots({
             status: "error",
             list: [],
-            message:
-              "Open times could not be loaded. Please check your connection.",
+            message: w.errors.slotsOffline,
           });
           return;
         }
@@ -335,7 +400,7 @@ export function JobBookingForm({
       );
       setSlotId((id) => (list.some((s) => s.id === id) ? id : ""));
     },
-    [demo],
+    [demo, lang, w],
   );
 
   // Open times depend on how long the job takes: reload when that changes.
@@ -367,16 +432,17 @@ export function JobBookingForm({
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const next: Errors = {};
-    if (!offer) next.offer = quoteMessages.offer[1];
-    const check = offer ? quoteJob({ ...input, zip: zip5 || undefined }) : null;
+    if (!offer) next.offer = messages.offer[1];
+    const check = offer
+      ? quoteJob({ ...input, zip: zip5 || undefined }, quoteOpts)
+      : null;
     if (check && !check.ok) {
-      const [field, message] = quoteMessages[check.error];
+      const [field, message] = messages[check.error];
       next[field] = message;
     }
-    if (!zip5) next.zip = `Please enter the 5-digit ZIP code of the ${place}.`;
-    if (tooLong)
-      next.qty =
-        "This job is too big for one day online. Please send photos for a price.";
+    if (!zip5)
+      next.zip = place === "home" ? w.errors.zipHome : w.errors.zipProperty;
+    if (tooLong) next.qty = w.errors.tooLong;
     const data = new FormData(e.currentTarget);
     const text = (k: string) => String(data.get(k) ?? "");
     const parsed = jobSchema.safeParse({
@@ -405,11 +471,13 @@ export function JobBookingForm({
       prepay: prepaying ? "yes" : "",
       gift: text("gift"),
       company: text("company"),
+      ...(lang ? { lang } : {}),
     });
     if (!parsed.success) {
       for (const issue of parsed.error.issues) {
         const key = String(issue.path[0]) as Field;
-        if (fieldOrder.includes(key)) next[key] ??= issue.message;
+        if (fieldOrder.includes(key))
+          next[key] ??= translateBookingMessage(issue.message, w.messages);
       }
     }
     if (Object.keys(next).length > 0 || !parsed.success || !quote) {
@@ -440,9 +508,14 @@ export function JobBookingForm({
           : 0;
       const savings = [
         ...(deal
-          ? [{ label: promoSavingLabel(deal.deal.headline), amount: promoOff }]
+          ? [
+              {
+                label: promoSavingLabel(deal.deal.headline, w),
+                amount: promoOff,
+              },
+            ]
           : []),
-        ...(friendOff ? [{ label: "Friend referral", amount: friendOff }] : []),
+        ...(friendOff ? [{ label: w.savings.friend, amount: friendOff }] : []),
       ];
       setBooked({
         token: "",
@@ -450,7 +523,9 @@ export function JobBookingForm({
         slot,
         ...(referral ? { refCode: `r_${"0".repeat(20)}` } : {}),
         ...(d.remind === "yes" && months && !quote.plan && slot.date
-          ? { remindAround: formatMonth(addMonths(slot.date, months)) }
+          ? {
+              remindAround: formatMonth(addMonths(slot.date, months), w.locale),
+            }
           : {}),
         address: `${d.street}, ${d.city}, ${business.state} ${d.zip}`,
         job: {
@@ -459,7 +534,7 @@ export function JobBookingForm({
           lines: quote.lines,
           tripFee: quote.tripFee,
           total: afterPromo - friendOff,
-          length: formatMinutes(quote.minutes),
+          length: formatMinutes(quote.minutes, w.quote),
           ...(quote.plan
             ? { plan: { label: quote.plan.label, perVisit: quote.total } }
             : {}),
@@ -502,45 +577,37 @@ export function JobBookingForm({
         requestAnimationFrame(() => summaryRef.current?.focus());
       };
       if (res.status === 409) {
-        fail("slot", "Sorry, that time was just taken. Please pick another.");
+        fail("slot", w.errors.taken);
         if (length) await loadSlots(length, zip5);
         return;
       }
-      if (body.error === "outside_area")
-        return fail("zip", quoteMessages.zone[1]);
+      if (body.error === "outside_area") return fail("zip", messages.zone[1]);
       if (body.error === "plan_zone")
-        return fail("plan", quoteMessages.plan_zone[1]);
-      if (body.error === "gift")
-        return fail(
-          "gift",
-          "We could not find that gift certificate code, or nothing is left on it. Check the code, or leave it blank and show it to us at the job.",
-        );
-      if (body.error === "too_long")
-        return fail(
-          "qty",
-          "This job is too big for one day online. Please send photos for a price.",
-        );
+        return fail("plan", messages.plan_zone[1]);
+      if (body.error === "gift") return fail("gift", w.errors.gift);
+      if (body.error === "too_long") return fail("qty", w.errors.tooLong);
       if (res.status === 400 && body.issues) {
         const next2: Errors = {};
         for (const i of body.issues)
           if (fieldOrder.includes(i.path as Field))
-            next2[i.path as Field] ??= i.message;
+            next2[i.path as Field] ??= translateBookingMessage(
+              i.message,
+              w.messages,
+            );
         setErrors(next2);
         requestAnimationFrame(() => summaryRef.current?.focus());
         return;
       }
       setFailMessage(
         res.status === 429
-          ? "Too many tries in a short time. Please wait a few minutes."
+          ? w.errors.rate
           : res.status === 503 && body.error === "busy"
-            ? "Lots of people are booking right now. Please try again."
-            : "Your job could not be booked right now.",
+            ? w.errors.busy
+            : w.errors.notBooked,
       );
       setStatus("failed");
     } catch {
-      setFailMessage(
-        "Your booking could not be sent. Please check your connection.",
-      );
+      setFailMessage(w.errors.offline);
       setStatus("failed");
     }
   }
@@ -552,6 +619,8 @@ export function JobBookingForm({
         demo={demo}
         headingRef={bookedRef}
         prep={getOffer(input.offer)?.prep}
+        words={w}
+        links={links}
       />
     );
 
@@ -571,25 +640,28 @@ export function JobBookingForm({
       ? slots.list.filter((s) => inSeason(offer, s.date))
       : slots.list,
   );
-  const season = offer ? seasonText(offer) : null;
+  const season = offer ? seasonText(offer, seasonOpts) : null;
   const chosen = slots.list.find((s) => s.id === slotId);
   const m = offer?.measure;
   const zoneNote =
     zip5 && zone === null
-      ? quoteMessages.zone[1]
+      ? messages.zone[1]
       : zone && tripFees[zone] > 0
-        ? `Trip fee for ${zip5}: ${dollars(tripFees[zone])} a visit.`
+        ? fill(f.tripFeeFor, { zip: zip5, fee: dollars(tripFees[zone]) })
         : zone
-          ? `No trip fee for ${zip5}.`
+          ? fill(f.noTripFee, { zip: zip5 })
           : "";
+  const phoneLink = (
+    <a href={`tel:${business.phone.e164}`} className="underline">
+      <Keep>{business.phone.display}</Keep>
+    </a>
+  );
 
   return (
     <form ref={formRef} noValidate onSubmit={onSubmit} className="grid gap-6">
       {demo ? (
         <p className="rounded-lg border-2 border-dashed border-steel bg-white p-4">
-          <strong>Preview only.</strong> The times below are samples and nothing
-          is booked or sent. Booking goes live once the calendar is set up (see
-          docs/BOOKING_SETUP.md).
+          <strong>{f.previewStrong}</strong> {f.previewBody}
         </p>
       ) : null}
 
@@ -597,7 +669,7 @@ export function JobBookingForm({
         {errorList.length > 0 ? (
           <div className="rounded-lg border-2 border-red-700 bg-red-50 p-4">
             <h2 className="font-display text-lg text-red-900">
-              Please check {errorList.length === 1 ? "this" : "these"}:
+              {errorList.length === 1 ? f.checkOne : f.checkMany}
             </h2>
             <ul className="mt-2 grid gap-1">
               {errorList.map(([k, msg]) => (
@@ -614,23 +686,25 @@ export function JobBookingForm({
 
       {friendRef && referral ? (
         <p className="rounded-lg border-2 border-navy bg-white p-4">
-          <strong>Friend referral:</strong> you get {referral.friendPercent}%
-          off this job. It comes off your total when you book.
+          <strong>{f.friendStrong}</strong>{" "}
+          {fill(f.friendBody, { pct: referral.friendPercent })}
         </p>
       ) : null}
 
       {neighbor && neighborDiscount > 0 ? (
         <p className="rounded-lg border-2 border-navy bg-white p-4">
-          <strong>Neighbor deal:</strong> book a job for the same day as your
-          neighbor, in the same ZIP code, and you each get{" "}
-          <Keep>{dollars(neighborDiscount)}</Keep> off.
+          <strong>{f.neighborStrong}</strong>{" "}
+          <Fill
+            text={f.neighborBody}
+            amount={<Keep>{dollars(neighborDiscount)}</Keep>}
+          />
         </p>
       ) : null}
 
       {/* Step 1 */}
       <section aria-labelledby={fieldId("step1")} className={cardClass}>
         <h2 id={fieldId("step1")} className="text-2xl">
-          1. What do you need?
+          {f.step1}
         </h2>
         <fieldset
           className="mt-4"
@@ -638,9 +712,9 @@ export function JobBookingForm({
             errors.offer ? `${fieldId("offer")}-error` : undefined
           }
         >
-          <legend className="sr-only">Service</legend>
+          <legend className="sr-only">{f.serviceLegend}</legend>
           <div className="grid gap-2 sm:grid-cols-2">
-            {offers
+            {list
               // Quiet jobs show only when their link picked them.
               .filter((o) => !o.quiet || o.id === input.offer)
               .map((o, i) => (
@@ -660,9 +734,15 @@ export function JobBookingForm({
                   <span>
                     <span className="block font-semibold">{o.name}</span>
                     <span className="block text-sm text-muted">
-                      From <Keep>{dollars(fromPrice(o))}</Keep>
-                      {o.planOnly ? " a visit" : ""}
-                      {o.season ? `. Booked ${seasonText(o)}` : ""}
+                      <Fill
+                        text={o.planOnly ? f.fromVisit : f.from}
+                        price={<Keep>{dollars(fromPrice(o))}</Keep>}
+                      />
+                      {o.season
+                        ? fill(f.bookedSeason, {
+                            season: seasonText(o, seasonOpts) ?? "",
+                          })
+                        : ""}
                     </span>
                   </span>
                 </label>
@@ -671,11 +751,18 @@ export function JobBookingForm({
           <FieldError id={`${fieldId("offer")}-error`} message={errors.offer} />
         </fieldset>
         <p className="mt-4 text-muted">
-          Gutter repair, gutter guards or anything else?{" "}
-          <Link href="/quote" className="font-semibold underline">
-            Send photos for a price
-          </Link>
-          .
+          <Fill
+            text={f.notListed}
+            link={
+              <Link
+                href={links.quote}
+                hrefLang={english("quote")}
+                className="font-semibold underline"
+              >
+                {f.notListedLink}
+              </Link>
+            }
+          />
         </p>
       </section>
 
@@ -683,7 +770,7 @@ export function JobBookingForm({
       {offer && m ? (
         <section aria-labelledby={fieldId("step2")} className={cardClass}>
           <h2 id={fieldId("step2")} className="text-2xl">
-            2. Tell us about the job
+            {f.step2}
           </h2>
           <p className="mt-2 text-muted">{offer.blurb}</p>
 
@@ -691,7 +778,7 @@ export function JobBookingForm({
             {m.kind === "home" ? (
               <>
                 <fieldset>
-                  <legend className="font-semibold">Stories</legend>
+                  <legend className="font-semibold">{f.stories}</legend>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {([1, 2, 3] as const).map((n) => (
                       <label
@@ -705,15 +792,17 @@ export function JobBookingForm({
                           onChange={() => set({ stories: n })}
                           className="size-5 accent-navy"
                         />
-                        {n} {n === 1 ? "story" : "stories"}
+                        {fill(n === 1 ? w.quote.storyOne : w.quote.storyMany, {
+                          n,
+                        })}
                       </label>
                     ))}
                   </div>
                 </fieldset>
                 <div>
                   <label htmlFor={fieldId("size")} className="font-semibold">
-                    Home size in square feet{" "}
-                    <span className="font-normal text-steel">(required)</span>
+                    {f.homeSize}{" "}
+                    <span className="font-normal text-steel">{w.required}</span>
                   </label>
                   <input
                     id={fieldId("size")}
@@ -732,8 +821,7 @@ export function JobBookingForm({
                     id={`${fieldId("size")}-hint`}
                     className="mt-1 text-sm text-steel"
                   >
-                    The living area. Not sure? Look up your address on Zillow or
-                    Redfin, or use your best guess.
+                    {f.homeSizeHint}
                   </p>
                   <FieldError
                     id={`${fieldId("size")}-error`}
@@ -779,12 +867,11 @@ export function JobBookingForm({
             ) : (
               <div>
                 <label htmlFor={fieldId("qty")} className="font-semibold">
-                  {m.label}
                   {/* "Length of fence (feet)", but not "Windows (windows)". */}
                   {m.kind === "count" &&
                   !m.label.toLowerCase().includes(m.units.toLowerCase())
-                    ? ` (${m.units})`
-                    : ""}
+                    ? fill(f.countLabel, { label: m.label, units: m.units })
+                    : m.label}
                 </label>
                 <Stepper
                   id={fieldId("qty")}
@@ -795,16 +882,31 @@ export function JobBookingForm({
                   onChange={(n) => set({ qty: n })}
                   describedBy={describedBy("qty", true)}
                   invalid={Boolean(errors.qty)}
+                  words={f}
                 />
                 <p
                   id={`${fieldId("qty")}-hint`}
                   className="mt-1 text-sm text-steel"
                 >
                   {m.kind === "hours"
-                    ? `${dollars(m.rate)} an hour, ${m.min} to ${m.max} hours.`
+                    ? fill(f.hoursHint, {
+                        rate: dollars(m.rate),
+                        min: m.min,
+                        max: m.max,
+                      })
                     : m.first === m.each
-                      ? `${priceText(m.first)} a ${m.unit}, ${m.min} to ${m.max} ${m.units}.`
-                      : `${priceText(m.first)} for the first ${m.unit}, ${priceText(m.each)} each after that.`}
+                      ? fill(f.eachHint, {
+                          price: priceText(m.first),
+                          unit: m.unit,
+                          min: m.min,
+                          max: m.max,
+                          units: m.units,
+                        })
+                      : fill(f.firstHint, {
+                          first: priceText(m.first),
+                          unit: m.unit,
+                          each: priceText(m.each),
+                        })}
                   {m.kind === "count" && m.hint ? ` ${m.hint}` : ""}
                 </p>
                 <FieldError
@@ -817,8 +919,8 @@ export function JobBookingForm({
             {offer.extras.length > 0 ? (
               <fieldset>
                 <legend className="font-semibold">
-                  Add to the job{" "}
-                  <span className="font-normal text-steel">(optional)</span>
+                  {f.addToJob}{" "}
+                  <span className="font-normal text-steel">{w.optional}</span>
                 </legend>
                 <div className="mt-2 grid gap-2">
                   {offer.extras.map((x) => {
@@ -852,9 +954,14 @@ export function JobBookingForm({
                           </span>
                           <span className="shrink-0 font-semibold">
                             {x.perMeasureUnit && m.kind === "count"
-                              ? `+${priceText(x.price)} a ${m.unit}`
+                              ? fill(f.extraPerUnit, {
+                                  price: priceText(x.price),
+                                  unit: m.unit,
+                                })
                               : x.per
-                                ? `${priceText(x.price)} each`
+                                ? fill(f.extraEach, {
+                                    price: priceText(x.price),
+                                  })
                                 : priceText(x.price)}
                           </span>
                         </label>
@@ -864,7 +971,7 @@ export function JobBookingForm({
                               htmlFor={fieldId(`extra-${x.id}`)}
                               className="text-sm font-semibold"
                             >
-                              How many {x.per.units}?
+                              {fill(f.howMany, { units: x.per.units })}
                             </label>
                             <Stepper
                               id={fieldId(`extra-${x.id}`)}
@@ -873,6 +980,7 @@ export function JobBookingForm({
                               max={x.per.max}
                               step={1}
                               onChange={(v) => setExtra(x.id, v)}
+                              words={f}
                             />
                           </div>
                         ) : null}
@@ -893,7 +1001,7 @@ export function JobBookingForm({
                   errors.plan ? `${fieldId("plan")}-error` : undefined
                 }
               >
-                <legend className="font-semibold">How often?</legend>
+                <legend className="font-semibold">{f.howOften}</legend>
                 <div className="mt-2 grid gap-2 sm:grid-cols-2">
                   {[
                     ...(offer.planOnly
@@ -901,7 +1009,7 @@ export function JobBookingForm({
                       : [
                           {
                             id: "",
-                            label: "One time",
+                            label: f.once,
                             factor: 1,
                             everyWeeks: 0,
                           },
@@ -927,13 +1035,14 @@ export function JobBookingForm({
                           {pl.label}
                           {pl.factor < 1 ? (
                             <span className="block text-sm text-muted">
-                              {Math.round((1 - pl.factor) * 100)}% off each
-                              visit
+                              {fill(f.planOff, {
+                                pct: Math.round((1 - pl.factor) * 100),
+                              })}
                             </span>
                           ) : null}
                           {!allowed ? (
                             <span className="block text-sm text-muted">
-                              For homes near Newark only
+                              {fill(f.nearOnly, { city: business.baseCity })}
                             </span>
                           ) : null}
                         </span>
@@ -954,22 +1063,30 @@ export function JobBookingForm({
                       className="mt-1 size-5 shrink-0 accent-navy"
                     />
                     <span>
-                      Pay for the first year up front and save another{" "}
-                      {prepayYear.percent}% on every visit that year:{" "}
-                      {year.visits} {year.visits === 1 ? "visit" : "visits"} for{" "}
-                      <Keep>{dollars(year.total)}</Keep>, paid at the first
-                      visit.
+                      <Fill
+                        text={f.prepay}
+                        pct={prepayYear.percent}
+                        visits={fill(
+                          year.visits === 1
+                            ? w.quote.countOne
+                            : w.quote.countMany,
+                          {
+                            n: year.visits,
+                            unit: f.visitOne,
+                            units: f.visitMany,
+                          },
+                        )}
+                        total={<Keep>{dollars(year.total)}</Keep>}
+                      />
                       <span className="block text-sm text-muted">
-                        If you stop the plan, we refund the visits you have not
-                        had.
+                        {f.prepayRefund}
                       </span>
                     </span>
                   </label>
                 ) : null}
                 {input.plan && secondPlan ? (
                   <p className="mt-3 text-sm text-muted">
-                    Already have a plan with us at this address? Each plan costs{" "}
-                    {secondPlan.percent}% less. It shows in your confirmation.
+                    {fill(f.secondPlan, { pct: secondPlan.percent })}
                   </p>
                 ) : null}
               </fieldset>
@@ -977,8 +1094,8 @@ export function JobBookingForm({
 
             <div>
               <label htmlFor={fieldId("zip")} className="font-semibold">
-                ZIP code of the {place}{" "}
-                <span className="font-normal text-steel">(required)</span>
+                {place === "home" ? f.zipHome : f.zipProperty}{" "}
+                <span className="font-normal text-steel">{w.required}</span>
               </label>
               <input
                 id={fieldId("zip")}
@@ -996,7 +1113,7 @@ export function JobBookingForm({
                 className="mt-1 text-sm text-steel"
                 aria-live="polite"
               >
-                {zoneNote || "For the trip fee. Most of the Bay Area has none."}
+                {zoneNote || f.zipHint}
               </p>
               <FieldError id={`${fieldId("zip")}-error`} message={errors.zip} />
             </div>
@@ -1007,9 +1124,26 @@ export function JobBookingForm({
             zipKnown={Boolean(zone)}
             tooLong={tooLong}
             deal={deal}
+            words={w}
+            promise={promise}
           />
           {quote && zone && !tooLong ? (
-            <SavePrice quote={quote} zip={zip5} demo={demo} />
+            <SavePrice
+              quote={quote}
+              ownerQuote={
+                lang
+                  ? ((q) => (q.ok ? q.quote : quote))(
+                      quoteJob({ ...input, zip: zip5 }),
+                    )
+                  : quote
+              }
+              zip={zip5}
+              demo={demo}
+              lang={lang}
+              words={w}
+              privacy={links.privacy}
+              privacyEnglish={english("privacy") === "en"}
+            />
           ) : null}
         </section>
       ) : null}
@@ -1018,14 +1152,13 @@ export function JobBookingForm({
       {offer && quote && !tooLong ? (
         <section aria-labelledby={fieldId("step3")} className={cardClass}>
           <h2 id={fieldId("step3")} className="text-2xl">
-            3. Pick a day and arrival window
+            {f.step3}
           </h2>
           <p className="mt-2 text-muted">
-            We arrive within the two-hour window you pick. The job takes about{" "}
-            {formatMinutes(quote.minutes)}.
-            {quote.plan
-              ? ` Repeat visits come back on the same weekday and window.`
-              : ""}
+            {fill(f.arriveWithin, {
+              length: formatMinutes(quote.minutes, w.quote),
+            })}
+            {quote.plan ? f.repeatSame : ""}
           </p>
           {slots.status === "loading" || slots.status === "idle" ? (
             <p
@@ -1034,23 +1167,24 @@ export function JobBookingForm({
               className="mt-5 font-semibold"
               role="status"
             >
-              Finding open times…
+              {f.finding}
             </p>
           ) : slots.status === "error" ? (
             <div id={fieldId("slot")} tabIndex={-1} className="mt-5">
               <p className="font-semibold text-red-800">
-                {slots.message} Please try again, or {verb}{" "}
-                <a href={`tel:${business.phone.e164}`} className="underline">
-                  <Keep>{business.phone.display}</Keep>
-                </a>
-                .
+                <Fill
+                  text={f.slotsError}
+                  message={slots.message}
+                  verb={verb}
+                  phone={phoneLink}
+                />
               </p>
               <button
                 type="button"
                 onClick={() => length && void loadSlots(length, zip5)}
                 className="mt-3 inline-flex min-h-12 items-center justify-center rounded-lg bg-navy px-5 py-3 font-semibold text-white hover:bg-navy-soft"
               >
-                Try again
+                {f.tryAgain}
               </button>
             </div>
           ) : days.length === 0 ? (
@@ -1060,19 +1194,19 @@ export function JobBookingForm({
               className="mt-5 font-semibold"
             >
               {season && offer
-                ? `We book ${offer.name.toLowerCase()} for ${season}, and there are no open times in that stretch in the next ${b.maxDaysAhead} days.`
-                : `No open times for a job this long in the next ${b.maxDaysAhead} days.`}{" "}
-              Please {verb}{" "}
-              <a href={`tel:${business.phone.e164}`} className="underline">
-                <Keep>{business.phone.display}</Keep>
-              </a>{" "}
-              and we will find a time.
+                ? fill(f.noTimesSeason, {
+                    job: lowerFirst(offer.name),
+                    season,
+                    days: b.maxDaysAhead,
+                  })
+                : fill(f.noTimes, { days: b.maxDaysAhead })}{" "}
+              <Fill text={f.noTimesCall} verb={verb} phone={phoneLink} />
             </p>
           ) : (
             <div className="mt-5 grid gap-5">
               <div>
                 <label htmlFor={fieldId("slot")} className="font-semibold">
-                  Day
+                  {f.day}
                 </label>
                 <select
                   id={fieldId("slot")}
@@ -1085,17 +1219,19 @@ export function JobBookingForm({
                 >
                   {days.map((d) => (
                     <option key={d.date} value={d.date}>
-                      {formatDay(d.date)} ({d.slots.length}{" "}
-                      {d.slots.length === 1 ? "time" : "times"})
-                      {d.slots.some((s) => s.nearby) ? " · already nearby" : ""}
+                      {fill(f.dayOption, {
+                        day: d.slots[0]?.day ?? d.date,
+                        count: fill(
+                          d.slots.length === 1 ? f.timeOne : f.timeMany,
+                          { n: d.slots.length },
+                        ),
+                      })}
+                      {d.slots.some((s) => s.nearby) ? f.nearby : ""}
                     </option>
                   ))}
                 </select>
                 {days.some((d) => d.slots.some((s) => s.nearby)) ? (
-                  <p className="mt-2 text-sm text-steel">
-                    Days marked &ldquo;already nearby&rdquo; are days we already
-                    have a job in your ZIP code.
-                  </p>
+                  <p className="mt-2 text-sm text-steel">{f.nearbyNote}</p>
                 ) : null}
               </div>
               <fieldset
@@ -1103,7 +1239,7 @@ export function JobBookingForm({
                   errors.slot ? `${fieldId("slot")}-error` : undefined
                 }
               >
-                <legend className="font-semibold">Arrival window</legend>
+                <legend className="font-semibold">{f.arrivalWindow}</legend>
                 <div className="mt-2 grid gap-2 sm:grid-cols-2">
                   {slots.list
                     .filter((s) => s.date === day)
@@ -1130,11 +1266,14 @@ export function JobBookingForm({
           <FieldError id={`${fieldId("slot")}-error`} message={errors.slot} />
           {business.phone.texts ? (
             <p className="mt-4 text-sm text-steel">
-              Need it sooner?{" "}
-              <a href={sms} className="underline">
-                Text us
-              </a>{" "}
-              and we will fit you in if we can.
+              <Fill
+                text={f.sooner}
+                link={
+                  <a href={sms} className="underline">
+                    {f.soonerLink}
+                  </a>
+                }
+              />
             </p>
           ) : null}
         </section>
@@ -1144,59 +1283,61 @@ export function JobBookingForm({
       {offer && quote && !tooLong ? (
         <section aria-labelledby={fieldId("step4")} className={cardClass}>
           <h2 id={fieldId("step4")} className="text-2xl">
-            4. Where is the {place}, and how do we reach you?
+            {place === "home" ? f.step4Home : f.step4Property}
           </h2>
-          <p className="mt-2 text-muted">
-            We use these to come to the right place and to reach you about the
-            job. Nothing else.
-          </p>
+          <p className="mt-2 text-muted">{f.step4Intro}</p>
           <div className="mt-5 grid gap-5 sm:grid-cols-2">
             <TextField
               id={fieldId("name")}
               name="name"
-              label="Your name"
+              label={f.name}
               autoComplete="name"
               maxLength={100}
               error={errors.name}
               describedBy={describedBy("name")}
+              marks={w}
             />
             <TextField
+              marks={w}
               id={fieldId("phone")}
               name="phone"
-              label="Phone"
+              label={f.phone}
               type="tel"
               autoComplete="tel"
               maxLength={30}
               error={errors.phone}
               describedBy={describedBy("phone", true)}
-              hint="For the day of the job."
+              hint={f.phoneHint}
             />
             <TextField
+              marks={w}
               id={fieldId("email")}
               name="email"
-              label="Email"
+              label={f.email}
               type="email"
               autoComplete="email"
               maxLength={200}
               optional
               error={errors.email}
               describedBy={describedBy("email", true)}
-              hint="For your confirmation and cancel link."
+              hint={f.emailHint}
               className="sm:col-span-2"
             />
             <TextField
+              marks={w}
               id={fieldId("street")}
               name="street"
-              label="Street address"
+              label={f.street}
               autoComplete="street-address"
               maxLength={120}
               error={errors.street}
               describedBy={describedBy("street")}
             />
             <TextField
+              marks={w}
               id={fieldId("city")}
               name="city"
-              label="City"
+              label={f.city}
               autoComplete="address-level2"
               maxLength={60}
               error={errors.city}
@@ -1204,8 +1345,8 @@ export function JobBookingForm({
             />
             <div className="sm:col-span-2">
               <label htmlFor={fieldId("notes")} className="font-semibold">
-                Anything we should know?{" "}
-                <span className="font-normal text-steel">(optional)</span>
+                {f.notes}{" "}
+                <span className="font-normal text-steel">{w.optional}</span>
               </label>
               <textarea
                 id={fieldId("notes")}
@@ -1220,9 +1361,7 @@ export function JobBookingForm({
                 id={`${fieldId("notes")}-hint`}
                 className="mt-1 text-sm text-steel"
               >
-                For example: a gate code, where to park, pets in the yard, how
-                to get in if you will not be home, or which day your trash is
-                picked up.
+                {f.notesHint}
               </p>
               <FieldError
                 id={`${fieldId("notes")}-error`}
@@ -1230,15 +1369,16 @@ export function JobBookingForm({
               />
             </div>
             <TextField
+              marks={w}
               id={fieldId("gift")}
               name="gift"
-              label="Gift certificate code"
+              label={f.gift}
               autoComplete="off"
               maxLength={20}
               optional
               error={errors.gift}
               describedBy={describedBy("gift", true)}
-              hint="Have one? Its code starts with GIFT. We take it off your total when we finish."
+              hint={f.giftHint}
             />
           </div>
 
@@ -1247,9 +1387,7 @@ export function JobBookingForm({
             aria-hidden="true"
             className="absolute -left-[9999px] h-px w-px overflow-hidden"
           >
-            <label htmlFor={fieldId("company")}>
-              Company (leave this empty)
-            </label>
+            <label htmlFor={fieldId("company")}>{f.honeypot}</label>
             <input
               id={fieldId("company")}
               name="company"
@@ -1261,24 +1399,31 @@ export function JobBookingForm({
           <div className="mt-6 rounded-lg bg-off-white p-4">
             {chosen ? (
               <p className="text-lg">
-                <span className="font-semibold">{quote.offer.name}</span> on{" "}
-                {chosen.day}, arrival window {chosen.window}.{" "}
-                <span className="font-semibold">
-                  {zone ? `Total ${dollars(quote.total)}` : ""}
-                </span>
-                {quote.plan
-                  ? `, then every repeat visit ${dollars(quote.total)}`
-                  : ""}
-                .
+                <Fill
+                  text={f.chosen}
+                  job={
+                    <span className="font-semibold">{quote.offer.name}</span>
+                  }
+                  day={chosen.day}
+                  window={chosen.window}
+                />
+                {zone ? (
+                  <>
+                    {" "}
+                    <span className="font-semibold">
+                      {fill(f.chosenTotal, { total: dollars(quote.total) })}
+                    </span>
+                    {quote.plan
+                      ? fill(f.chosenRepeat, { total: dollars(quote.total) })
+                      : ""}
+                    {f.stop}
+                  </>
+                ) : null}
               </p>
             ) : (
-              <p className="text-muted">Pick a time above to see it here.</p>
+              <p className="text-muted">{f.pickTime}</p>
             )}
-            <p className="mt-2 text-sm text-muted">
-              Nothing to pay now. This is your price as long as the job matches
-              what you entered. If it does not, we tell you the new price before
-              we start, and you can say no at no charge.
-            </p>
+            <p className="mt-2 text-sm text-muted">{f.nothingToPay}</p>
           </div>
 
           {quote?.offer.remindMonths && !quote.plan ? (
@@ -1293,16 +1438,17 @@ export function JobBookingForm({
               />
               <div>
                 <label htmlFor={fieldId("remind")} className="font-semibold">
-                  Text me when my {quote.offer.name.toLowerCase()} is due again,
-                  in about {inAbout(quote.offer.remindMonths)}.{" "}
-                  <span className="font-normal text-steel">(optional)</span>
+                  {fill(f.remind, {
+                    job: lowerFirst(quote.offer.name),
+                    when: inAbout(quote.offer.remindMonths, w),
+                  })}{" "}
+                  <span className="font-normal text-steel">{w.optional}</span>
                 </label>
                 <p
                   id={`${fieldId("remind")}-hint`}
                   className="mt-1 text-sm text-steel"
                 >
-                  One text with a link to book, nothing else. We keep only your
-                  name, phone number and the job for it.
+                  {f.remindHint}
                 </p>
               </div>
             </div>
@@ -1319,13 +1465,20 @@ export function JobBookingForm({
               className="mt-1 size-6 shrink-0 accent-navy"
             />
             <label htmlFor={fieldId("consent")} className="font-semibold">
-              I agree to the{" "}
-              <Link href="/terms#booking" className="underline">
-                booking terms
-              </Link>{" "}
-              and that <Keep>{business.name}</Keep> may contact me by phone,
-              text or email about this job.{" "}
-              <span className="font-normal text-steel">(required)</span>
+              <Fill
+                text={f.consent}
+                terms={
+                  <Link
+                    href={links.terms}
+                    hrefLang={english("terms")}
+                    className="underline"
+                  >
+                    {f.consentTerms}
+                  </Link>
+                }
+                name={<Keep>{business.name}</Keep>}
+              />{" "}
+              <span className="font-normal text-steel">{w.required}</span>
             </label>
           </div>
           <FieldError
@@ -1333,11 +1486,18 @@ export function JobBookingForm({
             message={errors.consent}
           />
           <p className="mt-3 text-sm text-steel">
-            See our{" "}
-            <Link href="/privacy" className="underline">
-              privacy policy
-            </Link>{" "}
-            for how we use your details.
+            <Fill
+              text={f.privacy}
+              link={
+                <Link
+                  href={links.privacy}
+                  hrefLang={english("privacy")}
+                  className="underline"
+                >
+                  {f.privacyLink}
+                </Link>
+              }
+            />
           </p>
 
           <button
@@ -1346,18 +1506,19 @@ export function JobBookingForm({
             className="mt-5 inline-flex min-h-12 items-center justify-center rounded-lg bg-sky px-6 py-3 text-lg font-semibold text-navy hover:bg-sky-deep disabled:opacity-70"
           >
             {status === "sending"
-              ? "Booking…"
+              ? f.booking
               : zone
-                ? `Book it for ${dollars(quote.total)}`
-                : "Book it"}
+                ? fill(f.bookFor, { price: dollars(quote.total) })
+                : f.book}
           </button>
           {status === "failed" ? (
             <p className="mt-3 font-semibold text-red-800" role="alert">
-              {failMessage} Please {verb}{" "}
-              <a href={`tel:${business.phone.e164}`} className="underline">
-                <Keep>{business.phone.display}</Keep>
-              </a>{" "}
-              and we will book you in.
+              <Fill
+                text={f.failed}
+                message={failMessage}
+                verb={verb}
+                phone={phoneLink}
+              />
             </p>
           ) : null}
         </section>
@@ -1376,6 +1537,7 @@ function Stepper({
   onChange,
   describedBy,
   invalid,
+  words,
 }: {
   id: string;
   value: number;
@@ -1385,6 +1547,7 @@ function Stepper({
   onChange: (n: number) => void;
   describedBy?: string;
   invalid?: boolean;
+  words: { less: string; more: string };
 }) {
   const clamp = (n: number) => Math.min(max, Math.max(min, n));
   const button =
@@ -1393,7 +1556,7 @@ function Stepper({
     <div className="mt-2 flex items-center gap-2">
       <button
         type="button"
-        aria-label="Less"
+        aria-label={words.less}
         disabled={value <= min}
         onClick={() => onChange(clamp(value - step))}
         className={button}
@@ -1415,7 +1578,7 @@ function Stepper({
       />
       <button
         type="button"
-        aria-label="More"
+        aria-label={words.more}
         disabled={value >= max}
         onClick={() => onChange(clamp(value + step))}
         className={button}
@@ -1431,12 +1594,17 @@ function PriceBox({
   zipKnown,
   tooLong,
   deal,
+  words: w,
+  promise,
 }: {
   quote: JobQuote | null;
   zipKnown: boolean;
   tooLong: boolean;
   deal: { deal: PromoDeal; amount: number } | null;
+  words: BookingWords;
+  promise?: PromiseWords;
 }) {
+  const p = w.price;
   if (!quote)
     return (
       <p
@@ -1444,7 +1612,7 @@ function PriceBox({
         className="mt-6 scroll-mt-24 rounded-lg bg-off-white p-4 text-muted"
         aria-live="polite"
       >
-        Your price shows here as soon as the details are filled in.
+        {p.empty}
       </p>
     );
   return (
@@ -1453,7 +1621,7 @@ function PriceBox({
       className="mt-6 scroll-mt-24 rounded-lg bg-off-white p-4"
       aria-live="polite"
     >
-      <h3 className="font-display text-xl">Your price</h3>
+      <h3 className="font-display text-xl">{p.heading}</h3>
       <dl className="mt-3 grid grid-cols-[1fr_auto] gap-x-4 gap-y-1">
         {quote.lines.map((l) => (
           <div key={l.label} className="contents">
@@ -1465,7 +1633,7 @@ function PriceBox({
         ))}
         {zipKnown ? (
           <div className="contents">
-            <dt>Trip fee</dt>
+            <dt>{p.tripFee}</dt>
             <dd className="text-right">
               <Keep>{dollars(quote.tripFee)}</Keep>
             </dd>
@@ -1473,7 +1641,7 @@ function PriceBox({
         ) : null}
         {deal ? (
           <div className="contents font-semibold">
-            <dt>{promoSavingLabel(deal.deal.headline)}</dt>
+            <dt>{promoSavingLabel(deal.deal.headline, w)}</dt>
             <dd className="text-right">
               <Keep>{dollars(-deal.amount)}</Keep>
             </dd>
@@ -1481,8 +1649,8 @@ function PriceBox({
         ) : null}
         <div className="contents text-lg font-semibold">
           <dt className="mt-2 border-t border-line pt-2">
-            {quote.plan ? (deal ? "First visit" : "Each visit") : "Total"}
-            {zipKnown ? "" : " before any trip fee"}
+            {quote.plan ? (deal ? p.firstVisit : p.eachVisit) : p.total}
+            {zipKnown ? "" : p.beforeTrip}
           </dt>
           <dd className="mt-2 border-t border-line pt-2 text-right">
             <Keep>{dollars(quote.total - (deal?.amount ?? 0))}</Keep>
@@ -1491,26 +1659,37 @@ function PriceBox({
       </dl>
       {deal && quote.plan ? (
         <p className="mt-1 text-sm">
-          Each visit after the first: <Keep>{dollars(quote.total)}</Keep>.
+          <Fill
+            text={p.afterFirst}
+            price={<Keep>{dollars(quote.total)}</Keep>}
+          />
         </p>
       ) : null}
       <p className="mt-2 text-sm text-muted">
         {tooLong
-          ? "This job is too big for one day online. Please send photos for a price."
-          : `About ${formatMinutes(quote.minutes)} of work.`}
+          ? w.errors.tooLong
+          : fill(p.about, { length: formatMinutes(quote.minutes, w.quote) })}
       </p>
-      <PromiseLine service={quote.offer.service} />
+      <PromiseLine service={quote.offer.service} words={promise} />
     </div>
   );
 }
 
 /** The owner-approved promise, when it covers this service. */
-function PromiseLine({ service }: { service?: string }) {
+function PromiseLine({
+  service,
+  words,
+}: {
+  service?: string;
+  /** The promise in the page's language. */
+  words?: PromiseWords;
+}) {
   const promise = service ? workPromise(service) : undefined;
   if (!promise) return null;
+  const said = words ?? promise;
   return (
     <p className="mt-2 text-sm">
-      <span className="font-semibold">{promise.short}:</span> {promise.detail}
+      <span className="font-semibold">{said.short}:</span> {said.detail}
     </p>
   );
 }
@@ -1520,122 +1699,155 @@ function BookedPanel({
   demo,
   headingRef,
   prep,
+  words: w,
+  links,
 }: {
   booked: Booked;
   demo: boolean;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
   prep?: string;
+  words: BookingWords;
+  links: BookingLinks;
 }) {
   const [copied, setCopied] = useState(false);
   const [refCopied, setRefCopied] = useState(false);
+  const k = w.booked;
+  const verb = business.phone.texts ? w.verb.callOrText : w.verb.call;
   const refUrl =
     booked.refCode && referral
-      ? `${window.location.origin}/book?ref=${booked.refCode}`
+      ? `${window.location.origin}${links.book}?ref=${booked.refCode}`
       : "";
   const refText = referral
-    ? `I use ${business.name} for my home. Book with my link and you get ${referral.friendPercent}% off your first job: ${refUrl}`
+    ? fill(k.shareFriend, {
+        name: business.name,
+        pct: referral.friendPercent,
+        url: refUrl,
+      })
     : "";
   const ics = buildIcs({
     uid: booked.ics.uid,
     start: booked.ics.start,
     end: booked.ics.end,
     now: booked.ics.start,
-    summary: `${booked.job.name} with ${business.name}`,
+    summary: fill(k.icsSummary, { job: booked.job.name, name: business.name }),
     location: booked.address,
-    description: `${business.name} arrives in this window. ${booked.job.name}, ${dollars(booked.job.total)}. Questions: ${business.phone.display}.`,
+    description: fill(k.icsDescription, {
+      name: business.name,
+      job: booked.job.name,
+      total: dollars(booked.job.total),
+      phone: business.phone.display,
+    }),
   });
   const shareUrl = booked.neighbor
-    ? `${window.location.origin}/book?neighbor=${booked.neighbor}`
+    ? `${window.location.origin}${links.book}?neighbor=${booked.neighbor}`
     : "";
-  const shareText = `I booked ${business.name} for ${booked.slot.day}. Book a job the same day and we each get ${dollars(neighborDiscount)} off: ${shareUrl}`;
+  const shareText = fill(k.shareNeighbor, {
+    name: business.name,
+    day: booked.slot.day,
+    amount: dollars(neighborDiscount),
+    url: shareUrl,
+  });
+  const neighborAmount = <Keep>{dollars(neighborDiscount)}</Keep>;
   return (
     <div
       className="rounded-card bg-white p-6 ring-2 ring-navy sm:p-8"
       role="status"
     >
       <h2 ref={headingRef} tabIndex={-1} className="text-3xl">
-        {demo ? "Preview: this is what customers see" : "You are booked"}
+        {demo ? k.previewHeading : k.heading}
       </h2>
       {demo ? (
         <p className="mt-3 rounded-lg border-2 border-dashed border-steel p-3">
-          Nothing was booked and no one was notified.
+          {k.previewNote}
         </p>
       ) : null}
       <dl className="mt-5 grid gap-3 text-lg sm:grid-cols-[auto_1fr] sm:gap-x-6">
-        <dt className="font-semibold">Job</dt>
+        <dt className="font-semibold">{k.job}</dt>
         <dd>
-          {booked.job.name} ({booked.job.size}), about {booked.job.length}
+          {fill(k.jobValue, {
+            name: booked.job.name,
+            size: booked.job.size,
+            length: booked.job.length,
+          })}
         </dd>
-        <dt className="font-semibold">When</dt>
+        <dt className="font-semibold">{k.when}</dt>
         <dd>
-          {booked.slot.day}, arrival window {booked.slot.window}
+          {fill(k.whenValue, {
+            day: booked.slot.day,
+            window: booked.slot.window,
+          })}
         </dd>
-        <dt className="font-semibold">Where</dt>
+        <dt className="font-semibold">{k.where}</dt>
         <dd>{booked.address}</dd>
-        <dt className="font-semibold">Price</dt>
+        <dt className="font-semibold">{k.price}</dt>
         <dd>
           <Keep>{dollars(booked.job.total)}</Keep>
           {booked.job.tripFee
-            ? ` (includes a ${dollars(booked.job.tripFee)} trip fee)`
+            ? fill(k.includesTrip, { fee: dollars(booked.job.tripFee) })
             : ""}
           {booked.job.savings?.map((s) => (
             <span key={s.label} className="block text-base text-steel">
-              {s.label}: <Keep>{dollars(s.amount)}</Keep> off
+              <Fill
+                text={k.savingOff}
+                label={s.label}
+                amount={<Keep>{dollars(s.amount)}</Keep>}
+              />
             </span>
           ))}
         </dd>
         {booked.job.plan ? (
           <>
-            <dt className="font-semibold">Plan</dt>
+            <dt className="font-semibold">{k.plan}</dt>
             <dd>
-              {booked.job.plan.label},{" "}
-              <Keep>{dollars(booked.job.plan.perVisit)}</Keep> each visit, on
-              the same weekday and window
+              <Fill
+                text={k.planValue}
+                label={booked.job.plan.label}
+                price={<Keep>{dollars(booked.job.plan.perVisit)}</Keep>}
+              />
             </dd>
           </>
         ) : null}
         {booked.job.prepaid ? (
           <>
-            <dt className="font-semibold">First year</dt>
+            <dt className="font-semibold">{k.firstYear}</dt>
             <dd>
-              {booked.job.prepaid.visits} visits for{" "}
-              <Keep>{dollars(booked.job.prepaid.total)}</Keep>, paid at the
-              first visit. If you stop the plan, we refund the visits you have
-              not had.
+              <Fill
+                text={k.firstYearValue}
+                visits={booked.job.prepaid.visits}
+                total={<Keep>{dollars(booked.job.prepaid.total)}</Keep>}
+              />
             </dd>
           </>
         ) : null}
         {booked.job.gift ? (
           <>
-            <dt className="font-semibold">Gift certificate</dt>
+            <dt className="font-semibold">{k.gift}</dt>
             <dd>
-              {booked.job.gift.code}:{" "}
-              <Keep>{dollars(booked.job.gift.balance)}</Keep> left. We take it
-              off your total when we finish.
+              <Fill
+                text={k.giftValue}
+                code={booked.job.gift.code}
+                balance={<Keep>{dollars(booked.job.gift.balance)}</Keep>}
+              />
             </dd>
           </>
         ) : null}
       </dl>
-      <p className="mt-5">
-        Nothing to pay now. We send you photos when we finish.
-      </p>
+      <p className="mt-5">{k.nothingNow}</p>
       {prep ? (
         <p className="mt-3">
-          <strong>Before we come:</strong> {prep}
+          <strong>{k.before}</strong> {prep}
         </p>
       ) : null}
       {booked.remindAround ? (
         <p className="mt-3">
-          <strong>Reminder:</strong> we will text you around{" "}
-          {booked.remindAround}, when your {booked.job.name.toLowerCase()} is
-          usually due again.
+          <strong>{k.reminderStrong}</strong>{" "}
+          {fill(k.reminder, {
+            month: booked.remindAround,
+            job: lowerFirst(booked.job.name),
+          })}
         </p>
       ) : null}
-      <p className="mt-3">
-        {booked.emailed
-          ? "We emailed these details to you, with a link to cancel."
-          : "Please save these details: add the job to your calendar, and keep the cancel link below."}
-      </p>
+      <p className="mt-3">{booked.emailed ? k.emailed : k.save}</p>
       {demo ? null : (
         <div className="mt-5 flex flex-wrap gap-3">
           <a
@@ -1643,32 +1855,34 @@ function BookedPanel({
             download="booking.ics"
             className="inline-flex min-h-12 items-center rounded-lg bg-navy px-5 font-semibold text-white no-underline hover:bg-navy-soft"
           >
-            Add to my calendar
+            {k.addCalendar}
           </a>
           <Link
-            href={`/quote/manage#${booked.token}`}
+            href={`${links.manage}#${booked.token}`}
             className="inline-flex min-h-12 items-center rounded-lg border-2 border-navy px-5 font-semibold text-navy no-underline hover:bg-navy hover:text-white"
           >
-            {booked.job.plan ? "Cancel or stop my plan" : "Cancel this booking"}
+            {booked.job.plan ? k.cancelPlan : k.cancelBooking}
           </Link>
         </div>
       )}
       {shareUrl ? (
         <div className="mt-6 rounded-lg bg-off-white p-4">
           <h3 className="font-display text-xl">
-            Save <Keep>{dollars(neighborDiscount)}</Keep> with a neighbor
+            <Fill text={k.neighborHeading} amount={neighborAmount} />
           </h3>
           <p className="mt-2">
-            Send this link to a neighbor in your ZIP code. If they book a job
-            for {booked.slot.day}, you each get{" "}
-            <Keep>{dollars(neighborDiscount)}</Keep> off.
+            <Fill
+              text={k.neighborBody}
+              day={booked.slot.day}
+              amount={neighborAmount}
+            />
           </p>
           <div className="mt-3 flex flex-wrap gap-3">
             <a
               href={`sms:?&body=${encodeURIComponent(shareText)}`}
               className="inline-flex min-h-12 items-center rounded-lg bg-navy px-5 font-semibold text-white no-underline hover:bg-navy-soft"
             >
-              Text it to a neighbor
+              {k.textNeighbor}
             </a>
             <button
               type="button"
@@ -1680,7 +1894,7 @@ function BookedPanel({
               }}
               className="inline-flex min-h-12 items-center rounded-lg border-2 border-navy px-5 font-semibold text-navy hover:bg-navy hover:text-white"
             >
-              {copied ? "Link copied" : "Copy the link"}
+              {copied ? k.copied : k.copyLink}
             </button>
           </div>
         </div>
@@ -1688,19 +1902,23 @@ function BookedPanel({
       {refUrl && referral ? (
         <div className="mt-6 rounded-lg bg-off-white p-4">
           <h3 className="font-display text-xl">
-            Give {referral.friendPercent}%, get {referral.referrerPercent}%
+            {fill(k.referHeading, {
+              friend: referral.friendPercent,
+              referrer: referral.referrerPercent,
+            })}
           </h3>
           <p className="mt-2">
-            Send your link to a friend. They get {referral.friendPercent}% off
-            their first job, and you get {referral.referrerPercent}% off your
-            next one for each friend who books.
+            {fill(k.referBody, {
+              friend: referral.friendPercent,
+              referrer: referral.referrerPercent,
+            })}
           </p>
           <div className="mt-3 flex flex-wrap gap-3">
             <a
               href={`sms:?&body=${encodeURIComponent(refText)}`}
               className="inline-flex min-h-12 items-center rounded-lg bg-navy px-5 font-semibold text-white no-underline hover:bg-navy-soft"
             >
-              Text it to a friend
+              {k.textFriend}
             </a>
             <button
               type="button"
@@ -1712,20 +1930,24 @@ function BookedPanel({
               }}
               className="inline-flex min-h-12 items-center rounded-lg border-2 border-navy px-5 font-semibold text-navy hover:bg-navy hover:text-white"
             >
-              {refCopied ? "Link copied" : "Copy my link"}
+              {refCopied ? k.copied : k.copyMine}
             </button>
           </div>
         </div>
       ) : null}
       <p className="mt-5">
-        To change the time, {verb}{" "}
-        <a
-          href={`tel:${business.phone.e164}`}
-          className="font-semibold underline"
-        >
-          <Keep>{business.phone.display}</Keep>
-        </a>
-        .
+        <Fill
+          text={k.change}
+          verb={verb}
+          phone={
+            <a
+              href={`tel:${business.phone.e164}`}
+              className="font-semibold underline"
+            >
+              <Keep>{business.phone.display}</Keep>
+            </a>
+          }
+        />
       </p>
     </div>
   );

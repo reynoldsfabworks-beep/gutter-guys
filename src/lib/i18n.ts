@@ -9,6 +9,8 @@ export const englishPages: Record<PageKey, string> = {
   contact: "/contact",
   quote: "/quote",
   quoteSent: "/quote/sent",
+  book: "/book",
+  bookManage: "/quote/manage",
 };
 
 /** English page names in the address, under the language's folder. */
@@ -19,6 +21,8 @@ const under = (prefix: string): Record<PageKey, string> => ({
   contact: `${prefix}/contact`,
   quote: `${prefix}/quote`,
   quoteSent: `${prefix}/quote/sent`,
+  book: `${prefix}/book`,
+  bookManage: `${prefix}/book/manage`,
 });
 
 /**
@@ -34,6 +38,8 @@ export const localPages: Record<Lang, Record<PageKey, string>> = {
     contact: "/es/contacto",
     quote: "/es/cotizacion",
     quoteSent: "/es/cotizacion/enviada",
+    book: "/es/reservar",
+    bookManage: "/es/reservar/administrar",
   },
   zh: under("/zh"),
   tl: under("/tl"),
@@ -64,14 +70,21 @@ export function serviceSlugOf(lang: Lang | "en", path: string): string | null {
   return slugPattern.test(slug) ? slug : null;
 }
 
-/** Pages a language link can open: the thank-you page is not one. */
+/**
+ * Pages a language link can open: not the thank-you page, nor the page that
+ * cancels a booking (it needs the link from the confirmation).
+ */
 export const linkablePages = (lang: Lang): PageKey[] => [
   "home",
   "services",
   "pricing",
   "contact",
   ...(languages[lang].quoteForm ? (["quote"] as const) : []),
+  ...(languages[lang].bookingForm ? (["book"] as const) : []),
 ];
+
+/** Pages no language link or search engine opens on their own. */
+const privatePages: PageKey[] = ["quoteSent", "bookManage"];
 
 /** The language a path belongs to, or undefined for an English page. */
 export function langOf(path: string): Lang | undefined {
@@ -96,7 +109,7 @@ export function toEnglish(path: string): string {
   const page = (Object.keys(localPages[lang]) as PageKey[]).find(
     (p) => localPages[lang][p] === path,
   );
-  return page && page !== "quoteSent" ? englishPages[page] : "/";
+  return page && !privatePages.includes(page) ? englishPages[page] : "/";
 }
 
 /** Any page → the same page in `to` ("en" or a language), or its home page. */
@@ -117,7 +130,7 @@ export function languageAlternates(
   const english = langOf(path) ? toEnglish(path) : path;
   const slug = serviceSlugOf("en", english);
   const page = (Object.keys(englishPages) as PageKey[]).find(
-    (p) => englishPages[p] === english && p !== "quoteSent",
+    (p) => englishPages[p] === english && !privatePages.includes(p),
   );
   if (!page && !slug) return undefined;
   const listed = langs.filter(

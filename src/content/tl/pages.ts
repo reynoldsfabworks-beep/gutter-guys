@@ -48,6 +48,20 @@ export const pages: Translation["pages"] = {
     heading: "Humingi ng presyo",
     answer: `Sabihin sa amin kung anong trabaho ang kailangan at saang lungsod, magdagdag ng hanggang tatlong litrato, at sasagutin namin kayo ng presyo${business.freeQuotes ? " nang libre" : ""}. Sa mga trabahong may takdang presyo, gaya ng paglilinis ng gutter, makikita agad ang presyo at puwedeng mag-book online.`,
   },
+  book: {
+    title: "Mag-book online sa nakatakdang presyo",
+    description: `Tingnan ang presyo at mag-book online sa ${business.name}: gutter, bintana, dryer vent, soft wash, solar panel, driveway at bakuran.`,
+    heading: "Tingnan ang presyo at mag-book",
+    answer:
+      "Piliin ang trabaho, ilagay ang ilang detalye tulad ng laki ng bahay, at makikita agad ang presyo. Pagkatapos, pumili ng araw at dalawang oras na arrival window. Walang babayaran sa pag-book. Kung tugma ang trabaho sa inilagay ninyo, iyon ang presyo; kung hindi, sasabihin namin bago magsimula at puwede kayong tumanggi.",
+  },
+  bookManage: {
+    title: "Ang inyong booking",
+    description: `Tingnan o i-cancel ang booking ninyo sa ${business.name}, o itigil ang repeat plan.`,
+    heading: "Ang inyong booking",
+    answer:
+      "Dito ninyo makikita o mai-cancel ang booking ninyo, o maititigil ang repeat plan. Para ilipat sa ibang oras, tawagan o i-text kami (sa English).",
+  },
   quoteSent: {
     title: "Naipadala na ang request",
     description:
@@ -119,7 +133,7 @@ export const pricing: Translation["pricing"] = {
   quotedMinHow:
     "Presyo bawat trabaho pagkatapos itong makita, sa litrato o personal, na may minimum na {min}.",
   quotedHow: "Presyo pagkatapos makita ang trabaho, sa litrato o personal.",
-  linksOpenBooking: "Binubuksan ng mga link ang booking form, na nasa English.",
+  linksOpenBooking: "Binubuksan ng mga link ang booking form, sa Tagalog.",
   gutterHeading: "Magkano ang paglilinis ng gutter?",
   gutterIntroOnline:
     "Karaniwang kabuuang presyo ng paglilinis ayon sa laki ng bahay, walang extra. Ilagay ang laki ng bahay sa pag-book para makita ang eksaktong presyo.",

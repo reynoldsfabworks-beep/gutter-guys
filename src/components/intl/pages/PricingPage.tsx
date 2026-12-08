@@ -10,7 +10,7 @@ import { Section } from "@/components/layout/Section";
 import { Fill } from "@/components/ui/Fill";
 import { Keep } from "@/components/ui/Keep";
 import { fill, type Translation } from "@/content/i18n";
-import { ctaIntl } from "@/lib/ctaIntl";
+import { bookLink, ctaIntl } from "@/lib/ctaIntl";
 import { jobsOnline } from "@/lib/cta";
 import { estimate } from "@/lib/estimate";
 import { formatMoney, guardStartingPrice, pricesVisible } from "@/lib/format";
@@ -39,9 +39,8 @@ export function PricingPage({ t }: { t: Translation }) {
     (s) => pricing.quotedOnSite.includes(s.slug) && t.services[s.slug],
   );
   const cta = ctaIntl(t);
-  // Booking opens the English form (config/languages.ts).
-  const bookHref = (id: string) =>
-    online ? { href: `/book?offer=${id}`, english: true } : cta;
+  // The language's own booking form, or the English one (config/languages.ts).
+  const bookHref = (id: string) => (online ? bookLink(t, `?offer=${id}`) : cta);
   const nearMiles = zoneMiles[Math.max(...homeZones) - 1];
   const zones = ([1, 2, 3, 4] as const).map((z) => ({
     miles:

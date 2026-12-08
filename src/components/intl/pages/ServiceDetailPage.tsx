@@ -16,6 +16,7 @@ import { Keep } from "@/components/ui/Keep";
 import { ArrowIcon, CheckIcon } from "@/components/ui/icons";
 import { fill, type Translation } from "@/content/i18n";
 import { jobsOnline } from "@/lib/cta";
+import { bookLink } from "@/lib/ctaIntl";
 import { formatMoney, guardStartingPrice, pricesVisible } from "@/lib/format";
 import { pathFor, servicePath } from "@/lib/i18n";
 import { translatedServiceSlugs } from "@/lib/intlServices";
@@ -85,10 +86,10 @@ function priceRows(t: Translation, slug: string): Row[] {
         english: false,
       }
     : { href: `/quote?service=${slug}`, english: true };
-  // Booking opens the English form (config/languages.ts).
+  // The language's own booking form, or the English one (config/languages.ts).
   const book = (offer: string) =>
     online
-      ? { href: `/book?offer=${offer}`, english: true, cta: t.ui.seeMyPrice }
+      ? { ...bookLink(t, `?offer=${offer}`), cta: t.ui.seeMyPrice }
       : { ...quote, cta: t.ui.getQuote };
   const from = (n: number) => (
     <>

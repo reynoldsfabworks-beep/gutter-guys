@@ -6,16 +6,29 @@ import { business } from "@config/business";
 import { handyman } from "@config/services";
 import { trackEvent } from "@/lib/analytics";
 import { dollars, type JobQuote } from "@/lib/jobPrice";
-import { NOT_SURE, quoteSchema } from "@/lib/quoteSchema";
+import {
+  NOT_SURE,
+  quoteMessages,
+  quoteSchema,
+  type QuoteMessageKey,
+} from "@/lib/quoteSchema";
 import { FieldError, inputClass } from "./BookingForm";
+import { Fill } from "@/components/ui/Fill";
 import { Keep } from "@/components/ui/Keep";
+import type { Lang } from "@config/languages";
+import { languages } from "@config/languages";
+import { bookingEn, type BookingWords } from "@/content/bookingForm";
+import { fill } from "@/content/i18n";
 
 type Field = "name" | "phone" | "consent";
 
 /** The saved price as plain text, for the owner's email. */
-function priceText(quote: JobQuote, zip: string): string {
+function priceText(quote: JobQuote, zip: string, lang?: Lang): string {
   return [
     "Saved a price on the website. Not booked yet.",
+    ...(lang
+      ? [`Saved on the ${languages[lang].englishName} booking page.`]
+      : []),
     "",
     `${quote.offer.name} (${quote.size})`,
     ...quote.lines.map((l) => `- ${l.label}: ${dollars(l.amount)}`),
@@ -33,14 +46,28 @@ function priceText(quote: JobQuote, zip: string): string {
  */
 export function SavePrice({
   quote,
+  ownerQuote = quote,
   zip,
   demo = false,
+  lang,
+  words = bookingEn,
+  privacy = "/privacy",
+  privacyEnglish = false,
 }: {
   quote: JobQuote;
+  /** The same price in English, for the owner's email. */
+  ownerQuote?: JobQuote;
   /** Five-digit ZIP code of the home. */
   zip: string;
   demo?: boolean;
+  /** A translated booking page's language. */
+  lang?: Lang;
+  words?: BookingWords;
+  privacy?: string;
+  /** The privacy link opens an English page. */
+  privacyEnglish?: boolean;
 }) {
+  const w = words.savePrice;
   const uid = useId();
   const id = (f: string) => `${uid}-${f}`;
   const [name, setName] = useState("");
@@ -52,7 +79,17 @@ export function SavePrice({
     "idle",
   );
 
-  const verb = business.phone.texts ? "call or text" : "call";
+  const verb = business.phone.texts ? words.verb.callOrText : words.verb.call;
+  const verbYou = business.phone.texts
+    ? words.verbYou.callOrText
+    : words.verbYou.call;
+  // The quote form's messages, in the page's language when it has them.
+  const say = (m: string) => {
+    const key = (Object.keys(quoteMessages) as QuoteMessageKey[]).find(
+      (k) => quoteMessages[k] === m,
+    );
+    return key && lang ? (words.quoteMessages?.[key] ?? m) : m;
+  };
 
   async function save() {
     const fields = {
@@ -62,10 +99,10 @@ export function SavePrice({
       location: zip,
       service:
         quote.offer.service ?? (handyman.enabled ? handyman.slug : NOT_SURE),
-      message: priceText(quote, zip),
+      message: priceText(ownerQuote, zip, lang),
       consent: consent ? "yes" : "",
       company: "",
-      source: "saved-price",
+      source: lang ? `${lang}-saved-price` : "saved-price",
     };
     const parsed = quoteSchema.safeParse(fields);
     if (!parsed.success) {
@@ -80,7 +117,7 @@ export function SavePrice({
               : f === "consent"
                 ? "consent"
                 : null;
-        if (field) next[field] ??= i.message;
+        if (field) next[field] ??= say(i.message);
       }
       setErrors(next);
       return;
@@ -114,8 +151,8 @@ export function SavePrice({
         className="mt-4 rounded-lg border-2 border-navy bg-white p-4 font-semibold"
       >
         {demo
-          ? "Preview only: nothing was sent. On the live site, the price is emailed to the owner."
-          : `Saved. ${business.name} will ${verb} you about this price. Nothing is booked yet; you can come back and book any time.`}
+          ? w.previewSent
+          : fill(w.sent, { name: business.name, verb: verbYou })}
       </p>
     );
 
@@ -129,18 +166,19 @@ export function SavePrice({
 
   return (
     <details className="mt-4 rounded-lg border-2 border-line bg-white p-4">
-      <summary className="cursor-pointer font-semibold">
-        Not ready to pick a time? Save this price
-      </summary>
+      <summary className="cursor-pointer font-semibold">{w.summary}</summary>
       <div className="mt-3 grid gap-4">
         <p className="text-muted">
-          Leave your name and a phone number or email, and{" "}
-          <Keep>{business.name}</Keep> will {verb} you about this price. Nothing
-          is booked.
+          <Fill
+            text={w.intro}
+            name={<Keep>{business.name}</Keep>}
+            verb={verbYou}
+          />
         </p>
         <div>
           <label htmlFor={id("name")} className="font-semibold">
-            Your name <span className="font-normal text-steel">(required)</span>
+            {w.name}{" "}
+            <span className="font-normal text-steel">{words.required}</span>
           </label>
           <input
             id={id("name")}
@@ -158,7 +196,7 @@ export function SavePrice({
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor={id("phone")} className="font-semibold">
-              Phone
+              {w.phone}
             </label>
             <input
               id={id("phone")}
@@ -175,7 +213,7 @@ export function SavePrice({
           </div>
           <div>
             <label htmlFor={id("email")} className="font-semibold">
-              Email
+              {w.email}
             </label>
             <input
               id={id("email")}
@@ -191,7 +229,7 @@ export function SavePrice({
           </div>
         </div>
         <p id={`${id("contact")}-hint`} className="-mt-2 text-sm text-steel">
-          A phone number or an email is enough.
+          {w.contactHint}
         </p>
         <FieldError id={`${id("phone")}-error`} message={errors.phone} />
         <div className="flex items-start gap-3">
@@ -207,10 +245,13 @@ export function SavePrice({
             className="mt-1 size-6 shrink-0 accent-navy"
           />
           <label htmlFor={id("consent")}>
-            <Keep>{business.name}</Keep> may contact me by phone, text or email
-            about this price.{" "}
-            <Link href="/privacy" className="underline">
-              Privacy policy
+            <Fill text={w.consent} name={<Keep>{business.name}</Keep>} />{" "}
+            <Link
+              href={privacy}
+              hrefLang={privacyEnglish ? "en" : undefined}
+              className="underline"
+            >
+              {w.privacy}
             </Link>
           </label>
         </div>
@@ -222,12 +263,15 @@ export function SavePrice({
             disabled={status === "sending"}
             className="inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-navy px-5 font-semibold text-navy hover:bg-navy hover:text-white disabled:opacity-60"
           >
-            {status === "sending" ? "Saving…" : "Save my price"}
+            {status === "sending" ? w.saving : w.save}
           </button>
           {status === "failed" ? (
             <p role="alert" className="mt-2 font-semibold text-red-800">
-              The price could not be saved right now. Please {verb}{" "}
-              <Keep>{business.phone.display}</Keep>.
+              <Fill
+                text={w.failed}
+                verb={verb}
+                phone={<Keep>{business.phone.display}</Keep>}
+              />
             </p>
           ) : null}
         </div>

@@ -1,4 +1,6 @@
 import type { Translation } from "@/content/i18n";
+import { bookingForm, bookPage } from "./bookingForm";
+import { bookingOffers } from "./bookingOffers";
 import { offers } from "./offers";
 import {
   contact,
@@ -32,6 +34,9 @@ export const vi: Translation = {
   groups,
   offers,
   quoteForm,
+  bookingForm,
+  bookingOffers,
+  bookPage,
   home,
   servicesPage,
   pricing,

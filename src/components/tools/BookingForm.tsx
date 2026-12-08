@@ -752,10 +752,13 @@ export function TextField({
   describedBy,
   hint,
   className = "",
+  marks,
 }: {
   id: string;
   name: string;
   label: string;
+  /** "(required)" and "(optional)" in the page's language. */
+  marks?: { required: string; optional: string };
   type?: string;
   autoComplete?: string;
   inputMode?: "numeric" | "text";
@@ -771,7 +774,11 @@ export function TextField({
       <label htmlFor={id} className="font-semibold">
         {label}{" "}
         <span className="font-normal text-steel">
-          ({optional ? "optional" : "required"})
+          {marks
+            ? optional
+              ? marks.optional
+              : marks.required
+            : `(${optional ? "optional" : "required"})`}
         </span>
       </label>
       <input

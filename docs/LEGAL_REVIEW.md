@@ -918,14 +918,27 @@ Vietnamese the same day. See `docs/TRANSLATIONS.md`.
 - **Say what language you speak, and keep to it.** Every translated page
   says calls, texts and visits are in English. Don't let an ad, a flyer or
   a post suggest that you speak Spanish, Chinese, Tagalog or Vietnamese.
-- **Ask the lawyer about Civil Code 1632.** In California, when a business
-  negotiates certain kinds of contracts mainly in Spanish, Chinese,
-  Tagalog, Vietnamese or Korean, the customer must get a translated copy
-  before signing. Those are four of the five languages the site now has
-  pages in. You negotiate in English, so it likely does not apply, but ask
-  the lawyer whether booking from a translated page changes that, before
-  the booking form gets a translated version. Until then it stays in
-  English for every language, and its buttons say so.
+- **Civil Code 1632 and the translated booking form.** In California, when
+  a business negotiates certain kinds of contracts mainly in Spanish,
+  Chinese, Tagalog, Vietnamese or Korean, the customer must get a
+  translated copy before signing. On Dec 8, 2026 Jacob said the lawyer
+  said it is OK to translate the booking form, so it now works in all four
+  languages (`/es/reservar`, `/zh/book`, `/tl/book`, `/vi/book`). What
+  the customer gets in their language:
+  - the booking terms, translated point by point beside the form (the
+    same seven points as the "What if I book online?" section of the
+    English terms), with a link to the full English terms;
+  - the price, every line of it, before they book;
+  - a confirmation email in their language, which says it is a
+    translation, that calls, texts and visits are in English, and that
+    the English terms count if anything differs.
+
+  The consent box says, in their language, that they agree to the booking
+  terms and to being contacted in English. The privacy policy stays in
+  English, and the link says so. **Worth confirming with the lawyer:**
+  that a translated summary of the booking terms beside the form, plus
+  the full terms in English, is enough, or whether they want the whole
+  terms page translated too.
 - **The translated quote forms** (`/es/cotizacion`, `/zh/quote`,
   `/tl/quote`, `/vi/quote`) only ask for a price; they book nothing and
   agree to no terms beyond being contacted. Each consent box says, in that
@@ -980,6 +993,7 @@ Vietnamese the same day. See `docs/TRANSLATIONS.md`.
 - [ ] Keep proof of your Encon Electronics training (section 14)
 - [ ] Call 811 at least two working days before digging a post hole or grinding a stump (section 14)
 - [ ] Have someone fluent read each language's pages (Spanish, Chinese, Tagalog, Vietnamese); they are already in Google (section 20)
-- [ ] Ask the lawyer about Civil Code 1632 before the booking form gets a translated version (section 20)
+- [x] Ask the lawyer about Civil Code 1632 before the booking form gets a translated version (section 20): Jacob said the lawyer said OK, Dec 8, 2026
+- [ ] Confirm with the lawyer that the translated booking terms beside the form, plus the full English terms, are enough (section 20)
 - [ ] Check the city's hauling rules before every junk removal quote (section 14)
 - [ ] Ask your insurance agent whether gate, garage door, welding, stump and hauling work is covered (section 14)

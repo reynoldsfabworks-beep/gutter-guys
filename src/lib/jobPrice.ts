@@ -62,6 +62,65 @@ export type QuoteError =
   | "plan_zone"
   | "zone";
 
+/** Words in prices and job sizes. {n} is a number. */
+export type QuoteWords = {
+  /** {n} */
+  sqft: string;
+  storyOne: string;
+  storyMany: string;
+  hourOne: string;
+  hourMany: string;
+  /** {n} {unit}, {n} {units}: "3 windows". */
+  countOne: string;
+  countMany: string;
+  minutes: string;
+  /** Between hours and minutes: "1 hour 30 minutes". */
+  join: string;
+  /** {sqft} {stories} */
+  homeSize: string;
+  /** {name} {option} */
+  choiceLine: string;
+  /** {name} {size} */
+  countLine: string;
+  /** {label} {count} */
+  extraCount: string;
+  /** {label} {pct} */
+  bundleOff: string;
+  /** {price} */
+  minimum: string;
+  /** {label} {pct} */
+  planOff: string;
+  /** {label} */
+  planLonger: string;
+  /** {from} {to}: "November 1 to December 23". */
+  season: string;
+};
+
+export const quoteWordsEn: QuoteWords = {
+  sqft: "{n} sq ft",
+  storyOne: "{n} story",
+  storyMany: "{n} stories",
+  hourOne: "{n} hour",
+  hourMany: "{n} hours",
+  countOne: "{n} {unit}",
+  countMany: "{n} {units}",
+  minutes: "{n} minutes",
+  join: " ",
+  homeSize: "{sqft}, {stories}",
+  choiceLine: "{name}: {option}",
+  countLine: "{name}, {size}",
+  extraCount: "{label} ({count})",
+  bundleOff: "{label}, {pct}% off",
+  minimum: "Minimum job price is {price}",
+  planOff: "{label}: {pct}% off each visit",
+  planLonger: "{label}: longer between visits",
+  season: "{from} to {to}",
+};
+
+/** Fills {braces} in a sentence. */
+const say = (t: string, v: Record<string, string | number>) =>
+  t.replace(/\{(\w+)\}/g, (m, k: string) => (k in v ? String(v[k]) : m));
+
 export const MIN_SQFT = 400;
 export const MAX_SQFT = 10000;
 
@@ -69,6 +128,16 @@ const money = (n: number) => Math.round(n);
 const fmt = (n: number) => n.toLocaleString("en-US");
 const plural = (n: number, one: string, many: string) =>
   `${fmt(n)} ${n === 1 ? one : many}`;
+/** "3 windows", in the words' language. */
+const count = (w: QuoteWords, n: number, unit: string, units: string) =>
+  say(n === 1 ? w.countOne : w.countMany, { n: fmt(n), unit, units });
+
+/** Options for pricing a job in another language. */
+export type QuoteOptions = {
+  /** The offers with their words in that language (src/lib/localOffers.ts). */
+  offers?: Offer[];
+  words?: QuoteWords;
+};
 
 export const getOffer = (id: string) => offers.find((o) => o.id === id);
 
@@ -96,11 +165,23 @@ export function inSeason(offer: Offer, date: string): boolean {
 }
 
 /** "November 1 to December 23", for offers booked only part of the year. */
-export function seasonText(offer: Offer): string | null {
+export function seasonText(
+  offer: Offer,
+  lang?: { locale: string; words: QuoteWords },
+): string | null {
   if (!offer.season) return null;
   const monthDay = (md: string) =>
-    `${MONTH_NAMES[Number(md.slice(0, 2)) - 1]} ${Number(md.slice(3))}`;
-  return `${monthDay(offer.season.from)} to ${monthDay(offer.season.to)}`;
+    lang
+      ? new Date(`2026-${md}T12:00:00Z`).toLocaleDateString(lang.locale, {
+          month: "long",
+          day: "numeric",
+          timeZone: "UTC",
+        })
+      : `${MONTH_NAMES[Number(md.slice(0, 2)) - 1]} ${Number(md.slice(3))}`;
+  return say((lang?.words ?? quoteWordsEn).season, {
+    from: monthDay(offer.season.from),
+    to: monthDay(offer.season.to),
+  });
 }
 
 /** True when a plan can be booked in a zone (unknown zone: shown, checked later). */
@@ -123,8 +204,10 @@ function extraQty(extra: Extra, raw: number | undefined): number | null {
  */
 export function quoteJob(
   input: JobInput,
+  opts: QuoteOptions = {},
 ): { ok: true; quote: JobQuote } | { ok: false; error: QuoteError } {
-  const offer = getOffer(input.offer);
+  const w = opts.words ?? quoteWordsEn;
+  const offer = (opts.offers ?? offers).find((o) => o.id === input.offer);
   if (!offer) return { ok: false, error: "offer" };
   const m = offer.measure;
 
@@ -140,7 +223,10 @@ export function quoteJob(
     if (![1, 2, 3].includes(stories)) return { ok: false, error: "size" };
     if (!Number.isFinite(sqft) || sqft < MIN_SQFT || sqft > MAX_SQFT)
       return { ok: false, error: "size" };
-    size = `${fmt(sqft)} sq ft, ${plural(stories, "story", "stories")}`;
+    size = say(w.homeSize, {
+      sqft: say(w.sqft, { n: fmt(sqft) }),
+      stories: say(stories === 1 ? w.storyOne : w.storyMany, { n: stories }),
+    });
     // A package (with a base) shows its own price, never a minimum line.
     const amount = money((m.base ?? 0) + sqft * m.perSqFt[stories]);
     lines.push({
@@ -152,7 +238,10 @@ export function quoteJob(
     const opt = m.options.find((o) => o.id === input.option);
     if (!opt) return { ok: false, error: "option" };
     size = opt.label;
-    lines.push({ label: `${offer.name}: ${opt.label}`, amount: opt.price });
+    lines.push({
+      label: say(w.choiceLine, { name: offer.name, option: opt.label }),
+      amount: opt.price,
+    });
     minutes += opt.minutes;
   } else {
     const qty = Math.floor(Number(input.qty));
@@ -160,13 +249,16 @@ export function quoteJob(
       return { ok: false, error: "qty" };
     measureUnits = qty;
     if (m.kind === "hours") {
-      size = plural(qty, "hour", "hours");
-      lines.push({ label: `${offer.name}, ${size}`, amount: qty * m.rate });
+      size = say(qty === 1 ? w.hourOne : w.hourMany, { n: fmt(qty) });
+      lines.push({
+        label: say(w.countLine, { name: offer.name, size }),
+        amount: qty * m.rate,
+      });
       minutes += qty * 60;
     } else {
-      size = plural(qty, m.unit, m.units);
+      size = count(w, qty, m.unit, m.units);
       lines.push({
-        label: `${offer.name}, ${size}`,
+        label: say(w.countLine, { name: offer.name, size }),
         amount: money(m.first + m.each * (qty - 1)),
       });
       minutes += m.minutesEach * qty;
@@ -187,7 +279,10 @@ export function quoteJob(
       minutes += extra.minutes * measureUnits;
     } else if (extra.per) {
       lines.push({
-        label: `${extra.label} (${plural(n, extra.per.unit, extra.per.units)})`,
+        label: say(w.extraCount, {
+          label: extra.label,
+          count: count(w, n, extra.per.unit, extra.per.units),
+        }),
         amount: money(extra.price * n),
       });
       minutes += extra.minutes * n;
@@ -203,7 +298,10 @@ export function quoteJob(
     const off = money(subtotal * (1 - offer.bundle.factor));
     if (off > 0) {
       lines.push({
-        label: `${offer.bundle.label}, ${Math.round((1 - offer.bundle.factor) * 100)}% off`,
+        label: say(w.bundleOff, {
+          label: offer.bundle.label,
+          pct: Math.round((1 - offer.bundle.factor) * 100),
+        }),
         amount: -off,
       });
       subtotal -= off;
@@ -213,7 +311,7 @@ export function quoteJob(
   const minimumApplied = subtotal < offer.minimum;
   if (minimumApplied) {
     lines.push({
-      label: `Minimum job price is $${offer.minimum}`,
+      label: say(w.minimum, { price: dollars(offer.minimum) }),
       amount: offer.minimum - subtotal,
     });
     subtotal = offer.minimum;
@@ -233,8 +331,11 @@ export function quoteJob(
     lines.push({
       label:
         change < 0
-          ? `${plan.label}: ${Math.round((1 - plan.factor) * 100)}% off each visit`
-          : `${plan.label}: longer between visits`,
+          ? say(w.planOff, {
+              label: plan.label,
+              pct: Math.round((1 - plan.factor) * 100),
+            })
+          : say(w.planLonger, { label: plan.label }),
       amount: change,
     });
     perVisit = subtotal + change;
@@ -378,12 +479,15 @@ export function priceLines(offer: Offer): PriceLines {
 }
 
 /** "2 hours", "1 hour 30 minutes" */
-export function formatMinutes(minutes: number): string {
+export function formatMinutes(
+  minutes: number,
+  w: QuoteWords = quoteWordsEn,
+): string {
   const h = Math.floor(minutes / 60);
   const min = minutes % 60;
-  const hours = h ? plural(h, "hour", "hours") : "";
-  const mins = min ? `${min} minutes` : "";
-  return [hours, mins].filter(Boolean).join(" ") || "0 minutes";
+  const hours = h ? say(h === 1 ? w.hourOne : w.hourMany, { n: fmt(h) }) : "";
+  const mins = min ? say(w.minutes, { n: min }) : "";
+  return [hours, mins].filter(Boolean).join(w.join) || say(w.minutes, { n: 0 });
 }
 
 /** "$8", "$1.10": cents only when the price has them. */

@@ -53,11 +53,27 @@ from ("Sent from the Vietnamese page"). The message may be in that
 language, so use your phone's translate button to read it. The form says
 you reply in English.
 
-The booking form is in English for every language. Its buttons on the
-translated pages say "(in English)" in that language. Booking agrees to the
-terms, which are in English only, and California's Civil Code 1632 names
-exactly these four languages, so a translated booking page waits until the
-lawyer answers the question in `docs/LEGAL_REVIEW.md`, section 20.
+The booking form works in every one of these languages too, since
+December 8, 2026, when you said the lawyer said it is OK (see
+`docs/LEGAL_REVIEW.md`, section 20). It lives at `/es/reservar`,
+`/zh/book`, `/tl/book` and `/vi/book`:
+
+- the form, the price box, the save-my-price box and the "you are booked"
+  screen are in the language, with the same prices as the English form
+  (prices always come from `config/offers.ts`);
+- the booking terms are translated point by point beside the form, with a
+  link to the full English terms, which are the ones that count;
+- the customer's confirmation email is in their language, and ends with a
+  line saying it is a translation, that calls, texts and visits are in
+  English, and that the English terms count if anything differs;
+- the cancel link in that email opens the cancel page in their language
+  (`/es/reservar/administrar`, `/zh/book/manage` and so on);
+- your own email and the calendar on `/admin` stay in English, with a line
+  saying which language they booked in ("Language: booked on the Spanish
+  page").
+
+The jobs kept off the lists (`quiet` in `config/offers.ts`) have no
+translated words, so their links open the English form.
 
 ### You speak English only, and the pages say so
 
@@ -83,8 +99,8 @@ said "just post them", so all four are listed (`listed: true` in
 Nobody fluent has checked them yet. Google can treat poor automatic
 translation as low quality, and a customer may book on what a page says,
 so have someone you trust who reads the language go through its pages
-when you can, starting with the booking form, the prices and each
-service's "not included" list. To take a language back out of Google,
+when you can, starting with the booking form and its terms, the prices
+and each service's "not included" list. To take a language back out of Google,
 set `listed: false` for it.
 
 ### Where the words are
@@ -98,6 +114,8 @@ Each language has a folder: `src/content/es/`, `zh/`, `tl/` and `vi/`.
 | Service names and one-line summaries | `services.ts` |
 | Each service page: opening answer, what is and is not included | `serviceDetails.ts` |
 | Job names and descriptions on the prices page | `offers.ts` |
+| The booking form, its email, the cancel page, and the booking terms beside the form | `bookingForm.ts` |
+| Each job's sizes, add-ons, plans, "what's included" and "how to get ready" on the booking form | `bookingOffers.ts` |
 | The photo quote form | `quoteForm.ts` |
 | The re-clean promise, insurance and travel area | `local` near the bottom of `config/business.ts` |
 

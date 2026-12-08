@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { business } from "@config/business";
+import { langs, languages } from "@config/languages";
 import {
   homeZones,
   jobsDoneBy,
@@ -8,6 +9,7 @@ import {
   onHold,
   tripFees,
 } from "@config/offers";
+import { translations } from "@/content/translations";
 import { candidateSlots, localParts } from "@/lib/booking";
 import { jobSchema, visitSchema } from "@/lib/bookingSchema";
 import {
@@ -23,6 +25,7 @@ import {
   serviceFromPrice,
   type JobInput,
 } from "@/lib/jobPrice";
+import { pathFor } from "@/lib/i18n";
 import { bookJob, neighborToken, readNeighborToken } from "@/lib/jobs";
 import { memoryStore } from "@/lib/store";
 import {
@@ -30,6 +33,7 @@ import {
   cancelByToken,
   listOpenSlots,
   ownerCalendar,
+  viewVisit,
   type Deps,
   type Notice,
 } from "@/lib/visits";
@@ -312,6 +316,47 @@ describe("booking jobs online", () => {
     const prep = offers.find((o) => o.id === "dryer-vent-cleaning")?.prep;
     if (prep) expect(customer.text).toContain(`Before we come: ${prep}`);
   });
+
+  it.each(langs.filter((l) => languages[l].bookingForm))(
+    "books from the %s form: their email in the language, Jacob's in English",
+    async (lang) => {
+      const t = translations[lang];
+      const en = setup();
+      const english = await bookJob(en.deps, jobData(first.id, dryer));
+      const { deps, sent } = setup();
+      const r = await bookJob(deps, jobData(first.id, dryer, { lang }));
+      expect(r.ok && english.ok).toBe(true);
+      if (!r.ok || !english.ok) return;
+      // Same price, words in the language.
+      expect(r.job.total).toBe(english.job.total);
+      expect(r.job.name).toBe(t.offers["dryer-vent-cleaning"].name);
+      const [owner, customer] = sent;
+      // Jacob's email stays in English, and says which page it came from.
+      const lines = (text: string) =>
+        text.split("\n").filter((l) => l && !l.startsWith("Language:"));
+      expect(lines(owner.text)).toEqual(lines(en.sent[0].text));
+      expect(owner.subject).toBe(en.sent[0].subject);
+      expect(owner.text).toContain(
+        `Language: booked on the ${languages[lang].englishName} page.`,
+      );
+      expect(owner.text).toContain("Dryer vent cleaning");
+      // The customer's is in the language, with links to its own pages.
+      const w = t.bookingForm.email;
+      expect(customer.subject).toContain(t.offers["dryer-vent-cleaning"].name);
+      expect(customer.text).toContain(w.translated);
+      expect(customer.text).toContain(`${pathFor(lang, "bookManage")}#`);
+      expect(customer.text).not.toContain("/quote/manage#");
+      if (neighborDiscount > 0)
+        expect(customer.text).toContain(`${pathFor(lang, "book")}?neighbor=`);
+      expect(customer.text).not.toMatch(/\{\w+\}/);
+      // The cancel page shows the job in the language too.
+      const token = customer.text.match(/#([\w.-]+)/)?.[1] ?? "";
+      const view = await viewVisit(deps, token, lang);
+      expect(view.ok && view.services).toEqual([
+        t.offers["dryer-vent-cleaning"].name,
+      ]);
+    },
+  );
 
   it("tells customers how to get ready for every job", () => {
     for (const o of offers) {
