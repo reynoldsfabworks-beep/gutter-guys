@@ -79,6 +79,12 @@ const nextConfig: NextConfig = {
       ...moved,
     ];
   },
+  async rewrites() {
+    // /links is the QR code page on the truck magnets: a standalone page in
+    // public/links/index.html, outside the site's layout. The printed
+    // address must keep working.
+    return [{ source: "/links", destination: "/links/index.html" }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
