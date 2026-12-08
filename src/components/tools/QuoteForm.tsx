@@ -5,14 +5,14 @@ import { business } from "@config/business";
 import { offers } from "@config/offers";
 import { trackEvent } from "@/lib/analytics";
 import {
-  MAX_PHOTO_BYTES,
-  MAX_PHOTOS,
   checkPhotos,
   fieldsFromFormData,
   quoteSchema,
   serviceOptions,
+  translateQuoteMessage,
 } from "@/lib/quoteSchema";
 import { Keep } from "@/components/ui/Keep";
+import { quoteFormEn, type QuoteFormWords } from "@/content/quoteForm";
 
 type Errors = Partial<
   Record<
@@ -96,10 +96,13 @@ const inputClass =
 export function QuoteForm({
   source = "quote-page",
   defaultService = "",
+  words: w = quoteFormEn,
 }: {
   source?: string;
   /** Service picked to start with; a ?service= link still wins. */
   defaultService?: string;
+  /** The form's words; English unless a page passes another language. */
+  words?: QuoteFormWords;
 }) {
   const uid = useId();
   const formRef = useRef<HTMLFormElement>(null);
@@ -111,6 +114,8 @@ export function QuoteForm({
   const [service, setService] = useState(defaultService);
   // Business pages ask about their property, not a home's gutters.
   const kind = businessForms[source];
+  // Messages come from the schema and the server in English.
+  const say = (message: string) => translateQuoteMessage(message, w.messages);
 
   // Carry over the service (?service=) from links on other pages.
   useEffect(() => {
@@ -151,7 +156,7 @@ export function QuoteForm({
     if (!parsed.success) {
       for (const issue of parsed.error.issues) {
         const key = String(issue.path[0]) as keyof Errors;
-        if (!next[key]) next[key] = issue.message;
+        if (!next[key]) next[key] = say(issue.message);
       }
     }
 
@@ -163,7 +168,7 @@ export function QuoteForm({
         .map(shrinkPhoto),
     );
     const photoCheck = checkPhotos(shrunk);
-    if (!photoCheck.ok) next.photos = photoCheck.message;
+    if (!photoCheck.ok) next.photos = say(photoCheck.message);
 
     setErrors(next);
     if (Object.keys(next).length > 0) {
@@ -201,22 +206,16 @@ export function QuoteForm({
       if (res.status === 400 && body.issues) {
         const serverErrors: Errors = {};
         for (const i of body.issues)
-          serverErrors[i.path as keyof Errors] ??= i.message;
+          serverErrors[i.path as keyof Errors] ??= say(i.message);
         setErrors(serverErrors);
         setStatus("idle");
         requestAnimationFrame(() => summaryRef.current?.focus());
         return;
       }
-      setFailMessage(
-        res.status === 429
-          ? "You have sent a few requests in a short time. Please wait a few minutes, or give us a call."
-          : "Your request could not be sent right now.",
-      );
+      setFailMessage(res.status === 429 ? w.rateLimited : w.notSent);
       setStatus("failed");
     } catch {
-      setFailMessage(
-        "Your request could not be sent. Please check your connection.",
-      );
+      setFailMessage(w.offline);
       setStatus("failed");
     }
   }
@@ -228,11 +227,10 @@ export function QuoteForm({
         role="status"
       >
         <h2 ref={successRef} tabIndex={-1} className="text-3xl">
-          Thanks, we got your request
+          {w.sentHeading}
         </h2>
         <p className="mt-3 text-lg">
-          <Keep>{business.name}</Keep> will get back to you using the phone
-          number or email you gave us. If it is urgent, call{" "}
+          <Keep>{business.name}</Keep> {w.sentAfterName} {w.sentUrgent}{" "}
           <a
             href={`tel:${business.phone.e164}`}
             className="font-semibold underline"
@@ -263,8 +261,7 @@ export function QuoteForm({
         {errorList.length > 0 ? (
           <div className="rounded-lg border-2 border-red-700 bg-red-50 p-4">
             <h2 className="font-display text-lg text-red-900">
-              Please check{" "}
-              {errorList.length === 1 ? "this field" : "these fields"}:
+              {errorList.length === 1 ? w.checkOne : w.checkMany}
             </h2>
             <ul className="mt-2 grid gap-1">
               {errorList.map(([k, msg]) => (
@@ -281,14 +278,14 @@ export function QuoteForm({
           <div className="rounded-lg border-2 border-navy bg-off-white p-4">
             <p className="font-semibold">{failMessage}</p>
             <p className="mt-1">
-              Please call{" "}
+              {w.failBefore}{" "}
               <a
                 href={`tel:${business.phone.e164}`}
                 className="font-semibold underline"
               >
                 <Keep>{business.phone.display}</Keep>
               </a>{" "}
-              and we will take your details over the phone.
+              {w.failAfter}
             </p>
           </div>
         ) : null}
@@ -297,7 +294,8 @@ export function QuoteForm({
       <div className="grid gap-6 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <label htmlFor={fieldId("name")} className="font-semibold">
-            Your name <span className="font-normal text-steel">(required)</span>
+            {w.name}{" "}
+            <span className="font-normal text-steel">{w.required}</span>
           </label>
           <input
             id={fieldId("name")}
@@ -314,7 +312,7 @@ export function QuoteForm({
 
         <div>
           <label htmlFor={fieldId("phone")} className="font-semibold">
-            Phone
+            {w.phone}
           </label>
           <input
             id={fieldId("phone")}
@@ -331,14 +329,14 @@ export function QuoteForm({
             id={`${fieldId("phone")}-hint`}
             className="mt-1 text-sm text-steel"
           >
-            A phone number or an email is required.
+            {w.phoneHint}
           </p>
           <FieldError id={`${fieldId("phone")}-error`} message={errors.phone} />
         </div>
 
         <div>
           <label htmlFor={fieldId("email")} className="font-semibold">
-            Email
+            {w.email}
           </label>
           <input
             id={fieldId("email")}
@@ -355,8 +353,8 @@ export function QuoteForm({
 
         <div className="sm:col-span-2">
           <label htmlFor={fieldId("location")} className="font-semibold">
-            City or ZIP code{" "}
-            <span className="font-normal text-steel">(required)</span>
+            {w.location}{" "}
+            <span className="font-normal text-steel">{w.required}</span>
           </label>
           <input
             id={fieldId("location")}
@@ -372,7 +370,7 @@ export function QuoteForm({
             id={`${fieldId("location")}-hint`}
             className="mt-1 text-sm text-steel"
           >
-            No street address yet. We only ask for it when we book a visit.
+            {w.locationHint}
           </p>
           <FieldError
             id={`${fieldId("location")}-error`}
@@ -382,7 +380,8 @@ export function QuoteForm({
 
         <div className="sm:col-span-2">
           <label htmlFor={fieldId("service")} className="font-semibold">
-            Service <span className="font-normal text-steel">(required)</span>
+            {w.service}{" "}
+            <span className="font-normal text-steel">{w.required}</span>
           </label>
           <select
             id={fieldId("service")}
@@ -394,10 +393,10 @@ export function QuoteForm({
             aria-describedby={describedBy("service")}
             className={inputClass}
           >
-            <option value="">Choose a service</option>
+            <option value="">{w.chooseService}</option>
             {serviceOptions.map((o) => (
               <option key={o.value} value={o.value}>
-                {o.label}
+                {w.serviceNames?.[o.value] ?? o.label}
               </option>
             ))}
           </select>
@@ -411,8 +410,8 @@ export function QuoteForm({
 
         <div className="sm:col-span-2">
           <label htmlFor={fieldId("message")} className="font-semibold">
-            What do you need done?{" "}
-            <span className="font-normal text-steel">(optional)</span>
+            {w.message}{" "}
+            <span className="font-normal text-steel">{w.optional}</span>
           </label>
           <textarea
             id={fieldId("message")}
@@ -427,9 +426,7 @@ export function QuoteForm({
             id={`${fieldId("message")}-hint`}
             className="mt-1 text-sm text-steel"
           >
-            {kind
-              ? kind.message
-              : "For example: how many stories, big trees over the roof, a handyman job you need, or what days suit you."}
+            {kind ? kind.message : w.messageHint}
           </p>
           <FieldError
             id={`${fieldId("message")}-error`}
@@ -439,10 +436,8 @@ export function QuoteForm({
 
         <div className="sm:col-span-2">
           <label htmlFor={fieldId("photos")} className="font-semibold">
-            {kind ? kind.photos : "Photos of your gutters"}{" "}
-            <span className="font-normal text-steel">
-              (optional, up to {MAX_PHOTOS})
-            </span>
+            {kind ? kind.photos : w.photos}{" "}
+            <span className="font-normal text-steel">{w.photosOptional}</span>
           </label>
           <input
             id={fieldId("photos")}
@@ -458,9 +453,7 @@ export function QuoteForm({
             id={`${fieldId("photos")}-hint`}
             className="mt-1 text-sm text-steel"
           >
-            JPEG, PNG, WebP or HEIC, up to {MAX_PHOTO_BYTES / 1024 / 1024} MB in
-            total. Photos are resized before sending, which also removes hidden
-            location data.
+            {w.photosHint}
           </p>
           <FieldError
             id={`${fieldId("photos")}-error`}
@@ -482,21 +475,23 @@ export function QuoteForm({
             className="mt-1 size-6 shrink-0 accent-navy"
           />
           <label htmlFor={fieldId("consent")} className="font-semibold">
-            I agree that <Keep>{business.name}</Keep> may contact me by phone,
-            text or email about this request.{" "}
-            <span className="font-normal text-steel">(required)</span>
+            {w.consentBefore} <Keep>{business.name}</Keep> {w.consentAfter}{" "}
+            <span className="font-normal text-steel">{w.required}</span>
           </label>
         </div>
         <p
           id={`${fieldId("consent")}-hint`}
           className="mt-1 pl-9 text-sm text-steel"
         >
-          We use your details only for this request, never for unrelated
-          marketing. See the{" "}
-          <a href="/privacy" className="underline">
-            privacy policy
+          {w.consentHint}{" "}
+          <a
+            href={w.privacyHref}
+            hrefLang={w.linkNote ? "en" : undefined}
+            className="underline"
+          >
+            {w.privacy}
           </a>
-          .
+          {w.linkNote ? ` ${w.linkNote}` : null}.
         </p>
         <FieldError
           id={`${fieldId("consent")}-error`}
@@ -524,14 +519,18 @@ export function QuoteForm({
           disabled={status === "sending"}
           className="inline-flex min-h-12 items-center justify-center rounded-lg bg-sky px-6 font-semibold text-navy hover:bg-sky-deep disabled:opacity-70"
         >
-          {status === "sending" ? "Sending..." : "Send quote request"}
+          {status === "sending" ? w.sending : w.send}
         </button>
         <p className="text-sm text-steel">
-          By sending, you agree to the{" "}
-          <a href="/terms" className="underline">
-            terms of use
+          {w.termsBefore}{" "}
+          <a
+            href={w.termsHref}
+            hrefLang={w.linkNote ? "en" : undefined}
+            className="underline"
+          >
+            {w.terms}
           </a>
-          .
+          {w.linkNote ? ` ${w.linkNote}` : null}.
         </p>
       </div>
     </form>

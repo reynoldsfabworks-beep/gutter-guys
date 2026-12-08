@@ -10,9 +10,8 @@ export const spanishPaths: Record<string, string> = {
   "/services": "/es/servicios",
   "/pricing": "/es/precios",
   "/contact": "/es/contacto",
-  ...(languages.es.forms
-    ? { "/book": "/es/reservar", "/quote": "/es/cotizacion" }
-    : {}),
+  ...(languages.es.quoteForm ? { "/quote": "/es/cotizacion" } : {}),
+  ...(languages.es.bookingForm ? { "/book": "/es/reservar" } : {}),
 };
 
 /** Spanish page → its English page. */

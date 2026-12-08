@@ -2,8 +2,9 @@ import { languages } from "@config/languages";
 import { ui } from "@/content/es/ui";
 import { ctaFor, jobsOnline } from "./cta";
 
-/** True once the booking and quote forms have Spanish pages (config/languages.ts). */
-const spanishForms: boolean = languages.es.forms;
+/** Which forms have Spanish pages (config/languages.ts). */
+const spanishBooking: boolean = languages.es.bookingForm;
+const spanishQuote: boolean = languages.es.quoteForm;
 
 export type CtaEs = {
   href: string;
@@ -16,7 +17,7 @@ export type CtaEs = {
 export function ctaEs(service?: string): CtaEs {
   const en = ctaFor(service);
   if (jobsOnline() && en.href.startsWith("/book")) {
-    return spanishForms
+    return spanishBooking
       ? {
           href: en.href.replace(/^\/book/, "/es/reservar"),
           label: ui.bookOnline,
@@ -24,7 +25,7 @@ export function ctaEs(service?: string): CtaEs {
         }
       : { href: en.href, label: ui.bookOnline, english: true };
   }
-  return spanishForms
+  return spanishQuote
     ? {
         href: en.href.replace(/^\/quote/, "/es/cotizacion"),
         label: ui.sendPhotos,

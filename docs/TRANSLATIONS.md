@@ -31,11 +31,18 @@ the footer. It opens the Spanish version of that page, or the Spanish home
 page when there is none. The Spanish pages have an **English** link the
 same way.
 
-The booking and quote forms are still in English. On the Spanish pages
-their buttons say "(en inglés)". Spanish versions are planned at
-`/es/reservar` and `/es/cotizacion`; once they are built, `forms: true` in
-`config/languages.ts` points every Spanish button and language link to
-them.
+The photo quote form is in Spanish at `/es/cotizacion` (the "Pedir un
+precio" buttons go there). Its words are in `src/content/es/quoteForm.ts`.
+The request reaches you by email like any other, with a line saying it came
+from the Spanish page; the message may be in Spanish, so use your phone's
+translate button to read it. The form says you reply in English.
+
+The booking form is still in English. On the Spanish pages its buttons say
+"(en inglés)". Booking agrees to the terms, which are in English only, so a
+Spanish booking page waits until the lawyer answers the question in
+`docs/LEGAL_REVIEW.md`, section 20. Once it is built at `/es/reservar`,
+`bookingForm: true` in `config/languages.ts` points every Spanish booking
+button to it.
 
 ### You speak English only, and the pages say so
 

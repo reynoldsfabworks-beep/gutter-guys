@@ -41,6 +41,12 @@ export function formatQuoteEmail(
     `Service:  ${service}`,
     `Photos:   ${photoCount > 0 ? `${photoCount} attached` : "none"}`,
     `Consent:  agreed to be contacted about this request (${receivedAt.toISOString()})`,
+    ...(d.source.startsWith("es-")
+      ? [
+          "",
+          "Sent from the Spanish page. The message may be in Spanish (your phone's translate button can read it). The page tells them replies and calls are in English.",
+        ]
+      : []),
     "",
     "Message:",
     d.message || "(none)",

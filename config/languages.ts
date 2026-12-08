@@ -24,11 +24,18 @@ export const languages = {
     // read it yet.
     reviewed: false,
     /**
-     * True once the booking and quote forms have Spanish pages
-     * (/es/reservar and /es/cotizacion). Until then the Spanish buttons open
-     * the English forms and say "(en inglés)".
+     * The photo quote form in Spanish, at /es/cotizacion. When false, the
+     * Spanish "send photos" buttons open the English form and say
+     * "(en inglés)".
      */
-    forms: false,
+    quoteForm: true,
+    /**
+     * The booking form in Spanish, at /es/reservar. Not built yet: booking
+     * agrees to the terms, which are in English only. Ask the lawyer first
+     * (docs/LEGAL_REVIEW.md, section 20). Until then the Spanish "see prices
+     * and book" buttons open the English form and say "(en inglés)".
+     */
+    bookingForm: false,
   },
 } as const;
 

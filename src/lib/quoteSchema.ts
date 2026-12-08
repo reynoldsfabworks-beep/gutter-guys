@@ -22,13 +22,46 @@ export const PHOTO_TYPES = [
 
 const phoneDigits = (v: string) => v.replace(/\D/g, "");
 
+/**
+ * Every message the quote form can show, in English. The Spanish ones are in
+ * src/content/es/quoteForm.ts, under the same keys. The server sends these
+ * English messages back; the form swaps in the words for its language.
+ */
+export const quoteMessages = {
+  name: "Please tell us your name.",
+  nameLong: "That name is too long.",
+  phone: "Please enter a 10-digit phone number.",
+  email: "Please enter a valid email address.",
+  location: "Please tell us your city or ZIP code.",
+  service: "Please choose a service.",
+  messageLong: "Please keep the message under 2,000 characters.",
+  consent: "Please tick the box so we can contact you about your request.",
+  phoneOrEmail: "Please give us a phone number or an email so we can reply.",
+  photoCount: `Please attach up to ${MAX_PHOTOS} photos.`,
+  photoType: "Photos must be JPEG, PNG, WebP or HEIC images.",
+  photoSize: "Photos are too large. Please attach smaller or fewer photos.",
+} as const;
+
+export type QuoteMessageKey = keyof typeof quoteMessages;
+
+/** The message in another language's words, by matching the English one. */
+export function translateQuoteMessage(
+  message: string,
+  words: Record<QuoteMessageKey, string>,
+): string {
+  const key = (Object.keys(quoteMessages) as QuoteMessageKey[]).find(
+    (k) => quoteMessages[k] === message,
+  );
+  return key ? words[key] : message;
+}
+
 export const quoteSchema = z
   .object({
     name: z
       .string()
       .trim()
-      .min(1, "Please tell us your name.")
-      .max(100, "That name is too long."),
+      .min(1, quoteMessages.name)
+      .max(100, quoteMessages.nameLong),
     phone: z
       .string()
       .trim()
@@ -38,31 +71,21 @@ export const quoteSchema = z
           v === "" ||
           (phoneDigits(v).length >= 10 && phoneDigits(v).length <= 11),
         {
-          message: "Please enter a 10-digit phone number.",
+          message: quoteMessages.phone,
         },
       ),
-    email: z.union([
-      z.literal(""),
-      z.email("Please enter a valid email address.").max(200),
-    ]),
-    location: z
-      .string()
-      .trim()
-      .min(2, "Please tell us your city or ZIP code.")
-      .max(120),
+    email: z.union([z.literal(""), z.email(quoteMessages.email).max(200)]),
+    location: z.string().trim().min(2, quoteMessages.location).max(120),
     service: z.enum(
       serviceOptions.map((o) => o.value) as [string, ...string[]],
       {
-        error: "Please choose a service.",
+        error: quoteMessages.service,
       },
     ),
-    message: z
-      .string()
-      .trim()
-      .max(2000, "Please keep the message under 2,000 characters."),
+    message: z.string().trim().max(2000, quoteMessages.messageLong),
     /** The visitor ticked "I agree to be contacted about this request". Required. */
     consent: z.literal("yes", {
-      error: "Please tick the box so we can contact you about your request.",
+      error: quoteMessages.consent,
     }),
     /** Honeypot: hidden from people, filled in by bots. */
     company: z.string().max(200),
@@ -70,7 +93,7 @@ export const quoteSchema = z
     source: z.string().trim().max(60),
   })
   .refine((d) => d.phone !== "" || d.email !== "", {
-    message: "Please give us a phone number or an email so we can reply.",
+    message: quoteMessages.phoneOrEmail,
     path: ["phone"],
     // Check this even when other fields have errors, so every problem shows at once.
     when: (payload) =>
@@ -110,18 +133,18 @@ export function checkPhotos(entries: FormDataEntryValue[]): PhotoCheck {
     (e): e is File => typeof e !== "string" && e.size > 0,
   );
   if (photos.length > MAX_PHOTOS)
-    return { ok: false, message: `Please attach up to ${MAX_PHOTOS} photos.` };
+    return { ok: false, message: quoteMessages.photoCount };
   if (photos.some((p) => !PHOTO_TYPES.includes(p.type))) {
     return {
       ok: false,
-      message: "Photos must be JPEG, PNG, WebP or HEIC images.",
+      message: quoteMessages.photoType,
     };
   }
   const total = photos.reduce((sum, p) => sum + p.size, 0);
   if (total > MAX_PHOTO_BYTES)
     return {
       ok: false,
-      message: "Photos are too large. Please attach smaller or fewer photos.",
+      message: quoteMessages.photoSize,
     };
   return { ok: true, photos };
 }

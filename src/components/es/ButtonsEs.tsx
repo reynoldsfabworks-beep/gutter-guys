@@ -22,18 +22,23 @@ export function AccionesEs({
   service,
   tone = "dark",
   text = true,
+  book = true,
 }: {
   location: string;
   service?: string;
   tone?: "light" | "dark";
   text?: boolean;
+  /** Show the main "see prices" button; off on the form pages themselves. */
+  book?: boolean;
 }) {
   const cta = ctaEs(service);
   return (
     <>
-      <BookButtonEs href={cta.href} english={cta.english}>
-        {cta.label}
-      </BookButtonEs>
+      {book ? (
+        <BookButtonEs href={cta.href} english={cta.english}>
+          {cta.label}
+        </BookButtonEs>
+      ) : null}
       <CallLink
         location={`es-${location}`}
         className={`${base} ${outline[tone]}`}

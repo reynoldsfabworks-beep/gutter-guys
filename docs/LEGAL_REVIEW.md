@@ -912,6 +912,12 @@ Added Dec 8, 2026. See `docs/TRANSLATIONS.md`.
   before signing. You negotiate in English, so it likely does not apply,
   but ask the lawyer whether booking from a Spanish page changes that,
   before the booking form gets a Spanish version.
+- **The Spanish quote form** (`/es/cotizacion`) only asks for a price; it
+  books nothing and agrees to no terms beyond being contacted. Its consent
+  box says, in Spanish, that you will contact them in English by phone,
+  text or email about this request, so the consent matches what you do.
+  The privacy policy and terms it links to are in English, and the links
+  say so.
 - **The translate button** (Chrome, Safari and others) is the customer's
   own tool. The site does not claim that its results are correct.
 

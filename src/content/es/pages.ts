@@ -71,6 +71,15 @@ export const paginasEs = {
     heading: "Pida un precio",
     answer: `Díganos qué trabajo necesita y en qué ciudad, agregue hasta tres fotos y le respondemos con un precio${business.freeQuotes ? " sin costo" : ""}. Para trabajos con precio fijo, como la limpieza de canaletas, puede ver el precio y reservar en línea al momento.`,
   },
+  cotizacionEnviada: {
+    path: "/es/cotizacion/enviada",
+    title: "Solicitud enviada",
+    description:
+      "Recibimos su solicitud de precio. Le respondemos en inglés por teléfono o por correo. Si es urgente, llámenos.",
+    heading: "Gracias, recibimos su solicitud",
+    answer:
+      "Le responderemos en inglés al teléfono o al correo que nos dio. Si es urgente, llámenos o mándenos un texto.",
+  },
 } satisfies Record<string, PaginaEs>;
 
 /** "2 horas": the arrival window from config/business.ts. */

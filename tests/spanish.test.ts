@@ -7,8 +7,15 @@ import { offers } from "@config/offers";
 import { enabledServices, handyman } from "@config/services";
 import { ofertasEs } from "@/content/es/offers";
 import { paginasEs } from "@/content/es/pages";
+import { quoteFormEs } from "@/content/es/quoteForm";
 import { serviciosEs } from "@/content/es/services";
+import { formatQuoteEmail } from "@/lib/email";
 import { englishPaths, spanishPaths, toEnglish, toSpanish } from "@/lib/i18n";
+import {
+  quoteMessages,
+  serviceOptions,
+  translateQuoteMessage,
+} from "@/lib/quoteSchema";
 import { pageMetadata } from "@/lib/seo";
 
 const root = process.cwd();
@@ -82,10 +89,50 @@ describe("Spanish pages", () => {
   });
 
   it("the forms open in English until their Spanish pages exist", () => {
-    const hasForms =
-      existsSync(join(root, "src/app/(es)/es/reservar/page.tsx")) &&
-      existsSync(join(root, "src/app/(es)/es/cotizacion/page.tsx"));
-    if (languages.es.forms) expect(hasForms).toBe(true);
+    if (languages.es.bookingForm)
+      expect(existsSync(join(root, "src/app/(es)/es/reservar/page.tsx"))).toBe(
+        true,
+      );
+    if (languages.es.quoteForm)
+      expect(
+        existsSync(join(root, "src/app/(es)/es/cotizacion/page.tsx")),
+      ).toBe(true);
+  });
+
+  it("the Spanish quote form has a Spanish word for every message", () => {
+    for (const [key, en] of Object.entries(quoteMessages)) {
+      const es = quoteFormEs.messages[key as keyof typeof quoteMessages];
+      expect(es, key).toBeTruthy();
+      expect(es, key).not.toBe(en);
+      expect(translateQuoteMessage(en, quoteFormEs.messages)).toBe(es);
+    }
+    // A message it does not know stays as it is.
+    expect(translateQuoteMessage("Something else.", quoteFormEs.messages)).toBe(
+      "Something else.",
+    );
+    // Every service in the list has a Spanish name.
+    for (const o of serviceOptions)
+      expect(quoteFormEs.serviceNames?.[o.value], o.value).toBeTruthy();
+    // Replies are in English, and the form says so.
+    expect(quoteFormEs.consentAfter).toMatch(/en inglés/);
+    expect(quoteFormEs.messageHint).toMatch(/en inglés/);
+  });
+
+  it("a request from the Spanish page tells Jacob so in the email", () => {
+    const base = {
+      name: "Ana",
+      phone: "5105550100",
+      email: "",
+      location: "Fremont",
+      service: "gutter-cleaning",
+      message: "Hola",
+      consent: "yes" as const,
+      company: "",
+    };
+    const es = formatQuoteEmail({ ...base, source: "es-quote-page" }, 0);
+    const en = formatQuoteEmail({ ...base, source: "quote-page" }, 0);
+    expect(es.text).toContain("Sent from the Spanish page");
+    expect(en.text).not.toContain("Spanish");
   });
 
   it("every Spanish page says calls and visits are in English", () => {
@@ -103,5 +150,49 @@ describe("Spanish pages", () => {
       expect(p.description.length, p.path).toBeGreaterThanOrEqual(50);
       expect(p.description.length, p.path).toBeLessThanOrEqual(160);
     }
+  });
+});
+
+describe("the quote endpoint without JavaScript", () => {
+  const form = (source: string) => {
+    const f = new FormData();
+    f.set("name", "Ana");
+    f.set("phone", "5105550100");
+    f.set("location", "Fremont");
+    f.set("service", "gutter-cleaning");
+    f.set("consent", "yes");
+    f.set("source", source);
+    return f;
+  };
+  const post = async (body: FormData) => {
+    const { POST } = await import("@/app/api/quote/route");
+    return POST(
+      new Request("http://localhost/api/quote", { method: "POST", body }),
+    );
+  };
+
+  it("sends a Spanish form to the Spanish thank-you page", async () => {
+    // Tests run without an email key, which counts as sent outside production.
+    const res = await post(form("es-quote-page"));
+    expect(res.status).toBe(303);
+    expect(new URL(res.headers.get("location")!).pathname).toBe(
+      "/es/cotizacion/enviada",
+    );
+  });
+
+  it("keeps English forms on the English thank-you page", async () => {
+    const res = await post(form("quote-page"));
+    expect(new URL(res.headers.get("location")!).pathname).toBe("/quote/sent");
+  });
+
+  it("shows a Spanish form's mistakes in Spanish", async () => {
+    const f = form("es-quote-page");
+    f.set("name", "");
+    const res = await post(f);
+    expect(res.status).toBe(400);
+    const html = await res.text();
+    expect(html).toContain('lang="es-US"');
+    expect(html).toContain("Escriba su nombre.");
+    expect(html).toContain('href="/es/cotizacion"');
   });
 });
