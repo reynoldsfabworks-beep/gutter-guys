@@ -52,6 +52,7 @@ import { workPromise } from "@/lib/workPromise";
 import { zipZone } from "@/lib/zipZones";
 import { FieldError, TextField, cardClass, inputClass } from "./BookingForm";
 import { SavePrice } from "./SavePrice";
+import { Keep } from "@/components/ui/Keep";
 
 type PublicSlot = {
   id: string;
@@ -622,7 +623,7 @@ export function JobBookingForm({
         <p className="rounded-lg border-2 border-navy bg-white p-4">
           <strong>Neighbor deal:</strong> book a job for the same day as your
           neighbor, in the same ZIP code, and you each get{" "}
-          {dollars(neighborDiscount)} off.
+          <Keep>{dollars(neighborDiscount)}</Keep> off.
         </p>
       ) : null}
 
@@ -659,7 +660,7 @@ export function JobBookingForm({
                   <span>
                     <span className="block font-semibold">{o.name}</span>
                     <span className="block text-sm text-muted">
-                      From {dollars(fromPrice(o))}
+                      From <Keep>{dollars(fromPrice(o))}</Keep>
                       {o.planOnly ? " a visit" : ""}
                       {o.season ? `. Booked ${seasonText(o)}` : ""}
                     </span>
@@ -764,7 +765,9 @@ export function JobBookingForm({
                         />
                         {o.label}
                       </span>
-                      <span className="font-semibold">{dollars(o.price)}</span>
+                      <span className="font-semibold">
+                        <Keep>{dollars(o.price)}</Keep>
+                      </span>
                     </label>
                   ))}
                 </div>
@@ -954,7 +957,8 @@ export function JobBookingForm({
                       Pay for the first year up front and save another{" "}
                       {prepayYear.percent}% on every visit that year:{" "}
                       {year.visits} {year.visits === 1 ? "visit" : "visits"} for{" "}
-                      {dollars(year.total)}, paid at the first visit.
+                      <Keep>{dollars(year.total)}</Keep>, paid at the first
+                      visit.
                       <span className="block text-sm text-muted">
                         If you stop the plan, we refund the visits you have not
                         had.
@@ -1037,7 +1041,7 @@ export function JobBookingForm({
               <p className="font-semibold text-red-800">
                 {slots.message} Please try again, or {verb}{" "}
                 <a href={`tel:${business.phone.e164}`} className="underline">
-                  {business.phone.display}
+                  <Keep>{business.phone.display}</Keep>
                 </a>
                 .
               </p>
@@ -1060,7 +1064,7 @@ export function JobBookingForm({
                 : `No open times for a job this long in the next ${b.maxDaysAhead} days.`}{" "}
               Please {verb}{" "}
               <a href={`tel:${business.phone.e164}`} className="underline">
-                {business.phone.display}
+                <Keep>{business.phone.display}</Keep>
               </a>{" "}
               and we will find a time.
             </p>
@@ -1319,8 +1323,8 @@ export function JobBookingForm({
               <Link href="/terms#booking" className="underline">
                 booking terms
               </Link>{" "}
-              and that {business.name} may contact me by phone, text or email
-              about this job.{" "}
+              and that <Keep>{business.name}</Keep> may contact me by phone,
+              text or email about this job.{" "}
               <span className="font-normal text-steel">(required)</span>
             </label>
           </div>
@@ -1351,7 +1355,7 @@ export function JobBookingForm({
             <p className="mt-3 font-semibold text-red-800" role="alert">
               {failMessage} Please {verb}{" "}
               <a href={`tel:${business.phone.e164}`} className="underline">
-                {business.phone.display}
+                <Keep>{business.phone.display}</Keep>
               </a>{" "}
               and we will book you in.
             </p>
@@ -1454,19 +1458,25 @@ function PriceBox({
         {quote.lines.map((l) => (
           <div key={l.label} className="contents">
             <dt>{l.label}</dt>
-            <dd className="text-right">{dollars(l.amount)}</dd>
+            <dd className="text-right">
+              <Keep>{dollars(l.amount)}</Keep>
+            </dd>
           </div>
         ))}
         {zipKnown ? (
           <div className="contents">
             <dt>Trip fee</dt>
-            <dd className="text-right">{dollars(quote.tripFee)}</dd>
+            <dd className="text-right">
+              <Keep>{dollars(quote.tripFee)}</Keep>
+            </dd>
           </div>
         ) : null}
         {deal ? (
           <div className="contents font-semibold">
             <dt>{promoSavingLabel(deal.deal.headline)}</dt>
-            <dd className="text-right">{dollars(-deal.amount)}</dd>
+            <dd className="text-right">
+              <Keep>{dollars(-deal.amount)}</Keep>
+            </dd>
           </div>
         ) : null}
         <div className="contents text-lg font-semibold">
@@ -1475,13 +1485,13 @@ function PriceBox({
             {zipKnown ? "" : " before any trip fee"}
           </dt>
           <dd className="mt-2 border-t border-line pt-2 text-right">
-            {dollars(quote.total - (deal?.amount ?? 0))}
+            <Keep>{dollars(quote.total - (deal?.amount ?? 0))}</Keep>
           </dd>
         </div>
       </dl>
       {deal && quote.plan ? (
         <p className="mt-1 text-sm">
-          Each visit after the first: {dollars(quote.total)}.
+          Each visit after the first: <Keep>{dollars(quote.total)}</Keep>.
         </p>
       ) : null}
       <p className="mt-2 text-sm text-muted">
@@ -1564,13 +1574,13 @@ function BookedPanel({
         <dd>{booked.address}</dd>
         <dt className="font-semibold">Price</dt>
         <dd>
-          {dollars(booked.job.total)}
+          <Keep>{dollars(booked.job.total)}</Keep>
           {booked.job.tripFee
             ? ` (includes a ${dollars(booked.job.tripFee)} trip fee)`
             : ""}
           {booked.job.savings?.map((s) => (
             <span key={s.label} className="block text-base text-steel">
-              {s.label}: {dollars(s.amount)} off
+              {s.label}: <Keep>{dollars(s.amount)}</Keep> off
             </span>
           ))}
         </dd>
@@ -1578,8 +1588,9 @@ function BookedPanel({
           <>
             <dt className="font-semibold">Plan</dt>
             <dd>
-              {booked.job.plan.label}, {dollars(booked.job.plan.perVisit)} each
-              visit, on the same weekday and window
+              {booked.job.plan.label},{" "}
+              <Keep>{dollars(booked.job.plan.perVisit)}</Keep> each visit, on
+              the same weekday and window
             </dd>
           </>
         ) : null}
@@ -1588,8 +1599,9 @@ function BookedPanel({
             <dt className="font-semibold">First year</dt>
             <dd>
               {booked.job.prepaid.visits} visits for{" "}
-              {dollars(booked.job.prepaid.total)}, paid at the first visit. If
-              you stop the plan, we refund the visits you have not had.
+              <Keep>{dollars(booked.job.prepaid.total)}</Keep>, paid at the
+              first visit. If you stop the plan, we refund the visits you have
+              not had.
             </dd>
           </>
         ) : null}
@@ -1597,8 +1609,9 @@ function BookedPanel({
           <>
             <dt className="font-semibold">Gift certificate</dt>
             <dd>
-              {booked.job.gift.code}: {dollars(booked.job.gift.balance)} left.
-              We take it off your total when we finish.
+              {booked.job.gift.code}:{" "}
+              <Keep>{dollars(booked.job.gift.balance)}</Keep> left. We take it
+              off your total when we finish.
             </dd>
           </>
         ) : null}
@@ -1643,11 +1656,12 @@ function BookedPanel({
       {shareUrl ? (
         <div className="mt-6 rounded-lg bg-off-white p-4">
           <h3 className="font-display text-xl">
-            Save {dollars(neighborDiscount)} with a neighbor
+            Save <Keep>{dollars(neighborDiscount)}</Keep> with a neighbor
           </h3>
           <p className="mt-2">
             Send this link to a neighbor in your ZIP code. If they book a job
-            for {booked.slot.day}, you each get {dollars(neighborDiscount)} off.
+            for {booked.slot.day}, you each get{" "}
+            <Keep>{dollars(neighborDiscount)}</Keep> off.
           </p>
           <div className="mt-3 flex flex-wrap gap-3">
             <a
@@ -1709,7 +1723,7 @@ function BookedPanel({
           href={`tel:${business.phone.e164}`}
           className="font-semibold underline"
         >
-          {business.phone.display}
+          <Keep>{business.phone.display}</Keep>
         </a>
         .
       </p>

@@ -22,9 +22,10 @@ export { normalizeGiftCode };
 /** A new random code: "GIFT-7KQM-2XHP" (about 850 billion possible codes). */
 export function newGiftCode(rand: (max: number) => number = randomInt): string {
   const part = () =>
-    Array.from({ length: 4 }, () => GIFT_ALPHABET[rand(GIFT_ALPHABET.length)]).join(
-      "",
-    );
+    Array.from(
+      { length: 4 },
+      () => GIFT_ALPHABET[rand(GIFT_ALPHABET.length)],
+    ).join("");
   return `GIFT-${part()}-${part()}`;
 }
 

@@ -118,6 +118,17 @@ export type Business = {
   paymentMethods: string[];
   /** True when you are NOT licensed by the CSLB, so the site states it (Cal. Bus. & Prof. Code 7027.2). */
   notLicensedDisclosure: boolean;
+  /**
+   * The facts above in Spanish, for the pages in /es. Each one says the same
+   * thing as its English line; change both together.
+   * tests/spanish.test.ts checks that their numbers match.
+   */
+  es: {
+    /** Like travelRadius: "a unas 2½ horas en auto de Newark". */
+    travelRadius?: string;
+    insurance?: { short: string; detail: string };
+    guarantee?: { short: string; detail: string };
+  };
   reviews: Review[];
   /**
    * Final logo files in /public/brand. When set, they replace the built-in
@@ -425,6 +436,23 @@ export const business: Business = {
   // docs/LEGAL_REVIEW.md section 1 for what that means for repair and
   // handyman ads.
   notLicensedDisclosure: false,
+
+  // The facts above in Spanish (Dec 8, 2026), for the pages in /es. Same
+  // promise, same numbers; a draft until a Spanish speaker reads it (see
+  // docs/TRANSLATIONS.md). Change these with the English lines.
+  es: {
+    travelRadius: "a unas 2½ horas en auto de Newark",
+    insurance: {
+      short: "Seguro de responsabilidad civil de $1 millón por incidente",
+      detail:
+        "Tenemos seguro de responsabilidad civil: $1,000,000 por incidente y $2,000,000 en total al año. Pídanos una copia del certificado de seguro si la quiere.",
+    },
+    guarantee: {
+      short: "¿Se nos pasó algo? Regresamos",
+      detail:
+        "Si se nos pasa algo, avísenos dentro de los 30 días después de la limpieza y regresamos a limpiarlo sin costo extra.",
+    },
+  },
 
   // TODO(owner): real customer reviews only, copied from where they were posted.
   reviews: [],

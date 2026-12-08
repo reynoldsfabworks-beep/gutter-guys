@@ -12,6 +12,7 @@ import { brandLine, pages } from "@/content/pages";
 import { legalNameLine } from "@/lib/format";
 import { formatHours } from "@/lib/hours";
 import { pageMetadata } from "@/lib/seo";
+import { Keep } from "@/components/ui/Keep";
 
 const copy = pages.contact;
 
@@ -48,7 +49,7 @@ export default function ContactPage() {
                   location="contact-details"
                   className="font-display text-2xl text-navy underline decoration-sky decoration-4 underline-offset-4"
                 >
-                  {business.phone.display}
+                  <Keep>{business.phone.display}</Keep>
                 </CallLink>
                 {business.phone.texts ? (
                   <a
@@ -67,7 +68,7 @@ export default function ContactPage() {
                   href={`mailto:${business.email}`}
                   className="text-lg underline"
                 >
-                  {business.email}
+                  <Keep>{business.email}</Keep>
                 </a>
               </p>
             ) : null}
@@ -103,8 +104,12 @@ export default function ContactPage() {
             <p className="mt-3 text-steel-light">
               Send the quote form with your city, the job you need done and a
               few photos if you have them
-              {business.email ? <>, or email {business.email}</> : null}. We
-              will reply with a price.
+              {business.email ? (
+                <>
+                  , or email <Keep>{business.email}</Keep>
+                </>
+              ) : null}
+              . We will reply with a price.
             </p>
             <div className="mt-6">
               <QuoteButton tone="dark">Open the quote form</QuoteButton>

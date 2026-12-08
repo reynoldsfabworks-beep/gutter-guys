@@ -12,6 +12,7 @@ import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { withoutQuery } from "@/lib/analytics";
+import { ui } from "@/content/es/ui";
 import {
   countsVisit,
   onOpenConsentSettings,
@@ -19,6 +20,19 @@ import {
   saveConsent,
   subscribeConsent,
 } from "@/lib/consent";
+
+const words = {
+  en: {
+    heading: "Count your visit?",
+    body: "We use Vercel Web Analytics to see which pages help people. No cookies, no tracking across sites, and it never sees what you type.",
+    countedNow: " Right now your visits are counted.",
+    notCountedNow: " Right now your visits are not counted.",
+    policy: "Read the cookie policy",
+    yes: "Count my visit",
+    no: "Don\u2019t count my visit",
+  },
+  es: ui.consent,
+};
 
 /** "ssr" while prerendering and until the browser's stored choice has been read. */
 const getServerSnapshot = () => "ssr" as const;
@@ -29,7 +43,15 @@ const getServerSnapshot = () => "ssr" as const;
  * Control or Do Not Track. The choice panel opens only from the "Cookie
  * settings" link, sits above the mobile call bar and never blocks the page.
  */
-export function ConsentBanner({ analytics }: { analytics: boolean }) {
+export function ConsentBanner({
+  analytics,
+  lang = "en",
+}: {
+  analytics: boolean;
+  /** The page's language, for the panel's words. */
+  lang?: "en" | "es";
+}) {
+  const t = words[lang];
   const state = useSyncExternalStore(
     subscribeConsent,
     readConsent,
@@ -50,9 +72,7 @@ export function ConsentBanner({ analytics }: { analytics: boolean }) {
   };
 
   const showPanel = state !== "ssr" && reopened;
-  const current = countsVisit(state)
-    ? " Right now your visits are counted."
-    : " Right now your visits are not counted.";
+  const current = countsVisit(state) ? t.countedNow : t.notCountedNow;
 
   return (
     <>
@@ -73,17 +93,16 @@ export function ConsentBanner({ analytics }: { analytics: boolean }) {
             tabIndex={-1}
             className="font-display text-lg"
           >
-            Count your visit?
+            {t.heading}
           </h2>
           <p className="mt-2 text-sm text-steel-light sm:text-base">
-            We use Vercel Web Analytics to see which pages help people. No
-            cookies, no tracking across sites, and it never sees what you type.
+            {t.body}
             {current}{" "}
             <Link
               href="/cookies"
               className="font-semibold text-white underline"
             >
-              Read the cookie policy
+              {t.policy}
             </Link>
           </p>
           <div className="mt-3 flex flex-wrap gap-3 sm:mt-4">
@@ -92,14 +111,14 @@ export function ConsentBanner({ analytics }: { analytics: boolean }) {
               onClick={() => choose("granted")}
               className="inline-flex min-h-11 items-center rounded-lg bg-sky px-4 font-semibold text-navy hover:bg-sky-deep"
             >
-              Count my visit
+              {t.yes}
             </button>
             <button
               type="button"
               onClick={() => choose("denied")}
               className="inline-flex min-h-11 items-center rounded-lg border-2 border-white/70 px-4 font-semibold text-white hover:border-sky hover:text-sky"
             >
-              Don&rsquo;t count my visit
+              {t.no}
             </button>
           </div>
         </section>

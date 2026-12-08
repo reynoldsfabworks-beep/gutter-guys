@@ -4,6 +4,7 @@ import { ctaFor, jobsOnline } from "@/lib/cta";
 import { ArrowIcon, MessageIcon, PhoneIcon } from "./icons";
 import { CallLink } from "./CallLink";
 import { TextLink } from "./TextLink";
+import { Keep } from "@/components/ui/Keep";
 
 const base =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 py-3 text-base font-semibold no-underline transition-colors";
@@ -38,7 +39,7 @@ export function CallButton({
       <span>
         {label ? `${label} ` : "Call "}
         <span className="font-display tracking-wide">
-          {business.phone.display}
+          <Keep>{business.phone.display}</Keep>
         </span>
       </span>
     </CallLink>

@@ -27,6 +27,7 @@ import { membershipShown } from "@/lib/membership";
 import { faqSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import { zoneMiles } from "@/lib/zipZones";
+import { Keep } from "@/components/ui/Keep";
 
 const copy = pages.pricing;
 
@@ -131,7 +132,7 @@ export default function PricingPage() {
                       </Link>
                     </th>
                     <td className="py-3 pr-4 font-display text-lg whitespace-nowrap">
-                      {dollars(fromPrice(o))}
+                      <Keep>{dollars(fromPrice(o))}</Keep>
                     </td>
                     <td className="py-3">{o.blurb}</td>
                   </tr>
@@ -238,7 +239,7 @@ export default function PricingPage() {
                   <h3 className="flex flex-wrap items-baseline justify-between gap-x-4 text-xl">
                     <span>{o.name}</span>
                     <span className="font-display text-navy">
-                      From {dollars(fromPrice(o))}
+                      From <Keep>{dollars(fromPrice(o))}</Keep>
                     </span>
                   </h3>
                   <p className="mt-2 text-muted">{o.includes}</p>

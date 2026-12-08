@@ -43,6 +43,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // The English and Spanish pages have their own root layouts (src/app/(site)
+  // and src/app/(es)), so a wrong address gets src/app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],

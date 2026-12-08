@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { business } from "@config/business";
+import { languages } from "@config/languages";
 import { siteKeywords } from "@/content/keywords";
+import { englishPaths, spanishPaths, spanishReviewed } from "./i18n";
 import { absoluteUrl } from "./site";
 
 export type MetaInput = {
@@ -15,7 +17,26 @@ export type MetaInput = {
   noindex?: boolean;
   /** Search phrases for this page; the site-wide list when left out. */
   keywords?: string[];
+  /** The page's language. English when left out. */
+  lang?: "en" | "es";
 };
+
+/**
+ * hreflang links between an English page and its Spanish page. Only once a
+ * Spanish speaker has read the Spanish pages; until then they are noindex
+ * and nothing points search engines to them.
+ */
+function languageLinks(path: string): Record<string, string> | undefined {
+  if (!spanishReviewed()) return undefined;
+  const en = spanishPaths[path] ? path : englishPaths[path];
+  const es = spanishPaths[path] ?? (englishPaths[path] ? path : undefined);
+  if (!en || !es) return undefined;
+  return {
+    "en-US": absoluteUrl(en),
+    "es-US": absoluteUrl(es),
+    "x-default": absoluteUrl(en),
+  };
+}
 
 /** Kept short so the page's own words and price fit in search results. */
 export const titleSuffix = ` | ${business.name}`;
@@ -51,7 +72,9 @@ export function withPrice(
   return { title: `${meta.title}, From ${price}`, description };
 }
 
-export function fullTitle(input: Pick<MetaInput, "title" | "absoluteTitle">): string {
+export function fullTitle(
+  input: Pick<MetaInput, "title" | "absoluteTitle">,
+): string {
   return input.absoluteTitle ? input.title : `${input.title}${titleSuffix}`;
 }
 
@@ -63,21 +86,34 @@ export function fullTitle(input: Pick<MetaInput, "title" | "absoluteTitle">): st
 export function pageMetadata(input: MetaInput): Metadata {
   const url = absoluteUrl(input.path);
   const title = fullTitle(input);
+  const spanish = input.lang === "es";
+  const links = languageLinks(input.path);
+  // Spanish pages stay out of Google until a Spanish speaker has read them.
+  const noindex = input.noindex || (spanish && !spanishReviewed());
   return {
     title: { absolute: title },
     description: input.description,
-    keywords: input.keywords ?? siteKeywords(),
-    alternates: { canonical: url },
+    keywords: input.keywords ?? (spanish ? undefined : siteKeywords()),
+    alternates: { canonical: url, ...(links ? { languages: links } : {}) },
     openGraph: {
       type: input.type ?? "website",
       url,
       siteName: business.name,
-      locale: "en_US",
+      locale: spanish ? languages.es.ogLocale : "en_US",
       title,
       description: input.description,
-      ...(input.type === "article" ? { publishedTime: input.publishedTime, modifiedTime: input.modifiedTime } : {}),
+      ...(input.type === "article"
+        ? {
+            publishedTime: input.publishedTime,
+            modifiedTime: input.modifiedTime,
+          }
+        : {}),
     },
-    twitter: { card: "summary_large_image", title, description: input.description },
-    ...(input.noindex ? { robots: { index: false, follow: true } } : {}),
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: input.description,
+    },
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
   };
 }

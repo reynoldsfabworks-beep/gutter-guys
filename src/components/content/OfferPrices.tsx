@@ -2,6 +2,7 @@ import Link from "next/link";
 import { jobsOnline } from "@/lib/cta";
 import { pricesVisible } from "@/lib/format";
 import { dollars, fromPrice, getOffer, priceLines } from "@/lib/jobPrice";
+import { Keep } from "@/components/ui/Keep";
 
 /**
  * Price cards for a few offers from config/offers.ts, as on the pricing
@@ -25,7 +26,9 @@ export function OfferPrices({ ids }: { ids: string[] }) {
           >
             <p className="flex flex-wrap items-baseline justify-between gap-x-4 font-display text-xl text-navy">
               <span>{o.name}</span>
-              <span>From {dollars(fromPrice(o))}</span>
+              <span>
+                From <Keep>{dollars(fromPrice(o))}</Keep>
+              </span>
             </p>
             <p className="mt-2 text-muted">{o.includes}</p>
             {/* Article lists (prose-gg) add their own bullets. */}

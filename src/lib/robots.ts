@@ -16,21 +16,51 @@
 export type Crawler = { userAgent: string; comment: string };
 
 export const crawlers: Crawler[] = [
-  { userAgent: "Googlebot", comment: "Google Search, including AI Overviews and AI Mode" },
-  { userAgent: "Google-Extended", comment: "Google Gemini (control token; crawling is done by Googlebot)" },
-  { userAgent: "Bingbot", comment: "Microsoft Bing search and Microsoft Copilot" },
+  {
+    userAgent: "Googlebot",
+    comment: "Google Search, including AI Overviews and AI Mode",
+  },
+  {
+    userAgent: "Google-Extended",
+    comment: "Google Gemini (control token; crawling is done by Googlebot)",
+  },
+  {
+    userAgent: "Bingbot",
+    comment: "Microsoft Bing search and Microsoft Copilot",
+  },
   { userAgent: "OAI-SearchBot", comment: "OpenAI ChatGPT search results" },
-  { userAgent: "ChatGPT-User", comment: "OpenAI ChatGPT, when a user asks it to open a page" },
+  {
+    userAgent: "ChatGPT-User",
+    comment: "OpenAI ChatGPT, when a user asks it to open a page",
+  },
   { userAgent: "GPTBot", comment: "OpenAI, training for ChatGPT models" },
   { userAgent: "Claude-SearchBot", comment: "Anthropic Claude search results" },
-  { userAgent: "Claude-User", comment: "Anthropic Claude, when a user asks it to open a page" },
+  {
+    userAgent: "Claude-User",
+    comment: "Anthropic Claude, when a user asks it to open a page",
+  },
   { userAgent: "ClaudeBot", comment: "Anthropic, training for Claude models" },
   { userAgent: "PerplexityBot", comment: "Perplexity search results" },
-  { userAgent: "Perplexity-User", comment: "Perplexity, when a user asks it to open a page" },
-  { userAgent: "Applebot", comment: "Apple Siri, Spotlight and Safari suggestions" },
-  { userAgent: "Applebot-Extended", comment: "Apple Intelligence (control token; crawling is done by Applebot)" },
-  { userAgent: "GrokBot", comment: "xAI Grok (unofficial name, no published documentation)" },
-  { userAgent: "xAI-Grok", comment: "xAI Grok (unofficial name, no published documentation)" },
+  {
+    userAgent: "Perplexity-User",
+    comment: "Perplexity, when a user asks it to open a page",
+  },
+  {
+    userAgent: "Applebot",
+    comment: "Apple Siri, Spotlight and Safari suggestions",
+  },
+  {
+    userAgent: "Applebot-Extended",
+    comment: "Apple Intelligence (control token; crawling is done by Applebot)",
+  },
+  {
+    userAgent: "GrokBot",
+    comment: "xAI Grok (unofficial name, no published documentation)",
+  },
+  {
+    userAgent: "xAI-Grok",
+    comment: "xAI Grok (unofficial name, no published documentation)",
+  },
 ];
 
 const rules = ["Allow: /", "Disallow: /api/"];
@@ -45,7 +75,10 @@ export function buildRobotsTxt(sitemapUrl: string): string {
     ...rules,
     "",
     "# Search engines and AI assistants, named so the intent is explicit.",
-    ...crawlers.flatMap((c) => [`# ${c.comment}`, `User-agent: ${c.userAgent}`]),
+    ...crawlers.flatMap((c) => [
+      `# ${c.comment}`,
+      `User-agent: ${c.userAgent}`,
+    ]),
     ...rules,
     "",
     `Sitemap: ${sitemapUrl}`,

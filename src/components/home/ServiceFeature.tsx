@@ -4,6 +4,7 @@ import { ArrowIcon, CheckIcon, ServiceIcon } from "@/components/ui/icons";
 import { ctaFor, jobsOnline } from "@/lib/cta";
 import { dollars } from "@/lib/jobPrice";
 import { startingPriceFor } from "@/lib/startingPrice";
+import { Keep } from "@/components/ui/Keep";
 
 /**
  * One service shown as a section of its own: a short summary, its starting
@@ -29,7 +30,9 @@ export function ServiceFeature({
         <p className="mt-5 font-display text-2xl text-navy">{service.name}</p>
         <p className="mt-2 text-lg">{service.summary}</p>
         {from !== null ? (
-          <p className="mt-3 text-lg font-semibold">From {dollars(from)}</p>
+          <p className="mt-3 text-lg font-semibold">
+            From <Keep>{dollars(from)}</Keep>
+          </p>
         ) : null}
         <p className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
           {priced ? (

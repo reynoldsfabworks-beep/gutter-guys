@@ -36,7 +36,9 @@ describe("pages for agents, landlords, storefronts and HOAs", () => {
     (_, a) => {
       const copy = pages[a.key];
       expect(
-        existsSync(join(root, "src/app", copy.path.slice(1), "page.tsx")),
+        existsSync(
+          join(root, "src/app/(site)", copy.path.slice(1), "page.tsx"),
+        ),
       ).toBe(true);
       for (const id of a.offers)
         expect(
@@ -116,7 +118,7 @@ describe("repeat plans page", () => {
   it("is listed in the menu and the sitemap", () => {
     expect(mainNav.map((n) => n.href)).toContain(pages.plans.path);
     expect(indexableRoutes().map((r) => r.path)).toContain(pages.plans.path);
-    expect(existsSync(join(root, "src/app/plans/page.tsx"))).toBe(true);
+    expect(existsSync(join(root, "src/app/(site)/plans/page.tsx"))).toBe(true);
   });
 
   it("prices each plan visit from the one-time price and the plan factor", () => {

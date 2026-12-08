@@ -7,6 +7,7 @@ import { CameraIcon, CheckIcon, PhoneIcon } from "@/components/ui/icons";
 import { pages } from "@/content/pages";
 import { jobsOnline } from "@/lib/cta";
 import { pageMetadata } from "@/lib/seo";
+import { Keep } from "@/components/ui/Keep";
 
 const copy = pages.quote;
 
@@ -83,8 +84,9 @@ export default function QuotePage() {
                 <PhoneIcon className="size-5" /> Rather talk?
               </p>
               <p className="mt-2 text-steel-light">
-                {business.phone.texts ? "Call or text" : "Call"} {business.name}{" "}
-                and we can sort out a price on the phone.
+                {business.phone.texts ? "Call or text" : "Call"}{" "}
+                <Keep>{business.name}</Keep> and we can sort out a price on the
+                phone.
               </p>
               <div className="mt-4">
                 <CallButton location="quote-aside" />

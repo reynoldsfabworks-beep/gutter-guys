@@ -17,6 +17,7 @@ import {
   visitServiceOptions,
   type VisitField,
 } from "@/lib/bookingSchema";
+import { Keep } from "@/components/ui/Keep";
 
 type PublicSlot = { id: string; date: string; day: string; window: string };
 type Errors = Partial<Record<VisitField, string>>;
@@ -394,7 +395,7 @@ export function BookingForm({ demo = false }: { demo?: boolean }) {
             <p className="font-semibold text-red-800">
               {slots.message} Please try again, or {verb}{" "}
               <a href={`tel:${business.phone.e164}`} className="underline">
-                {business.phone.display}
+                <Keep>{business.phone.display}</Keep>
               </a>{" "}
               to book.
             </p>
@@ -410,7 +411,7 @@ export function BookingForm({ demo = false }: { demo?: boolean }) {
           <p id={fieldId("times")} tabIndex={-1} className="mt-5 font-semibold">
             No open times in the next {b.maxDaysAhead} days. Please {verb}{" "}
             <a href={`tel:${business.phone.e164}`} className="underline">
-              {business.phone.display}
+              <Keep>{business.phone.display}</Keep>
             </a>{" "}
             and we will find a time.
           </p>
@@ -619,8 +620,8 @@ export function BookingForm({ demo = false }: { demo?: boolean }) {
             <Link href="/terms#booking" className="underline">
               booking terms
             </Link>{" "}
-            and that {business.name} may contact me by phone, text or email
-            about this visit.{" "}
+            and that <Keep>{business.name}</Keep> may contact me by phone, text
+            or email about this visit.{" "}
             <span className="font-normal text-steel">(required)</span>
           </label>
         </div>
@@ -647,7 +648,7 @@ export function BookingForm({ demo = false }: { demo?: boolean }) {
           <p className="mt-3 font-semibold text-red-800" role="alert">
             {failMessage} Please {verb}{" "}
             <a href={`tel:${business.phone.e164}`} className="underline">
-              {business.phone.display}
+              <Keep>{business.phone.display}</Keep>
             </a>{" "}
             and we will book you in.
           </p>
@@ -730,7 +731,7 @@ function BookedPanel({
           href={`tel:${business.phone.e164}`}
           className="font-semibold underline"
         >
-          {business.phone.display}
+          <Keep>{business.phone.display}</Keep>
         </a>
         .
       </p>

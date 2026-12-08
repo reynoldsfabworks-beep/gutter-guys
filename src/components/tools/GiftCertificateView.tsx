@@ -5,6 +5,7 @@ import Link from "next/link";
 import { business } from "@config/business";
 import { Logo } from "@/components/brand/Logo";
 import { CASH_BACK_UNDER, normalizeGiftCode } from "@/lib/giftRules";
+import { Keep } from "@/components/ui/Keep";
 
 type Gift = {
   code: string;
@@ -129,7 +130,7 @@ export function GiftCertificateView({
             href={`tel:${business.phone.e164}`}
             className="font-semibold underline"
           >
-            {business.phone.display}
+            <Keep>{business.phone.display}</Keep>
           </a>{" "}
           with the name on it, and we will look it up.
         </p>
@@ -182,8 +183,8 @@ export function GiftCertificateView({
           <dd className="font-display text-2xl tracking-wider">{g.code}</dd>
         </dl>
         <p className="mt-6">
-          Good for any job {business.name} does: gutters, windows, washing and
-          more. To use it,{" "}
+          Good for any job <Keep>{business.name}</Keep> does: gutters, windows,
+          washing and more. To use it,{" "}
           {online
             ? `book at ${host}/book and enter the code, or ${ask} ${business.phone.display}.`
             : `${ask} ${business.phone.display} and give us the code.`}

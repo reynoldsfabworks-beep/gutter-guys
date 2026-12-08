@@ -6,7 +6,9 @@ import { business } from "@config/business";
 import { ctaFor } from "@/lib/cta";
 import { isAlwaysOpen } from "@/lib/hours";
 import { mainNav } from "@/lib/nav";
+import { Language } from "./Language";
 import { MobileNav } from "./MobileNav";
+import { Keep } from "@/components/ui/Keep";
 
 export function SiteHeader() {
   const nav = mainNav;
@@ -38,10 +40,19 @@ export function SiteHeader() {
           >
             <PhoneIcon className="size-4" />
             <span className="font-display tracking-wide whitespace-nowrap">
-              {business.phone.display}
+              <Keep>{business.phone.display}</Keep>
             </span>
           </CallLink>
-          <MobileNav nav={nav} cta={ctaFor()} />
+          <MobileNav
+            nav={nav}
+            cta={ctaFor()}
+            extra={
+              <Language
+                to="es"
+                className="block rounded-md px-3 py-3 text-lg font-semibold text-white no-underline hover:bg-navy-soft hover:text-sky"
+              />
+            }
+          />
         </div>
       </div>
     </header>
@@ -49,8 +60,9 @@ export function SiteHeader() {
 }
 
 /**
- * A thin bar above the header with short facts from config. Longer facts
- * only show on wider screens so it stays on one line on a phone.
+ * A thin bar above the header with short facts from config and the link to
+ * the Spanish pages. Longer facts only show on wider screens so it stays on
+ * one line on a phone.
  */
 function InfoBar() {
   const parts: { text: string; from?: "sm" | "lg" }[] = [];
@@ -65,7 +77,6 @@ function InfoBar() {
     });
   if (business.insurance)
     parts.push({ text: business.insurance.short, from: "lg" });
-  if (parts.length === 0) return null;
   const show = { sm: "hidden sm:inline", lg: "hidden lg:inline" } as const;
   return (
     <div className="border-b border-white/10 bg-navy-deep text-sm">
@@ -83,6 +94,11 @@ function InfoBar() {
             )}
           </span>
         ))}
+        {parts.length > 0 ? <span aria-hidden="true"> · </span> : null}
+        <Language
+          to="es"
+          className="font-semibold text-white underline underline-offset-4 hover:text-sky"
+        />
       </p>
     </div>
   );

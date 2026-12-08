@@ -29,6 +29,7 @@ import { publicPromos } from "@/lib/publicPromos";
 import { publicReviews } from "@/lib/publicReviews";
 import { faqSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
+import { Keep } from "@/components/ui/Keep";
 
 const copy = pages.home;
 
@@ -90,7 +91,9 @@ export default async function HomePage() {
               id="hero-heading"
               className="text-[2.6rem] leading-[1.02] sm:text-6xl"
             >
-              <span className="text-sky">{business.name},</span>{" "}
+              <span className="text-sky">
+                <Keep>{business.name}</Keep>,
+              </span>{" "}
               {homeCopy.heroLine}
             </h1>
             <p className="mt-5 max-w-xl font-display text-xl text-white sm:text-2xl">

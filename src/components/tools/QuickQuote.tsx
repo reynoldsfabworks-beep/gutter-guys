@@ -6,6 +6,7 @@ import { bookingMode } from "@/lib/bookingStatus";
 import { jobsOnline } from "@/lib/cta";
 import type { JobChoice } from "@/lib/heroChoices";
 import { isAlwaysOpen } from "@/lib/hours";
+import { Keep } from "@/components/ui/Keep";
 
 /**
  * A one-field start to booking. It is a plain GET form, so it works without
@@ -129,7 +130,7 @@ export function RatherTalk({
         location={location}
         className={`font-semibold underline ${tone === "dark" ? "text-white" : "text-navy"}`}
       >
-        {business.phone.display}
+        <Keep>{business.phone.display}</Keep>
       </CallLink>
       {when}.
     </p>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { business } from "@config/business";
 import { trackEvent } from "@/lib/analytics";
 import { dollars } from "@/lib/jobPrice";
+import { Keep } from "@/components/ui/Keep";
 
 type Loaded = {
   /** "none": the first visit is over and only a repeat plan is left. */
@@ -83,7 +84,7 @@ export function ManageBooking({ demo = false }: { demo?: boolean }) {
 
   const call = (
     <a href={`tel:${business.phone.e164}`} className="font-semibold underline">
-      {business.phone.display}
+      <Keep>{business.phone.display}</Keep>
     </a>
   );
 
@@ -166,7 +167,9 @@ export function ManageBooking({ demo = false }: { demo?: boolean }) {
             {view.job ? (
               <>
                 <dt className="font-semibold">Price</dt>
-                <dd>{dollars(view.job.total)}</dd>
+                <dd>
+                  <Keep>{dollars(view.job.total)}</Keep>
+                </dd>
               </>
             ) : null}
           </>

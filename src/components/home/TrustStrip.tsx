@@ -11,6 +11,7 @@ import {
 import { CallLink } from "@/components/ui/CallLink";
 import { formatHours } from "@/lib/hours";
 import { workPromise } from "@/lib/workPromise";
+import { Keep } from "@/components/ui/Keep";
 
 type Fact = { icon: ReactNode; text: ReactNode };
 
@@ -64,7 +65,7 @@ export function trustFacts(): Fact[] {
         location="trust-strip"
         className="font-semibold text-navy no-underline hover:underline"
       >
-        {business.phone.display}
+        <Keep>{business.phone.display}</Keep>
       </CallLink>
     ),
   });

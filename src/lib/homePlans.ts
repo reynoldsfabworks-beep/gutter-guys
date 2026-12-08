@@ -32,8 +32,11 @@ export function prepayFor(
 }
 
 /** Date of the last visit a year paid up front covers. */
-export const prepaidUntil = (firstDate: string, visits: number, everyWeeks: number) =>
-  addDays(firstDate, (visits - 1) * everyWeeks * 7);
+export const prepaidUntil = (
+  firstDate: string,
+  visits: number,
+  everyWeeks: number,
+) => addDays(firstDate, (visits - 1) * everyWeeks * 7);
 
 /** True when this repeat visit was paid for up front. */
 export const isPrepaid = (plan: PlanRecord, date: string) =>

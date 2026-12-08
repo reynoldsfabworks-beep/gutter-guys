@@ -1,0 +1,102 @@
+import Link from "next/link";
+import { enabledServices, handyman } from "@config/services";
+import { ArrowIcon, ServiceIcon } from "@/components/ui/icons";
+import { Keep } from "@/components/ui/Keep";
+import { serviciosEs } from "@/content/es/services";
+import { ui } from "@/content/es/ui";
+import { ctaEs } from "@/lib/ctaEs";
+import { jobsOnline } from "@/lib/cta";
+import { dollars } from "@/lib/jobPrice";
+import { startingPriceFor } from "@/lib/startingPrice";
+
+/**
+ * One card per service, in Spanish, with its starting price from config and
+ * a button to price it. `only` picks and orders the services. The English
+ * service page is linked for more detail.
+ */
+export function ServiceCardsEs({
+  only,
+  withHandyman = false,
+}: {
+  only?: string[];
+  withHandyman?: boolean;
+}) {
+  const picked = only
+    ? only
+        .map((slug) => enabledServices.find((s) => s.slug === slug))
+        .filter((s) => s !== undefined)
+    : enabledServices;
+  const cards = [
+    ...picked.map((s) => ({
+      slug: s.slug,
+      icon: s.icon,
+      more: `/services/${s.slug}`,
+    })),
+    ...(withHandyman && handyman.enabled
+      ? [
+          {
+            slug: handyman.slug,
+            icon: handyman.icon,
+            more: `/services#${handyman.slug}`,
+          },
+        ]
+      : []),
+  ];
+  return (
+    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {cards.map((c) => {
+        const es = serviciosEs[c.slug];
+        if (!es) return null;
+        const from = startingPriceFor(c.slug);
+        const cta = ctaEs(c.slug);
+        const priced = jobsOnline() && cta.href.includes("offer=");
+        return (
+          <li
+            key={c.slug}
+            id={c.slug}
+            className="flex h-full scroll-mt-24 flex-col rounded-card border border-line bg-white p-5 text-navy shadow-sm sm:p-6"
+          >
+            <div className="flex items-center gap-4 sm:block">
+              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-sky text-navy">
+                <ServiceIcon name={c.icon} className="size-7" />
+              </span>
+              <h3 className="font-display text-xl sm:mt-5">{es.name}</h3>
+            </div>
+            <p className="mt-2 text-steel">{es.summary}</p>
+            {from !== null ? (
+              <p className="mt-3 font-semibold">
+                {ui.from} <Keep>{dollars(from)}</Keep>
+              </p>
+            ) : null}
+            <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-5">
+              <Link
+                href={cta.href}
+                hrefLang={cta.english ? "en" : undefined}
+                className={
+                  priced
+                    ? "inline-flex min-h-11 items-center gap-1 rounded-lg bg-sky px-4 font-semibold text-navy no-underline hover:bg-sky-deep"
+                    : "inline-flex min-h-11 items-center gap-1 font-semibold text-navy underline"
+                }
+              >
+                {priced ? ui.seeMyPrice : ui.getQuote}
+                <span className="sr-only">: {es.name.toLowerCase()}</span>
+                {cta.english ? (
+                  <span className="font-normal"> {ui.inEnglish}</span>
+                ) : null}
+                <ArrowIcon className="size-4" />
+              </Link>
+              <Link
+                href={c.more}
+                hrefLang="en"
+                className="inline-flex min-h-11 items-center font-semibold text-navy underline"
+              >
+                Más información {ui.inEnglish}
+                <span className="sr-only">: {es.name.toLowerCase()}</span>
+              </Link>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

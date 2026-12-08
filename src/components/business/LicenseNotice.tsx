@@ -1,4 +1,5 @@
 import { business } from "@config/business";
+import { Keep } from "@/components/ui/Keep";
 
 /**
  * California contractor license statement. Licensed: the license number
@@ -14,8 +15,17 @@ export function LicenseNotice({ className = "" }: { className?: string }) {
           <>
             {" "}
             (
-            <a href={business.license.verifyUrl} target="_blank" rel="noopener" className="underline">
-              verify<span className="sr-only"> this license (opens in a new tab)</span>
+            <a
+              href={business.license.verifyUrl}
+              target="_blank"
+              rel="noopener"
+              className="underline"
+            >
+              verify
+              <span className="sr-only">
+                {" "}
+                this license (opens in a new tab)
+              </span>
             </a>
             )
           </>
@@ -24,7 +34,12 @@ export function LicenseNotice({ className = "" }: { className?: string }) {
     );
   }
   if (business.notLicensedDisclosure) {
-    return <p className={className}>{business.name} is not licensed by the California Contractors State License Board.</p>;
+    return (
+      <p className={className}>
+        <Keep>{business.name}</Keep> is not licensed by the California
+        Contractors State License Board.
+      </p>
+    );
   }
   return null;
 }

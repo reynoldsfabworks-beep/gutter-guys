@@ -3,8 +3,15 @@ import { breadcrumbSchema, type Crumb } from "@/lib/schema";
 import { JsonLd } from "./JsonLd";
 
 /** Visible breadcrumb trail plus matching BreadcrumbList JSON-LD. Sits on a navy background. */
-export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
-  const crumbs: Crumb[] = [{ name: "Home", path: "/" }, ...trail];
+export function Breadcrumbs({
+  trail,
+  home = { name: "Home", path: "/" },
+}: {
+  trail: Crumb[];
+  /** The first crumb; the Spanish pages pass "Inicio", /es. */
+  home?: Crumb;
+}) {
+  const crumbs: Crumb[] = [home, ...trail];
   return (
     <>
       <nav aria-label="Breadcrumb" className="text-sm text-steel-light">
@@ -19,7 +26,10 @@ export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
                   </span>
                 ) : (
                   <>
-                    <Link href={c.path} className="text-steel-light underline-offset-4 hover:text-white hover:underline">
+                    <Link
+                      href={c.path}
+                      className="text-steel-light underline-offset-4 hover:text-white hover:underline"
+                    >
                       {c.name}
                     </Link>
                     <span aria-hidden="true">/</span>

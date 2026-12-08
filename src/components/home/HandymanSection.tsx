@@ -7,6 +7,7 @@ import { jobsOnline } from "@/lib/cta";
 import { showPlaceholders } from "@/lib/site";
 import { formatList, pricesVisible } from "@/lib/format";
 import { dollars, fromPrice, getOffer } from "@/lib/jobPrice";
+import { Keep } from "@/components/ui/Keep";
 
 /**
  * Handyman work and other home care needs. Lists the jobs from
@@ -30,7 +31,8 @@ export function HandymanSection() {
             <ServiceIcon name={handyman.icon} className="size-7" />
           </span>
           <p className="mt-5 text-lg">
-            Besides gutters, {business.name} takes on other home care needs
+            Besides gutters, <Keep>{business.name}</Keep> takes on other home
+            care needs
             {groups.length > 0
               ? `: ${formatList(groups.map((g) => g.name.toLowerCase()))}`
               : ""}
@@ -76,7 +78,7 @@ export function HandymanSection() {
                           href={online ? `/book?offer=${o.id}` : "/quote"}
                           className="mt-1 block font-semibold text-navy underline"
                         >
-                          From {dollars(fromPrice(o))}
+                          From <Keep>{dollars(fromPrice(o))}</Keep>
                           {online ? ", see your price" : ", get a quote"}
                           <span className="sr-only">
                             : {t.name.toLowerCase()}

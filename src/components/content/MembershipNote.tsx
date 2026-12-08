@@ -8,6 +8,7 @@ import {
   membershipShown,
   membershipWho,
 } from "@/lib/membership";
+import { Keep } from "@/components/ui/Keep";
 
 /** True when the membership covers a service (a services.ts slug). */
 export const membershipCoversService = (slug: string): boolean =>
@@ -35,8 +36,8 @@ export function MembershipNote({
   return (
     <p className={className}>
       Want it all on a set schedule? Our home care membership covers your{" "}
-      {membershipCovers()} from {dollars(membershipFrom())} a month.{" "}
-      {membershipWho()}{" "}
+      {membershipCovers()} from <Keep>{dollars(membershipFrom())}</Keep> a
+      month. {membershipWho()}{" "}
       <Link href={pages.membership.path} className="font-semibold underline">
         See what the membership covers
       </Link>

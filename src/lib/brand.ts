@@ -21,7 +21,10 @@ export const mark = {
   viewBox: "0 0 100 100",
   tileRadius: 18,
   stroke: 8.5,
-  letters: ["M46.5 26.75H16.75V58.75H42.25V42.75H30", "M87.5 26.75H57.75V58.75H83.25V42.75H71"],
+  letters: [
+    "M46.5 26.75H16.75V58.75H42.25V42.75H30",
+    "M87.5 26.75H57.75V58.75H83.25V42.75H71",
+  ],
   gutter: { x: 12.5, y: 72, width: 75, height: 5.5, rx: 2.75 },
 } as const;
 
@@ -34,17 +37,23 @@ type MarkOptions = {
   rounded?: boolean;
 };
 
-export function markSvg({ tile = colors.sky, ink = colors.navy, rounded = true }: MarkOptions = {}): string {
+export function markSvg({
+  tile = colors.sky,
+  ink = colors.navy,
+  rounded = true,
+}: MarkOptions = {}): string {
   const g = mark.gutter;
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${mark.viewBox}">`,
     `<rect width="100" height="100" rx="${rounded ? mark.tileRadius : 0}" fill="${tile}"/>`,
     ...mark.letters.map(
-      (d) => `<path d="${d}" fill="none" stroke="${ink}" stroke-width="${mark.stroke}" stroke-linejoin="round"/>`,
+      (d) =>
+        `<path d="${d}" fill="none" stroke="${ink}" stroke-width="${mark.stroke}" stroke-linejoin="round"/>`,
     ),
     `<rect x="${g.x}" y="${g.y}" width="${g.width}" height="${g.height}" rx="${g.rx}" fill="${ink}"/>`,
     `</svg>`,
   ].join("");
 }
 
-export const svgDataUri = (svg: string) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
+export const svgDataUri = (svg: string) =>
+  `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;

@@ -5,15 +5,27 @@
  * memory, so limits are per instance, not global. For a strict global limit,
  * swap this for a shared store (e.g. Upstash Redis) later.
  */
-export function createRateLimiter({ limit, windowMs }: { limit: number; windowMs: number }) {
+export function createRateLimiter({
+  limit,
+  windowMs,
+}: {
+  limit: number;
+  windowMs: number;
+}) {
   const hits = new Map<string, number[]>();
 
-  return function check(key: string, now: number = Date.now()): { ok: boolean; retryAfterSeconds: number } {
+  return function check(
+    key: string,
+    now: number = Date.now(),
+  ): { ok: boolean; retryAfterSeconds: number } {
     const windowStart = now - windowMs;
     const recent = (hits.get(key) ?? []).filter((t) => t > windowStart);
     if (recent.length >= limit) {
       hits.set(key, recent);
-      const retryAfterSeconds = Math.max(1, Math.ceil((recent[0] + windowMs - now) / 1000));
+      const retryAfterSeconds = Math.max(
+        1,
+        Math.ceil((recent[0] + windowMs - now) / 1000),
+      );
       return { ok: false, retryAfterSeconds };
     }
     recent.push(now);

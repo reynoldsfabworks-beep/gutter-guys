@@ -10,6 +10,7 @@ import { pages } from "@/content/pages";
 import { bookingMode } from "@/lib/bookingStatus";
 import { pageMetadata } from "@/lib/seo";
 import { zoneMiles } from "@/lib/zipZones";
+import { Keep } from "@/components/ui/Keep";
 
 const copy = pages.quoteVisit;
 /** "live" or "demo": customers book a quote visit on the calendar. "off": the request form. */
@@ -82,8 +83,9 @@ export default function QuoteVisitPage() {
                 <PhoneIcon className="size-5" /> Rather talk?
               </p>
               <p className="mt-2 text-steel-light">
-                {business.phone.texts ? "Call or text" : "Call"} {business.name}{" "}
-                and we can find a time that works on the phone.
+                {business.phone.texts ? "Call or text" : "Call"}{" "}
+                <Keep>{business.name}</Keep> and we can find a time that works
+                on the phone.
               </p>
               <div className="mt-4">
                 <CallButton location="visit-aside" />

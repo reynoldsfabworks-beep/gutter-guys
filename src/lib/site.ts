@@ -5,10 +5,14 @@ import { business } from "@config/business";
  * Falls back to Vercel's production domain, then localhost.
  * The apex domain is canonical; www redirects to it (see next.config.ts).
  */
-export function resolveSiteUrl(env: Record<string, string | undefined> = process.env): string {
+export function resolveSiteUrl(
+  env: Record<string, string | undefined> = process.env,
+): string {
   const raw =
     env.SITE_URL?.trim() ||
-    (env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : "") ||
+    (env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "") ||
     "http://localhost:3000";
   return raw.replace(/\/+$/, "");
 }

@@ -3,9 +3,16 @@ import { business } from "@config/business";
 import { CallLink } from "@/components/ui/CallLink";
 import { ctaFor, jobsOnline } from "@/lib/cta";
 import { formatMoney, pricesVisible, startingPrice } from "@/lib/format";
+import { Keep } from "@/components/ui/Keep";
 
 /** Shared, config-driven part of the "How much does it cost in X?" answer. */
-export function LocalCost({ note, location }: { note: string; location: string }) {
+export function LocalCost({
+  note,
+  location,
+}: {
+  note: string;
+  location: string;
+}) {
   const online = jobsOnline();
   const href = ctaFor("gutter-cleaning").href;
   return (
@@ -13,7 +20,8 @@ export function LocalCost({ note, location }: { note: string; location: string }
       <p>{note}</p>
       {pricesVisible() ? (
         <p>
-          Gutter cleaning with {business.name} starts at {formatMoney(startingPrice())}.{" "}
+          Gutter cleaning with <Keep>{business.name}</Keep> starts at{" "}
+          {formatMoney(startingPrice())}.{" "}
           {online ? (
             <>
               <Link href={href}>See your exact price</Link> and book online.
@@ -27,9 +35,12 @@ export function LocalCost({ note, location }: { note: string; location: string }
       ) : (
         <p>
           For an exact price, call{" "}
-          <CallLink location={location}>{business.phone.display}</CallLink> or{" "}
-          <Link href="/quote?service=gutter-cleaning">request a quote</Link> with a few
-          photos. See <Link href="/pricing">what affects the price</Link>.
+          <CallLink location={location}>
+            <Keep>{business.phone.display}</Keep>
+          </CallLink>{" "}
+          or <Link href="/quote?service=gutter-cleaning">request a quote</Link>{" "}
+          with a few photos. See{" "}
+          <Link href="/pricing">what affects the price</Link>.
         </p>
       )}
     </>

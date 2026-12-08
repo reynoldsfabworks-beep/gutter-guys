@@ -82,14 +82,17 @@ export function membershipRows(
     const offer = offers.find((o) => o.id === v.offer);
     const plan = offer?.plans?.find((p) => p.id === v.plan);
     if (!offer || !plan)
-      throw new Error(`Membership visit ${v.offer} / ${v.plan} is not an offer plan.`);
+      throw new Error(
+        `Membership visit ${v.offer} / ${v.plan} is not an offer plan.`,
+      );
     const r = quoteJob({
       offer: v.offer,
       plan: v.plan,
       ...(offer.measure.kind === "home" ? { sqft, stories } : {}),
       ...(v.qty !== undefined ? { qty: v.qty } : {}),
     });
-    if (!r.ok) throw new Error(`Membership visit ${v.offer} has no price: ${r.error}`);
+    if (!r.ok)
+      throw new Error(`Membership visit ${v.offer} has no price: ${r.error}`);
     const perYear = Math.round(52 / plan.everyWeeks);
     return {
       ...v,
@@ -152,7 +155,9 @@ export function membershipMisfit(home: {
 export function membershipWho(): string {
   if (!membership) return "";
   const stories =
-    membership.maxStories === 1 ? "one story" : `up to ${membership.maxStories} stories`;
+    membership.maxStories === 1
+      ? "one story"
+      : `up to ${membership.maxStories} stories`;
   const where = nearOnly()
     ? ` within about ${zoneMiles[Math.max(...homeZones) - 1]} miles of ${business.baseCity}`
     : "";
@@ -231,8 +236,7 @@ export function memberVisitDates(
   from: string,
   to: string,
 ): string[] {
-  const first =
-    v.firstDate >= from && v.firstDate <= to ? [v.firstDate] : [];
+  const first = v.firstDate >= from && v.firstDate <= to ? [v.firstDate] : [];
   return [...first, ...repeatDates(v.firstDate, v.everyWeeks, from, to)];
 }
 
@@ -265,7 +269,8 @@ export function earlyCancel(
     return { label: v.label, count, each: v.value, total: count * v.value };
   });
   const worth = lines.reduce((s, l) => s + l.total, 0);
-  const paid = Math.round(m.payments.reduce((s, p) => s + p.amount, 0) * 100) / 100;
+  const paid =
+    Math.round(m.payments.reduce((s, p) => s + p.amount, 0) * 100) / 100;
   return {
     firstYear,
     lines,

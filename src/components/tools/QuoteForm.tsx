@@ -12,6 +12,7 @@ import {
   quoteSchema,
   serviceOptions,
 } from "@/lib/quoteSchema";
+import { Keep } from "@/components/ui/Keep";
 
 type Errors = Partial<
   Record<
@@ -230,13 +231,13 @@ export function QuoteForm({
           Thanks, we got your request
         </h2>
         <p className="mt-3 text-lg">
-          {business.name} will get back to you using the phone number or email
-          you gave us. If it is urgent, call{" "}
+          <Keep>{business.name}</Keep> will get back to you using the phone
+          number or email you gave us. If it is urgent, call{" "}
           <a
             href={`tel:${business.phone.e164}`}
             className="font-semibold underline"
           >
-            {business.phone.display}
+            <Keep>{business.phone.display}</Keep>
           </a>
           .
         </p>
@@ -285,7 +286,7 @@ export function QuoteForm({
                 href={`tel:${business.phone.e164}`}
                 className="font-semibold underline"
               >
-                {business.phone.display}
+                <Keep>{business.phone.display}</Keep>
               </a>{" "}
               and we will take your details over the phone.
             </p>
@@ -481,8 +482,8 @@ export function QuoteForm({
             className="mt-1 size-6 shrink-0 accent-navy"
           />
           <label htmlFor={fieldId("consent")} className="font-semibold">
-            I agree that {business.name} may contact me by phone, text or email
-            about this request.{" "}
+            I agree that <Keep>{business.name}</Keep> may contact me by phone,
+            text or email about this request.{" "}
             <span className="font-normal text-steel">(required)</span>
           </label>
         </div>

@@ -26,6 +26,7 @@ import { membershipFrom, membershipShown } from "@/lib/membership";
 import { faqSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import { zoneMiles } from "@/lib/zipZones";
+import { Keep } from "@/components/ui/Keep";
 
 const copy = pages.plans;
 
@@ -132,7 +133,10 @@ export default function PlansPage() {
                         ) : null}
                         {showPrices ? (
                           <p className="mt-3 font-display text-2xl text-navy">
-                            From {dollars(planFromPrice(r.offer, r.plan))}{" "}
+                            From{" "}
+                            <Keep>
+                              {dollars(planFromPrice(r.offer, r.plan))}
+                            </Keep>{" "}
                             <span className="font-sans text-base text-steel">
                               a visit
                             </span>

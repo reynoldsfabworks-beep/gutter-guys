@@ -72,11 +72,7 @@ export const memberSchema = z.object({
       "Check the email address, or leave it empty.",
     )
     .default(""),
-  street: z
-    .string()
-    .trim()
-    .min(1, "Enter the street address.")
-    .max(200),
+  street: z.string().trim().min(1, "Enter the street address.").max(200),
   city: z.string().trim().min(1, "Enter the city.").max(100),
   zip: z
     .string()
@@ -85,7 +81,10 @@ export const memberSchema = z.object({
   sqft: z.coerce
     .number()
     .int("Use whole square feet.")
-    .min(MIN_SQFT, `Homes start at ${MIN_SQFT} square feet. Enter the home's square feet.`)
+    .min(
+      MIN_SQFT,
+      `Homes start at ${MIN_SQFT} square feet. Enter the home's square feet.`,
+    )
     .max(20000, "Check the square feet."),
   stories: z.coerce.number().int().min(1).max(3),
   visits: z.array(
@@ -110,8 +109,7 @@ export type MemberInput = z.infer<typeof memberSchema>;
 
 const MEMBER_ID = /^m_[0-9a-f]{20}$/;
 
-const today = (deps: Deps) =>
-  localParts(deps.now(), settings().timeZone).date;
+const today = (deps: Deps) => localParts(deps.now(), settings().timeZone).date;
 
 /**
  * Adds a member and puts each kind of their visits on the calendar, from

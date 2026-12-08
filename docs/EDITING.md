@@ -97,6 +97,7 @@ what is between quotes or after a colon, and keep the commas.
 | The pages for real estate agents, landlords, storefronts, and HOAs and apartments | `src/content/audiences.ts` (body) and `pages.ts` (title and opening answer) | `realEstate`, `propertyManagers`, `storefronts`, `communities` |
 | The repeat plans page (`/plans`) | Builds itself from the `plans` on each job in `config/offers.ts`; the opening answer is `plans` in `src/content/pages.ts` | add, change or remove a plan in `offers.ts` and the page follows |
 | Page wording | `src/content/` | the page's file |
+| Spanish pages (`/es`) | `src/content/es/` | see `docs/TRANSLATIONS.md` |
 
 If a change breaks something, the build stops and the live site keeps the
 last working version, so a typo cannot take the site down. Vercel emails you

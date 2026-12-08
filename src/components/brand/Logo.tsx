@@ -3,6 +3,7 @@ import Link from "next/link";
 import { business } from "@config/business";
 import { CallLink } from "@/components/ui/CallLink";
 import { BrandMark } from "./BrandMark";
+import { Keep } from "@/components/ui/Keep";
 
 type Tone = "dark" | "light";
 
@@ -27,11 +28,14 @@ export function Wordmark({
   tone = "dark",
   layout = "inline",
   tagline = true,
+  taglineText = business.tagline,
   className = "",
 }: {
   tone?: Tone;
   layout?: "inline" | "stacked";
   tagline?: boolean;
+  /** The line under the name; the Spanish pages pass their own. */
+  taglineText?: string;
   className?: string;
 }) {
   const dark = tone === "dark";
@@ -41,6 +45,7 @@ export function Wordmark({
       className={`flex flex-col leading-none ${stacked ? "items-center text-center" : ""} ${className}`}
     >
       <span
+        translate="no"
         className={`inline-block -skew-x-10 font-display tracking-[0.01em] whitespace-nowrap ${stacked ? "text-[2.75em]" : "text-[1.375em]"}`}
       >
         <span className={dark ? "text-white" : "text-navy"}>GUTTER</span>
@@ -51,7 +56,7 @@ export function Wordmark({
         <span
           className={`whitespace-nowrap font-semibold uppercase ${stacked ? "mt-[1.1em] text-[0.5em] tracking-[0.16em]" : "mt-[0.45em] text-[0.42em] tracking-[0.12em]"} ${dark ? "text-steel-light" : "text-steel"}`}
         >
-          {business.tagline}
+          {taglineText}
         </span>
       ) : null}
     </span>
@@ -62,15 +67,23 @@ export function Wordmark({
 export function Logo({
   tone = "dark",
   className = "",
+  href = "/",
+  label = "home page",
+  taglineText,
 }: {
   tone?: Tone;
   className?: string;
+  /** The home page it links to: "/" or "/es". */
+  href?: string;
+  /** Read after the name by screen readers, e.g. "página de inicio". */
+  label?: string;
+  taglineText?: string;
 }) {
   const file =
     tone === "dark" ? business.logoFiles.onDark : business.logoFiles.onLight;
   return (
     <Link
-      href="/"
+      href={href}
       className={`inline-flex min-w-0 items-center gap-2 no-underline min-[360px]:gap-3 ${className}`}
     >
       {file ? (
@@ -88,12 +101,13 @@ export function Logo({
           <BrandMark className="size-9 shrink-0 min-[360px]:size-11 sm:size-12" />
           <Wordmark
             tone={tone}
+            taglineText={taglineText}
             className="text-sm min-[360px]:text-base sm:text-lg"
           />
         </span>
       )}
       <span className="sr-only">
-        {business.name}, home page
+        <Keep>{business.name}</Keep>, {label}
       </span>
     </Link>
   );
@@ -129,7 +143,7 @@ export function BrandSign({
         location={location}
         className="block bg-sky px-4 py-3 text-center font-display text-3xl text-navy no-underline hover:bg-sky-deep sm:text-4xl"
       >
-        {business.phone.display}
+        <Keep>{business.phone.display}</Keep>
       </CallLink>
     </div>
   );

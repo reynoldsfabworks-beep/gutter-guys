@@ -8,6 +8,7 @@ import { trackEvent } from "@/lib/analytics";
 import { dollars, type JobQuote } from "@/lib/jobPrice";
 import { NOT_SURE, quoteSchema } from "@/lib/quoteSchema";
 import { FieldError, inputClass } from "./BookingForm";
+import { Keep } from "@/components/ui/Keep";
 
 type Field = "name" | "phone" | "consent";
 
@@ -133,8 +134,9 @@ export function SavePrice({
       </summary>
       <div className="mt-3 grid gap-4">
         <p className="text-muted">
-          Leave your name and a phone number or email, and {business.name} will{" "}
-          {verb} you about this price. Nothing is booked.
+          Leave your name and a phone number or email, and{" "}
+          <Keep>{business.name}</Keep> will {verb} you about this price. Nothing
+          is booked.
         </p>
         <div>
           <label htmlFor={id("name")} className="font-semibold">
@@ -205,8 +207,8 @@ export function SavePrice({
             className="mt-1 size-6 shrink-0 accent-navy"
           />
           <label htmlFor={id("consent")}>
-            {business.name} may contact me by phone, text or email about this
-            price.{" "}
+            <Keep>{business.name}</Keep> may contact me by phone, text or email
+            about this price.{" "}
             <Link href="/privacy" className="underline">
               Privacy policy
             </Link>
@@ -225,7 +227,7 @@ export function SavePrice({
           {status === "failed" ? (
             <p role="alert" className="mt-2 font-semibold text-red-800">
               The price could not be saved right now. Please {verb}{" "}
-              {business.phone.display}.
+              <Keep>{business.phone.display}</Keep>.
             </p>
           ) : null}
         </div>

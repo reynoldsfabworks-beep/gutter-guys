@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { MenuIcon } from "@/components/ui/icons";
 import type { NavItem } from "@/lib/nav";
 
@@ -10,10 +10,17 @@ import type { NavItem } from "@/lib/nav";
 export function MobileNav({
   nav,
   cta,
+  extra,
+  menuLabel = "Menu",
+  navLabel = "Main",
 }: {
   nav: NavItem[];
   /** The book or quote link, last in the menu. */
   cta: NavItem;
+  /** A link after the menu, such as the other language's pages. */
+  extra?: ReactNode;
+  menuLabel?: string;
+  navLabel?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [lastPath, setLastPath] = useState<string | null>(null);
@@ -50,11 +57,11 @@ export function MobileNav({
         className="inline-flex min-h-11 items-center gap-2 rounded-lg border-2 border-white/70 px-3 font-semibold text-white hover:border-sky hover:text-sky"
       >
         <MenuIcon open={open} className="size-5" />
-        <span>Menu</span>
+        <span>{menuLabel}</span>
       </button>
       <nav
         id={id}
-        aria-label="Main"
+        aria-label={navLabel}
         hidden={!open}
         className="absolute inset-x-0 top-full border-t border-white/10 bg-navy shadow-xl"
       >
@@ -70,6 +77,7 @@ export function MobileNav({
               </Link>
             </li>
           ))}
+          {extra ? <li>{extra}</li> : null}
         </ul>
       </nav>
     </div>

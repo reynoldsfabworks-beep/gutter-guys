@@ -1,9 +1,14 @@
 import Link from "next/link";
-import { enabledServices, handyman, type ServiceConfig } from "@config/services";
+import {
+  enabledServices,
+  handyman,
+  type ServiceConfig,
+} from "@config/services";
 import { dollars } from "@/lib/jobPrice";
 import { startingPriceFor } from "@/lib/startingPrice";
 import { ArrowIcon, ServiceIcon } from "@/components/ui/icons";
 import { ctaFor, jobsOnline } from "@/lib/cta";
+import { Keep } from "@/components/ui/Keep";
 
 /**
  * One card per enabled service, plus a handyman card when asked for. `only`
@@ -23,18 +28,27 @@ export function ServicesGrid({
   withHandyman?: boolean;
   wide?: boolean;
 }) {
-  const groups = group === undefined ? null : Array.isArray(group) ? group : [group];
+  const groups =
+    group === undefined ? null : Array.isArray(group) ? group : [group];
   const picked = only
-    ? only.map((slug) => enabledServices.find((s) => s.slug === slug)).filter((s) => s !== undefined)
+    ? only
+        .map((slug) => enabledServices.find((s) => s.slug === slug))
+        .filter((s) => s !== undefined)
     : enabledServices;
   const services = [
     ...picked
-      .filter((s) => s.slug !== exclude && (!groups || groups.includes(s.group)))
+      .filter(
+        (s) => s.slug !== exclude && (!groups || groups.includes(s.group)),
+      )
       .map((s) => ({ ...s, href: `/services/${s.slug}` })),
-    ...(withHandyman && handyman.enabled ? [{ ...handyman, href: `/services#${handyman.slug}` }] : []),
+    ...(withHandyman && handyman.enabled
+      ? [{ ...handyman, href: `/services#${handyman.slug}` }]
+      : []),
   ];
   return (
-    <ul className={`grid gap-4 sm:grid-cols-2 ${wide ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+    <ul
+      className={`grid gap-4 sm:grid-cols-2 ${wide ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}
+    >
       {services.map((s) => {
         const from = startingPriceFor(s.slug);
         const cta = ctaFor(s.slug);
@@ -60,7 +74,9 @@ export function ServicesGrid({
             </div>
             <p className="mt-2 text-steel">{s.summary}</p>
             {from !== null ? (
-              <p className="mt-3 font-semibold">From {dollars(from)}</p>
+              <p className="mt-3 font-semibold">
+                From <Keep>{dollars(from)}</Keep>
+              </p>
             ) : null}
             <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-5">
               {priced ? (
@@ -73,7 +89,10 @@ export function ServicesGrid({
                   <ArrowIcon className="size-4" />
                 </Link>
               ) : null}
-              <span aria-hidden="true" className="flex items-center gap-1 font-semibold">
+              <span
+                aria-hidden="true"
+                className="flex items-center gap-1 font-semibold"
+              >
                 Learn more
                 <ArrowIcon className="size-4" />
               </span>

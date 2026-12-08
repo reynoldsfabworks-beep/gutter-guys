@@ -8,11 +8,13 @@
  *    @context, and every node has an @type (top level or inside @graph)
  *  - the site-wide business entity (HomeAndConstructionBusiness) is present
  *  - exactly one <h1>
- *  - <html lang="en-US">, a <title>, a meta description and a canonical link
+ *  - <html lang="en-US"> (lang="es-US" for the Spanish pages in /es), a
+ *    <title>, a meta description and a canonical link
  *  - no unfinished placeholders ("[YOUR", "TODO", "lorem") in the visible HTML
  *  - the phone number shown matches config (one consistent NAP everywhere)
  *  - every <img> has an alt attribute (empty alt only for decorative images)
  *  - every link that opens a new tab says so to screen readers
+ *  - every Spanish page says calls and visits are in English
  *
  * On Vercel it only reports: Vercel's own build adapter packages the pages
  * itself, so they may not be in .next/server/app, and the check already ran
@@ -114,8 +116,9 @@ for (const file of files) {
   if (h1s !== 1)
     failures.push(`${name}: expected exactly one <h1>, found ${h1s}`);
 
-  if (!/<html[^>]*lang="en-US"/.test(html))
-    failures.push(`${name}: <html lang="en-US"> missing`);
+  const lang = /^es(\/|\.html$)/.test(name) ? "es-US" : "en-US";
+  if (!new RegExp(`<html[^>]*lang="${lang}"`).test(html))
+    failures.push(`${name}: <html lang="${lang}"> missing`);
   if (!/<title>[^<]{10,}<\/title>/.test(html))
     failures.push(`${name}: <title> missing or too short`);
   if (!/<meta name="description" content="[^"]{50,}"/.test(html))
@@ -124,6 +127,9 @@ for (const file of files) {
     failures.push(`${name}: canonical link missing`);
 
   const text = visibleText(html);
+  // The Spanish pages must say, before anyone calls, that we speak English.
+  if (lang === "es-US" && !text.includes("Hablamos inglés"))
+    failures.push(`${name}: Spanish page without the "Hablamos inglés" note`);
   for (const banned of ["[YOUR", "TODO", "Lorem", "lorem ipsum"]) {
     if (text.includes(banned))
       failures.push(
@@ -140,7 +146,7 @@ for (const file of files) {
   for (const link of html.matchAll(
     /<a\b[^>]*target="_blank"[^>]*>([\s\S]*?)<\/a>/g,
   )) {
-    if (!/new tab/i.test(link[0]))
+    if (!/new tab|pestaña nueva/i.test(link[0]))
       failures.push(
         `${name}: new-tab link without a "new tab" note: ${link[0].slice(0, 80)}`,
       );

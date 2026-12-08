@@ -47,10 +47,11 @@ export function formatQuoteEmail(
   ].join("\n");
 
   return {
-    subject: `${saved ? "Saved price" : (kind?.subject ?? "Quote request")}: ${service}, ${d.location}`.slice(
-      0,
-      150,
-    ),
+    subject:
+      `${saved ? "Saved price" : (kind?.subject ?? "Quote request")}: ${service}, ${d.location}`.slice(
+        0,
+        150,
+      ),
     text,
   };
 }

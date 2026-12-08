@@ -17,6 +17,7 @@ import { pricesVisible } from "@/lib/format";
 import { articleSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import { formatDate } from "@/lib/site";
+import { Keep } from "@/components/ui/Keep";
 
 // The whole page depends on the slug, so a shared App Shell would be empty.
 export const instant = false;
@@ -25,7 +26,9 @@ export function generateStaticParams() {
   return guides.map((g) => ({ slug: g.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/guides/[slug]">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/guides/[slug]">): Promise<Metadata> {
   const guide = getGuide((await params).slug);
   if (!guide) return {};
   return pageMetadata({
@@ -38,7 +41,9 @@ export async function generateMetadata({ params }: PageProps<"/guides/[slug]">):
   });
 }
 
-export default async function GuidePage({ params }: PageProps<"/guides/[slug]">) {
+export default async function GuidePage({
+  params,
+}: PageProps<"/guides/[slug]">) {
   const guide = getGuide((await params).slug);
   if (!guide) notFound();
 
@@ -69,41 +74,65 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
               <Sections sections={guide.sections} />
               {guide.priceTable && pricesVisible() ? (
                 <>
-                  <h2>What does {business.name} charge?</h2>
+                  <h2>
+                    What does <Keep>{business.name}</Keep> charge?
+                  </h2>
                   <PriceTable />
                 </>
               ) : null}
               {guide.priceOffers?.length && pricesVisible() ? (
                 <>
-                  <h2>What does {business.name} charge?</h2>
+                  <h2>
+                    What does <Keep>{business.name}</Keep> charge?
+                  </h2>
                   <OfferPrices ids={guide.priceOffers} />
                 </>
               ) : null}
               <p className="text-sm text-steel">
-                Published <time dateTime={guide.datePublished}>{formatDate(guide.datePublished)}</time> by {business.name}.
+                Published{" "}
+                <time dateTime={guide.datePublished}>
+                  {formatDate(guide.datePublished)}
+                </time>{" "}
+                by <Keep>{business.name}</Keep>.
               </p>
             </div>
 
-            <aside className="grid content-start gap-8 lg:sticky lg:top-6 lg:self-start" aria-label="Next steps">
+            <aside
+              className="grid content-start gap-8 lg:sticky lg:top-6 lg:self-start"
+              aria-label="Next steps"
+            >
               <div className="surface-dark rounded-card bg-navy p-6 text-white">
                 <h2 className="text-2xl">Need a hand?</h2>
                 <p className="mt-3 text-steel-light">
-                  {business.name} does this work for homes across the {business.region}.
-                  {jobsOnline() ? " See your price and book online in about a minute." : ""}
+                  <Keep>{business.name}</Keep> does this work for homes across
+                  the {business.region}.
+                  {jobsOnline()
+                    ? " See your price and book online in about a minute."
+                    : ""}
                 </p>
                 <div className="mt-5 grid gap-3">
-                  <MainActions location={`guide-${guide.slug}`} service={services[0]?.slug} text={false} />
+                  <MainActions
+                    location={`guide-${guide.slug}`}
+                    service={services[0]?.slug}
+                    text={false}
+                  />
                 </div>
               </div>
               {services.length > 0 ? (
-                <nav aria-labelledby="guide-services" className="rounded-card bg-off-white p-6">
+                <nav
+                  aria-labelledby="guide-services"
+                  className="rounded-card bg-off-white p-6"
+                >
                   <h2 id="guide-services" className="text-xl">
                     Related services
                   </h2>
                   <ul className="mt-3 grid gap-2">
                     {services.map((s) => (
                       <li key={s.slug}>
-                        <Link href={`/services/${s.slug}`} className="underline underline-offset-4">
+                        <Link
+                          href={`/services/${s.slug}`}
+                          className="underline underline-offset-4"
+                        >
                           {s.name}
                         </Link>
                       </li>
@@ -112,14 +141,20 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
                 </nav>
               ) : null}
               {related.length > 0 ? (
-                <nav aria-labelledby="guide-related" className="rounded-card bg-off-white p-6">
+                <nav
+                  aria-labelledby="guide-related"
+                  className="rounded-card bg-off-white p-6"
+                >
                   <h2 id="guide-related" className="text-xl">
                     Related guides
                   </h2>
                   <ul className="mt-3 grid gap-2">
                     {related.map((r) => (
                       <li key={r.slug}>
-                        <Link href={`/guides/${r.slug}`} className="underline underline-offset-4">
+                        <Link
+                          href={`/guides/${r.slug}`}
+                          className="underline underline-offset-4"
+                        >
                           {r.title}
                         </Link>
                       </li>
