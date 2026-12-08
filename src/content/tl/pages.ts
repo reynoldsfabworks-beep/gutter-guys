@@ -184,6 +184,18 @@ export const contact: Translation["contact"] = {
   writeBodyNoEmail:
     "Ipadala ang form kasama ang inyong lungsod, ang trabahong kailangan at mga litrato kung mayroon. Sasagutin namin kayo ng presyo, sa English.",
   openForm: "Buksan ang form",
+  findUs: {
+    heading: "Hanapin kami online",
+    intro:
+      "Basahin ang mga review namin, tingnan ang mga litrato ng trabaho namin, o i-follow kami. Bawat link ay nagbubukas ng sarili naming page.",
+    google: "Tingnan kami sa Google",
+    review: "Mag-iwan ng review sa Google",
+    qrHeading: "I-scan gamit ang telepono",
+    qrBody:
+      "Itapat ang camera ng telepono ninyo sa code para mabuksan ang lahat ng link namin sa telepono: tawag, text, email, mga review at social media.",
+    qrAlt: "QR code na nagbubukas ng thegutter-guys.com/links",
+    qrSave: "I-save ang QR code",
+  },
 };
 
 export const quotePage: Translation["quotePage"] = {

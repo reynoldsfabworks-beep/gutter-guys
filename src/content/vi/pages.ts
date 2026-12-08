@@ -183,6 +183,18 @@ export const contact: Translation["contact"] = {
   writeBodyNoEmail:
     "Gửi mẫu đơn với thành phố, công việc cần làm và vài tấm hình nếu có. Chúng tôi sẽ trả lời với giá, bằng tiếng Anh.",
   openForm: "Mở mẫu đơn",
+  findUs: {
+    heading: "Tìm chúng tôi trên mạng",
+    intro:
+      "Đọc đánh giá, xem hình công việc của chúng tôi, hoặc theo dõi chúng tôi. Mỗi đường link mở trang riêng của chúng tôi.",
+    google: "Xem chúng tôi trên Google",
+    review: "Để lại đánh giá trên Google",
+    qrHeading: "Quét bằng điện thoại",
+    qrBody:
+      "Hướng camera điện thoại vào mã để mở tất cả đường link của chúng tôi trên điện thoại: gọi, nhắn tin, email, đánh giá và mạng xã hội.",
+    qrAlt: "Mã QR mở thegutter-guys.com/links",
+    qrSave: "Lưu mã QR",
+  },
 };
 
 export const quotePage: Translation["quotePage"] = {

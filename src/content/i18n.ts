@@ -1,4 +1,5 @@
 import type { Lang } from "@config/languages";
+import type { FindUsWords } from "@/components/business/FindUsOnline";
 import type { BookingWords } from "./bookingForm";
 import type { QuoteFormWords } from "./quoteForm";
 
@@ -321,6 +322,8 @@ export type Translation = {
     writeBody: string;
     writeBodyNoEmail: string;
     openForm: string;
+    /** The profile buttons and QR code at the top of the page. */
+    findUs: Omit<FindUsWords, "newTab">;
   };
 
   quotePage: {

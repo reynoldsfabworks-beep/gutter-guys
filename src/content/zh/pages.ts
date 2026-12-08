@@ -175,6 +175,18 @@ export const contact: Translation["contact"] = {
   writeBodyNoEmail:
     "送出表格，寫上您的城市、需要的工作，有照片的話也附上。我們會用英語回覆價格。",
   openForm: "打開表格",
+  findUs: {
+    heading: "在網上找到我們",
+    intro:
+      "看看我們的評價和工作照片，或關注我們。每個連結都會打開我們自己的頁面。",
+    google: "在 Google 上查看我們",
+    review: "在 Google 留下評價",
+    qrHeading: "用手機掃描",
+    qrBody:
+      "用手機相機對準這個條碼，就能在手機上打開我們所有的連結：打電話、傳簡訊、電郵、評價和社群網站。",
+    qrAlt: "打開 thegutter-guys.com/links 的 QR 碼",
+    qrSave: "儲存 QR 碼",
+  },
 };
 
 export const quotePage: Translation["quotePage"] = {

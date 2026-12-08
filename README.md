@@ -68,6 +68,14 @@ page is missing its H1, title, description, canonical, phone number or
 business JSON-LD, or if "TODO", "[YOUR" or lorem ipsum text would show on the
 site.
 
+The QR code on the contact page (`public/qr/links.svg` and `.png`) opens
+`thegutter-guys.com/links`. If that address ever changes, edit the URL in
+`scripts/make-qr.py` and run it again (it needs `pip install segno`):
+
+```bash
+python3 scripts/make-qr.py
+```
+
 To try the production build locally:
 
 ```bash

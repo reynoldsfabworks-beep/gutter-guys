@@ -4,7 +4,7 @@ import { CtaBand } from "@/components/layout/CtaBand";
 import { PageIntro } from "@/components/layout/PageIntro";
 import { Section } from "@/components/layout/Section";
 import { CallLink } from "@/components/ui/CallLink";
-import { GoogleLinks } from "@/components/business/GoogleLinks";
+import { FindUsOnline, findUsEn } from "@/components/business/FindUsOnline";
 import { LicenseNotice } from "@/components/business/LicenseNotice";
 import { MainActions, QuoteButton } from "@/components/ui/buttons";
 import { ClockIcon, MapIcon, PhoneIcon } from "@/components/ui/icons";
@@ -29,9 +29,13 @@ export default function ContactPage() {
         <MainActions location="contact-intro" />
       </PageIntro>
 
-      <Section id="details" heading="How can you reach us?">
+      <Section id="online" heading={findUsEn.heading} intro={findUsEn.intro}>
+        <FindUsOnline />
+      </Section>
+
+      <Section id="details" heading="How can you reach us?" tone="off-white">
         <div className="grid gap-6 md:grid-cols-2">
-          <address className="grid gap-5 rounded-card bg-off-white p-6 not-italic">
+          <address className="grid gap-5 rounded-card bg-white p-6 not-italic ring-1 ring-line">
             <p className="font-display text-xl">{brandLine}</p>
             {business.legalName ? (
               <p>
@@ -97,7 +101,6 @@ export default function ContactPage() {
               </span>
             </p>
             <LicenseNotice />
-            <GoogleLinks />
           </address>
           <div className="rounded-card bg-navy p-6 text-white surface-dark">
             <h3 className="text-2xl">Prefer to write?</h3>

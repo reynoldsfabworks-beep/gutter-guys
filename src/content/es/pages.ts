@@ -187,6 +187,18 @@ export const contact: Translation["contact"] = {
   writeBodyNoEmail:
     "Mande el formulario con su ciudad, el trabajo que necesita y unas fotos si las tiene. Le respondemos con un precio, en inglés.",
   openForm: "Abrir el formulario",
+  findUs: {
+    heading: "Encuéntrenos en internet",
+    intro:
+      "Lea nuestras reseñas, vea fotos de nuestro trabajo o síganos. Cada enlace abre nuestra propia página.",
+    google: "Véanos en Google",
+    review: "Deje una reseña en Google",
+    qrHeading: "Escanee con su teléfono",
+    qrBody:
+      "Apunte la cámara de su teléfono al código para abrir todos nuestros enlaces en su teléfono: llamar, mandar un texto, correo, reseñas y redes sociales.",
+    qrAlt: "Código QR que abre thegutter-guys.com/links",
+    qrSave: "Guardar el código QR",
+  },
 };
 
 export const quotePage: Translation["quotePage"] = {

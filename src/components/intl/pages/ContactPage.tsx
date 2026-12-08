@@ -1,4 +1,5 @@
 import { business } from "@config/business";
+import { FindUsOnline } from "@/components/business/FindUsOnline";
 import { Actions, BookButton } from "@/components/intl/Buttons";
 import { EnglishOnly } from "@/components/intl/EnglishOnly";
 import { joinSentences } from "@/components/intl/meta";
@@ -34,9 +35,16 @@ export function ContactPage({ t }: { t: Translation }) {
         <Actions t={t} location="contact-intro" />
       </PageIntro>
 
-      <Section id="details" heading={w.heading}>
+      <Section id="online" heading={w.findUs.heading} intro={w.findUs.intro}>
+        <FindUsOnline
+          words={{ ...w.findUs, newTab: t.ui.newTab }}
+          reviewNote={t.ui.inEnglish}
+        />
+      </Section>
+
+      <Section id="details" heading={w.heading} tone="off-white">
         <div className="grid gap-6 md:grid-cols-2">
-          <address className="grid gap-5 rounded-card bg-off-white p-6 not-italic">
+          <address className="grid gap-5 rounded-card bg-white p-6 not-italic ring-1 ring-line">
             <p className="font-display text-xl">
               <Keep>{business.name}</Keep>
             </p>
