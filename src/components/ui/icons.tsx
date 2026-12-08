@@ -102,7 +102,13 @@ export const MessageIcon = (p: IconProps) => (
 );
 
 export const MenuIcon = ({ open, ...p }: IconProps & { open?: boolean }) => (
-  <Icon {...p}>{open ? <path d="M18 6 6 18M6 6l12 12" /> : <path d="M4 6h16M4 12h16M4 18h16" />}</Icon>
+  <Icon {...p}>
+    {open ? (
+      <path d="M18 6 6 18M6 6l12 12" />
+    ) : (
+      <path d="M4 6h16M4 12h16M4 18h16" />
+    )}
+  </Icon>
 );
 
 /* Service icons */
@@ -199,6 +205,13 @@ export const DrivewayIcon = (p: IconProps) => (
   </Icon>
 );
 
+export const TurfIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M3 20h18" />
+    <path d="M6 20c0-4 .8-7 2.5-9.5M10 20c0-5 .6-9 2.5-12.5M14 20c0-4 1.2-7.5 3.5-10M18 20c0-2.5.7-4.5 2-6" />
+  </Icon>
+);
+
 export const LeafIcon = (p: IconProps) => (
   <Icon {...p}>
     <path d="M5 20c0-9 6-15 15-16-.5 9.5-6.5 15-15 16z" />
@@ -270,7 +283,10 @@ export const TruckIcon = (p: IconProps) => (
   </Icon>
 );
 
-const serviceIcons: Record<ServiceConfig["icon"], (p: IconProps) => React.JSX.Element> = {
+const serviceIcons: Record<
+  ServiceConfig["icon"],
+  (p: IconProps) => React.JSX.Element
+> = {
   gutter: GutterIcon,
   downspout: DownspoutIcon,
   wrench: WrenchIcon,
@@ -283,6 +299,7 @@ const serviceIcons: Record<ServiceConfig["icon"], (p: IconProps) => React.JSX.El
   window: WindowIcon,
   driveway: DrivewayIcon,
   leaf: LeafIcon,
+  turf: TurfIcon,
   dumpster: DumpsterIcon,
   lights: LightsIcon,
   gate: GateIcon,
@@ -292,7 +309,10 @@ const serviceIcons: Record<ServiceConfig["icon"], (p: IconProps) => React.JSX.El
   truck: TruckIcon,
 };
 
-export function ServiceIcon({ name, ...p }: IconProps & { name: ServiceConfig["icon"] }) {
+export function ServiceIcon({
+  name,
+  ...p
+}: IconProps & { name: ServiceConfig["icon"] }) {
   const C = serviceIcons[name];
   return <C {...p} />;
 }

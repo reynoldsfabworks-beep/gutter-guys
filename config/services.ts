@@ -35,7 +35,8 @@ export type ServiceConfig = {
     | "mailbox"
     | "spark"
     | "stump"
-    | "truck";
+    | "truck"
+    | "turf";
   /**
    * Groups the services page: gutter work, driveways and concrete, yard
    * care, other cleaning around the home, lighting, or repairs and hauling.
@@ -188,6 +189,29 @@ export const services: ServiceConfig[] = [
       "leaf cleanup",
       "weed pulling",
       "mulching",
+    ],
+  },
+  // Added Dec 8, 2026 at Jacob's request: a job he enjoys and wants people
+  // to notice, without leading the site. On the home page in every season
+  // and featured in spring and summer (src/content/seasonal.ts). Priced from
+  // photos until Jacob sets a price (`quotedOnSite` in config/business.ts).
+  {
+    slug: "artificial-turf-cleaning",
+    name: "Artificial Turf Cleaning",
+    noun: "artificial turf cleaning",
+    short: "artificial turf",
+    enabled: true,
+    summary:
+      "Leaves and debris cleared, pet odors treated and the blades brushed back up.",
+    icon: "turf",
+    group: "yard",
+    keywords: [
+      "artificial grass cleaning",
+      "synthetic turf cleaning",
+      "turf cleaning",
+      "artificial turf pet odor",
+      "dog urine smell artificial grass",
+      "turf deodorizing",
     ],
   },
   // Added Dec 6, 2026 (Jacob). Set prices approved Dec 7, 2026: the
@@ -363,6 +387,7 @@ export const homePageServices = [
   "solar-panel-cleaning",
   "driveway-and-concrete-cleaning",
   "yard-care-and-landscaping",
+  "artificial-turf-cleaning",
   "holiday-light-installation",
 ];
 

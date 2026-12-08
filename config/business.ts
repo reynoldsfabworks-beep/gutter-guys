@@ -512,6 +512,7 @@ export const business: Business = {
       "welding-repairs",
       "stump-grinding",
       "junk-removal",
+      "artificial-turf-cleaning",
     ],
   },
 };

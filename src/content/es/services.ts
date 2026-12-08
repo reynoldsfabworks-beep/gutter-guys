@@ -60,6 +60,11 @@ export const serviciosEs: Record<string, { name: string; summary: string }> = {
     summary:
       "Corte de césped, poda, deshierbe, mantillo nuevo y limpieza de hojas.",
   },
+  "artificial-turf-cleaning": {
+    name: "Limpieza de pasto artificial",
+    summary:
+      "Quitamos hojas y basura, tratamos los olores de mascotas y cepillamos el pasto para que se levante de nuevo.",
+  },
   "dumpster-area-cleaning": {
     name: "Limpieza del área de contenedores",
     summary:

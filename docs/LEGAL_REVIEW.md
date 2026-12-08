@@ -635,6 +635,14 @@ Added December 4, 2026:
   service on the site. Welding, auto repair, tree and stump work, solar
   panels, window cleaning and roof work are often excluded or need to be
   added.
+- **Artificial turf cleaning** (added Dec 8, 2026). Low risk. The page
+  says "odor treatment" and "enzyme treatment", never that the cleaning
+  disinfects, sanitizes or kills germs: those claims need a product
+  registered for that use with the EPA and California's Department of
+  Pesticide Regulation. Keep it that way in ads and posts too. Follow the
+  label on any cleaner you use, keep pets off until the turf is dry, and
+  don't hose debris or cleaner into the street or a storm drain. Ask your
+  insurance agent to confirm it is covered.
 
 ## 15. Promises on the site
 
@@ -925,7 +933,7 @@ Added Dec 8, 2026. See `docs/TRANSLATIONS.md`.
 - [ ] Turn on Vercel Web Analytics (section 5)
 - [ ] Before your first hire: payroll, workers' comp and WOTC paperwork (section 13)
 - [x] Car repair removed from the site (section 14)
-- [ ] Get written confirmation from your insurance agent that every listed service is covered, including dryer vent cleaning, soft washing, solar panel and window cleaning (section 14)
+- [ ] Get written confirmation from your insurance agent that every listed service is covered, including dryer vent cleaning, soft washing, solar panel, window and artificial turf cleaning (section 14)
 - [ ] Check city hauling rules before advertising junk removal (section 14)
 - [x] Add a time limit to the re-clean promise (section 15): 30 days since December 4, 2026 (was 3)
 - [ ] Ask your insurance agent about working inside a home when nobody is there (section 15)

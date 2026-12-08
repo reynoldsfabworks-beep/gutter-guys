@@ -798,6 +798,76 @@ export const serviceContent: Record<string, ServiceContent> = {
       body: bookBody("a driveway and concrete cleaning"),
     },
   },
+  "artificial-turf-cleaning": {
+    heading: "Artificial turf cleaning in the Bay Area",
+    title: "Artificial Turf Cleaning in the Bay Area",
+    description: `Artificial turf cleaning for Bay Area yards: leaves and debris cleared, pet odors treated and the blades brushed up. Call ${business.phone.display}.`,
+    answer:
+      "Artificial turf cleaning means clearing the leaves and debris out of the blades, treating the spots where pets go so they stop smelling, and brushing the blades back up so the turf looks even again. Bay Area summers bake pet smells into turf, so yards with dogs need it most.",
+    includes: [
+      "Blowing leaves, needles and debris off the turf",
+      "Picking up pet waste",
+      "Rinsing the turf with water",
+      "An enzyme treatment on pet areas to break down urine odor",
+      "Brushing the blades so they stand back up",
+      "Telling you about loose seams, low infill or puddling we notice",
+    ],
+    excludes: ["Seam repairs, new infill or new turf (ask us for a price)"],
+    signs: [
+      "A smell where the dog goes, worse on hot days",
+      "Flat, matted spots where people walk or pets lie",
+      "Leaves, needles or seed pods caught in the blades",
+      "Weeds poking through at the edges",
+      "Water that sits on the turf after watering or rain",
+    ],
+    steps: [
+      {
+        title: "Clear it",
+        body: "We blow off leaves and debris and pick up pet waste.",
+      },
+      {
+        title: "Wash and treat",
+        body: "The turf is rinsed, and pet areas get an enzyme treatment for odor.",
+      },
+      {
+        title: "Brush it up",
+        body: "We brush the blades back up and tell you about anything that needs a repair.",
+      },
+    ],
+    sections: [
+      {
+        heading: "Will cleaning get rid of the pet smell?",
+        blocks: [
+          p(
+            "Usually it helps a lot. The smell comes from urine that dries in the turf backing and the infill under the blades, and an enzyme treatment breaks it down instead of covering it up. Turf that has gone a long time without a cleaning may need more than one treatment, and a smell that has soaked into the ground underneath may not go away completely.",
+          ),
+        ],
+      },
+      {
+        heading: "How often should artificial turf be cleaned?",
+        blocks: [
+          p(
+            "Most yards do well with a cleaning once or twice a year, before summer and after the fall leaves. Turf that dogs use every day smells sooner in the heat, so every 1 to 3 months keeps it fresh. Hosing off pet areas once a week in between helps.",
+          ),
+        ],
+      },
+      {
+        heading: "When can kids and pets use the turf again?",
+        blocks: [
+          p(
+            "Once it is dry, which is usually an hour or two on a sunny day. Keep pets off until then.",
+          ),
+        ],
+      },
+    ],
+    faqIds: ["quote", "trip-fee", "be-home"],
+    guides: [],
+    cta: {
+      heading: "Turf looking tired?",
+      body: photoBody("your turf and how big the area is"),
+    },
+  },
+
   "dumpster-area-cleaning": {
     heading: "Dumpster area cleaning",
     title: "Dumpster Area Cleaning in the Bay Area",
