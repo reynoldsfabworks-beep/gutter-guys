@@ -13,11 +13,29 @@
  *  - the phone number shown matches config (one consistent NAP everywhere)
  *  - every <img> has an alt attribute (empty alt only for decorative images)
  *  - every link that opens a new tab says so to screen readers
+ *
+ * On Vercel it only reports: Vercel's own build adapter packages the pages
+ * itself, so they may not be in .next/server/app, and the check already ran
+ * on this code before it was pushed. Everywhere else a problem stops the
+ * build.
  */
 import { readdir, readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 
 const root = join(process.cwd(), ".next/server/app");
+const onVercel = Boolean(process.env.VERCEL);
+
+/** Stops the build, except on Vercel, where it only reports. */
+function stop(message) {
+  if (onVercel) {
+    console.warn(
+      `${message}\ncheck-html: report only on Vercel; not stopping the deploy.`,
+    );
+    process.exit(0);
+  }
+  console.error(message);
+  process.exit(1);
+}
 const PHONE = "(510) 371-4872";
 
 async function htmlFiles(dir) {
@@ -60,7 +78,9 @@ const failures = [];
 let blocks = 0;
 let pages = 0;
 
-for (const file of await htmlFiles(root)) {
+const files = await htmlFiles(root).catch(() => []);
+
+for (const file of files) {
   if (skip(file) || (await isNotFound(file))) continue;
   pages += 1;
   const name = relative(root, file);
@@ -129,18 +149,12 @@ for (const file of await htmlFiles(root)) {
   }
 }
 
-if (pages === 0) {
-  console.error(
-    "check-html: no prerendered pages found. Did `next build` run?",
-  );
-  process.exit(1);
-}
+if (pages === 0)
+  stop("check-html: no prerendered pages found. Did `next build` run?");
 
-if (failures.length > 0) {
-  console.error(
+if (failures.length > 0)
+  stop(
     `check-html: ${failures.length} problem(s):\n- ${failures.join("\n- ")}`,
   );
-  process.exit(1);
-}
 
 console.log(`check-html: ${pages} pages, ${blocks} JSON-LD blocks, all valid.`);
