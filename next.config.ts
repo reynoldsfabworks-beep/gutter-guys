@@ -2,7 +2,7 @@ import path from "node:path";
 import type { NextConfig } from "next";
 import { business } from "./config/business";
 
-// Pin the project root to this folder (the repository also holds other apps).
+// Pin the project root to this folder.
 const projectRoot = path.resolve(__dirname);
 
 /**

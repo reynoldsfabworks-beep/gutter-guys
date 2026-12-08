@@ -76,27 +76,23 @@ npm start
 
 ## Deploy on Vercel
 
-The repository holds other code at its root, so this app lives in the
-`gutter-guys/` folder. Vercel needs to be told that.
+The site is the whole `reynoldsfabworks-beep/gutter-guys` repository, and
+Vercel builds the live site from its `main` branch. `GO_LIVE.md` has the
+whole thing in order.
 
-1. Pick the branch Vercel builds the live site from. This repository's
-   default branch holds a different app, so after importing, open
-   **Settings > Environments > Production** (on older screens **Settings >
-   Git**) and set the production branch to the branch with this site (now
-   `claude/ecstatic-hypatia-xa6trm`). `GO_LIVE.md` has the whole thing in
-   order.
-2. In Vercel, choose **Add New > Project**, then **Import** the
-   `reynoldsfabworks-beep/app` repository.
-3. On the configure screen:
-   - **Root Directory**: click **Edit** and pick `gutter-guys`.
+1. In Vercel, choose **Add New > Project**, then **Import** the
+   `reynoldsfabworks-beep/gutter-guys` repository. (If you can't see it,
+   click **Adjust GitHub App Permissions** and allow that repository.)
+2. On the configure screen:
+   - **Root Directory**: leave it as it is.
    - **Framework Preset**: Next.js (detected automatically).
    - Leave the build, output and install commands at their defaults.
-4. Open **Environment Variables** and add the values from the table below
+3. Open **Environment Variables** and add the values from the table below
    for **Production** (and Preview if you want the form to send email from
    previews too).
-5. Click **Deploy**. When it finishes you get a `*.vercel.app` address to
+4. Click **Deploy**. When it finishes you get a `*.vercel.app` address to
    check the site on.
-6. In the project, open the **Analytics** tab and enable Web Analytics, then
+5. In the project, open the **Analytics** tab and enable Web Analytics, then
    the **Speed Insights** tab and enable it. The site already includes both
    scripts.
 

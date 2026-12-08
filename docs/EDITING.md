@@ -43,7 +43,7 @@ line to advertise it again.
 ## 2. Ask Claude (easiest for anything else)
 
 Open [claude.ai/code](https://claude.ai/code), pick the
-`reynoldsfabworks-beep/app` repository, and say what you want in plain
+`reynoldsfabworks-beep/gutter-guys` repository, and say what you want in plain
 words. For example:
 
 - "Change gutter cleaning to $0.12 per square foot for one story."
@@ -67,36 +67,36 @@ what is between quotes or after a colon, and keep the commas.
 
 | To change | File | Look for |
 | --- | --- | --- |
-| Phone, email, hours, tagline | `gutter-guys/config/business.ts` | `phone`, `email`, `hours`, `tagline` |
-| Gutter cleaning and guard prices | `gutter-guys/config/business.ts` | `pricing` (`perSqFt`, `minimumJob`, `guards`) |
-| Every other price, plans, trip fees, neighbor deal | `gutter-guys/config/offers.ts` | the service's `name`, `tripFees`, `neighborDiscount` |
-| Trash can price, alone and added to a wash | `gutter-guys/config/offers.ts` | `trashCan` (`each: 20`, `withWash: 10`) |
-| Window price per window: inside and out, outside only, with a gutter cleaning | `gutter-guys/config/offers.ts` | `windowPrice` (`both: 11`, `outside: 7`, `withGutters: 6`) |
-| Window screens, tracks, upper stories, skylights | `gutter-guys/config/offers.ts` | `windowExtras`, and `screens` and `tracks` in the two window offers |
-| "Before we come" line in the booking email and on the booked screen | `gutter-guys/config/offers.ts` | `prep` on each job |
-| How long until a job is due again (the optional reminder box on the booking form) | `gutter-guys/config/offers.ts` | `remindMonths` on each job; leave it out for no box |
-| Move-in special: the price, the home size it covers, the gutter discount | `gutter-guys/config/offers.ts` | `moveIn` (`price: 750`, `upToSqFt: 2000`, `gutterFactor: 0.9`); what's included is the `move-in-special` job lower down |
-| Holiday light prices and minimums | `gutter-guys/config/offers.ts` | `holidayLights` (`hangPerFoot: 3`, `hangMinimum: 199`, `takeDownPerFoot: 1`, `takeDownMinimum: 99`) |
-| When a job can be booked (holiday lights only, for now) | `gutter-guys/config/offers.ts` | `season` on the job (`from: "11-01"`, `to: "12-23"`, month and day) |
-| Second-plan saving (5%), or turn it off | `gutter-guys/config/offers.ts` | `secondPlan` (`null` turns it off) |
-| First year paid up front (5%), or turn it off | `gutter-guys/config/offers.ts` | `prepayYear` (`null` turns it off) |
-| Home care membership: price, home size, what it covers | `gutter-guys/config/offers.ts` | `membership` (`sizes`: `{ maxSqft: 2000, monthly: 109 }` and `{ maxSqft: 3000, monthly: 125 }`; `null` turns it off and hides the page). Its rules are `membershipRules` in `src/lib/membership.ts`. See `docs/MEMBERSHIP.md` |
+| Phone, email, hours, tagline | `config/business.ts` | `phone`, `email`, `hours`, `tagline` |
+| Gutter cleaning and guard prices | `config/business.ts` | `pricing` (`perSqFt`, `minimumJob`, `guards`) |
+| Every other price, plans, trip fees, neighbor deal | `config/offers.ts` | the service's `name`, `tripFees`, `neighborDiscount` |
+| Trash can price, alone and added to a wash | `config/offers.ts` | `trashCan` (`each: 20`, `withWash: 10`) |
+| Window price per window: inside and out, outside only, with a gutter cleaning | `config/offers.ts` | `windowPrice` (`both: 11`, `outside: 7`, `withGutters: 6`) |
+| Window screens, tracks, upper stories, skylights | `config/offers.ts` | `windowExtras`, and `screens` and `tracks` in the two window offers |
+| "Before we come" line in the booking email and on the booked screen | `config/offers.ts` | `prep` on each job |
+| How long until a job is due again (the optional reminder box on the booking form) | `config/offers.ts` | `remindMonths` on each job; leave it out for no box |
+| Move-in special: the price, the home size it covers, the gutter discount | `config/offers.ts` | `moveIn` (`price: 750`, `upToSqFt: 2000`, `gutterFactor: 0.9`); what's included is the `move-in-special` job lower down |
+| Holiday light prices and minimums | `config/offers.ts` | `holidayLights` (`hangPerFoot: 3`, `hangMinimum: 199`, `takeDownPerFoot: 1`, `takeDownMinimum: 99`) |
+| When a job can be booked (holiday lights only, for now) | `config/offers.ts` | `season` on the job (`from: "11-01"`, `to: "12-23"`, month and day) |
+| Second-plan saving (5%), or turn it off | `config/offers.ts` | `secondPlan` (`null` turns it off) |
+| First year paid up front (5%), or turn it off | `config/offers.ts` | `prepayYear` (`null` turns it off) |
+| Home care membership: price, home size, what it covers | `config/offers.ts` | `membership` (`sizes`: `{ maxSqft: 2000, monthly: 109 }` and `{ maxSqft: 3000, monthly: 125 }`; `null` turns it off and hides the page). Its rules are `membershipRules` in `src/lib/membership.ts`. See `docs/MEMBERSHIP.md` |
 | Gift certificates | Your owner page, **Gift certificates** tab | Make one after the buyer pays, text them the link, and take money off after a job |
-| Friend referral percentages, or turn referrals off | `gutter-guys/config/offers.ts` | `referral` (`null` turns it off) |
-| How customers pay you, in the "Job done" text | `gutter-guys/config/business.ts` | `paymentNote` |
-| Ways to pay in the "How can I pay?" answer and for search engines | `gutter-guys/config/business.ts` | `paymentMethods` |
-| Latest time an online job must finish | `gutter-guys/config/offers.ts` | `jobsDoneBy` (now `"18:00"`, 6 pm) |
-| Booking hours and notice | `gutter-guys/config/business.ts` | `booking` |
-| Google, Yelp, Facebook links | `gutter-guys/config/business.ts` | `profiles`, `googleReviewUrl` |
-| Services on or off | `gutter-guys/config/services.ts` | `enabled: true` or `false` |
-| Handyman job list | `gutter-guys/config/services.ts` | `handyman` |
-| Cities and counties | `gutter-guys/config/areas.ts` | the city lists |
-| What the home page leads with each season | `gutter-guys/src/content/seasonal.ts` | `homeSeasons` |
-| Job buttons on the home page price card (Gutters, Windows, ...) | `gutter-guys/src/content/seasonal.ts` | `jobChipLabels`. The card shows the season's job first, then the next two from `featured` |
-| A short seasonal line under the home page buttons (holiday lights in Nov and Dec) | `gutter-guys/src/content/seasonal.ts` | `homeNotes`. Each one names a service and hides itself if that service is turned off |
-| The pages for real estate agents, landlords, storefronts, and HOAs and apartments | `gutter-guys/src/content/audiences.ts` (body) and `pages.ts` (title and opening answer) | `realEstate`, `propertyManagers`, `storefronts`, `communities` |
-| The repeat plans page (`/plans`) | Builds itself from the `plans` on each job in `gutter-guys/config/offers.ts`; the opening answer is `plans` in `src/content/pages.ts` | add, change or remove a plan in `offers.ts` and the page follows |
-| Page wording | `gutter-guys/src/content/` | the page's file |
+| Friend referral percentages, or turn referrals off | `config/offers.ts` | `referral` (`null` turns it off) |
+| How customers pay you, in the "Job done" text | `config/business.ts` | `paymentNote` |
+| Ways to pay in the "How can I pay?" answer and for search engines | `config/business.ts` | `paymentMethods` |
+| Latest time an online job must finish | `config/offers.ts` | `jobsDoneBy` (now `"18:00"`, 6 pm) |
+| Booking hours and notice | `config/business.ts` | `booking` |
+| Google, Yelp, Facebook links | `config/business.ts` | `profiles`, `googleReviewUrl` |
+| Services on or off | `config/services.ts` | `enabled: true` or `false` |
+| Handyman job list | `config/services.ts` | `handyman` |
+| Cities and counties | `config/areas.ts` | the city lists |
+| What the home page leads with each season | `src/content/seasonal.ts` | `homeSeasons` |
+| Job buttons on the home page price card (Gutters, Windows, ...) | `src/content/seasonal.ts` | `jobChipLabels`. The card shows the season's job first, then the next two from `featured` |
+| A short seasonal line under the home page buttons (holiday lights in Nov and Dec) | `src/content/seasonal.ts` | `homeNotes`. Each one names a service and hides itself if that service is turned off |
+| The pages for real estate agents, landlords, storefronts, and HOAs and apartments | `src/content/audiences.ts` (body) and `pages.ts` (title and opening answer) | `realEstate`, `propertyManagers`, `storefronts`, `communities` |
+| The repeat plans page (`/plans`) | Builds itself from the `plans` on each job in `config/offers.ts`; the opening answer is `plans` in `src/content/pages.ts` | add, change or remove a plan in `offers.ts` and the page follows |
+| Page wording | `src/content/` | the page's file |
 
 If a change breaks something, the build stops and the live site keeps the
 last working version, so a typo cannot take the site down. Vercel emails you

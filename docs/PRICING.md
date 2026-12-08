@@ -153,7 +153,7 @@ most of a day only shows early windows. Change `startTimes` in
 ## How to change a price
 
 Ask Claude: "Raise solar panel cleaning to $9 a panel." Or on GitHub, open
-`gutter-guys/config/offers.ts`, find the service by its `name`, and change
+`config/offers.ts`, find the service by its `name`, and change
 the number after `price:`, `first:`, `each:`, `rate:` or `minimum:`.
 Keep the commas. The tests check that every price still adds up before the
 site goes live.

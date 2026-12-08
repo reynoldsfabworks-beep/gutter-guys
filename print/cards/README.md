@@ -32,7 +32,7 @@ uncoated back takes a pen better. Give agents 10 to 25 each to start.
 ## Trade referral card (for trade partners)
 
 For plumbers, roofers, painters, electricians, landscapers and pest control
-people you trade referrals with (see `gutter-guys/docs/TRADE_PARTNERS.md`).
+people you trade referrals with (see `docs/TRADE_PARTNERS.md`).
 They write their name on the white box on the front and hand it out. The
 back lists your main services and has a QR code to the booking page. It
 asks customers to say who sent them, so you know whom to thank. It promises

@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Print files (truck magnet, door hanger, cards) build with their own
+    // small Node scripts, not with the site.
+    "print/**",
   ]),
 ]);
 

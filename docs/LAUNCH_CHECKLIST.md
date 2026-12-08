@@ -5,9 +5,8 @@ money is marked; decide on those yourself.
 
 ## 1. Deploy and domain
 
-- [ ] Project imported in Vercel with **Root Directory** `gutter-guys`.
-- [ ] **Settings > Git > Production Branch** set to the branch with this
-      site (the repository's default branch is a different app).
+- [ ] `reynoldsfabworks-beep/gutter-guys` imported in Vercel, building the
+      live site from its `main` branch.
 - [ ] Vercel plan chosen. Hobby is for non-commercial use, so a business
       site generally needs a paid plan. **(costs money)**
 - [ ] `SITE_URL` set to `https://thegutter-guys.com` and redeployed.
