@@ -28,6 +28,7 @@ import { faqSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import { zoneMiles } from "@/lib/zipZones";
 import { Keep } from "@/components/ui/Keep";
+import { quotedMinimum } from "@/lib/startingPrice";
 
 const copy = pages.pricing;
 
@@ -155,19 +156,39 @@ export default function PricingPage() {
                     </td>
                   </tr>
                 ) : null}
-                {onSite.map((s) => (
-                  <tr key={s.slug} className="border-b border-line">
-                    <th scope="row" className="py-3 pr-4 font-semibold">
-                      <Link href={`/services/${s.slug}`} className="underline">
-                        {s.noun[0].toUpperCase() + s.noun.slice(1)}
-                      </Link>
-                    </th>
-                    <td className="py-3 pr-4">Quoted</td>
-                    <td className="py-3">
-                      Priced after we see the job, in photos or in person.
-                    </td>
-                  </tr>
-                ))}
+                {onSite.map((s) => {
+                  const minimum = quotedMinimum(s.slug);
+                  return (
+                    <tr key={s.slug} className="border-b border-line">
+                      <th scope="row" className="py-3 pr-4 font-semibold">
+                        <Link
+                          href={`/services/${s.slug}`}
+                          className="underline"
+                        >
+                          {s.noun[0].toUpperCase() + s.noun.slice(1)}
+                        </Link>
+                      </th>
+                      {minimum !== null ? (
+                        <td className="py-3 pr-4 font-display text-lg whitespace-nowrap">
+                          <Keep>{formatMoney(minimum)}</Keep>
+                        </td>
+                      ) : (
+                        <td className="py-3 pr-4">Quoted</td>
+                      )}
+                      <td className="py-3">
+                        {minimum !== null ? (
+                          <>
+                            Priced per job after we see it, in photos or in
+                            person, with a <Keep>{formatMoney(minimum)}</Keep>{" "}
+                            minimum.
+                          </>
+                        ) : (
+                          "Priced after we see the job, in photos or in person."
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

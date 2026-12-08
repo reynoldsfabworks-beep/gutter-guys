@@ -726,3 +726,25 @@ describe("holiday lights", () => {
     expect((await bookJob(deps, jobData(late.id, job))).ok).toBe(true);
   });
 });
+
+describe("minimums for quoted jobs", () => {
+  it("are set only on quoted jobs, and show as their starting price", async () => {
+    const { quotedMinimum, startingPriceFor } =
+      await import("@/lib/startingPrice");
+    const { pricesVisible } = await import("@/lib/format");
+    const p = business.pricing;
+    for (const [slug, min] of Object.entries(p.quotedMinimums ?? {})) {
+      expect(p.quotedOnSite, slug).toContain(slug);
+      expect(min).toBeGreaterThan(0);
+      if (pricesVisible()) {
+        expect(quotedMinimum(slug)).toBe(min);
+        expect(startingPriceFor(slug)).toBe(min);
+      }
+    }
+    // Quoted jobs without a minimum show no price.
+    for (const slug of p.quotedOnSite.filter(
+      (s) => !(p.quotedMinimums ?? {})[s],
+    ))
+      expect(quotedMinimum(slug)).toBeNull();
+  });
+});

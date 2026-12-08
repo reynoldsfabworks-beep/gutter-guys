@@ -216,6 +216,12 @@ export type Pricing = {
   };
   /** Services priced only after seeing the home or photos. */
   quotedOnSite: string[];
+  /**
+   * The least a quoted job costs, in dollars, by service slug. The site
+   * shows it as "From $X" and "$X minimum". Leave a service out to show
+   * no price at all.
+   */
+  quotedMinimums?: Record<string, number>;
 };
 
 /**
@@ -514,5 +520,10 @@ export const business: Business = {
       "junk-removal",
       "artificial-turf-cleaning",
     ],
+    // Owner's minimums, Dec 8, 2026. Each job is still priced after seeing it.
+    quotedMinimums: {
+      "stump-grinding": 150,
+      "junk-removal": 50,
+    },
   },
 };

@@ -77,7 +77,10 @@ export function buildLlmsTxt(): string {
         ...p.quotedOnSite
           .map((slug) => enabledServices.find((s) => s.slug === slug))
           .filter((s) => s !== undefined)
-          .map((s) => `- ${s.name}: priced on site, before any work starts`),
+          .map((s) => {
+            const min = p.quotedMinimums?.[s.slug];
+            return `- ${s.name}: priced on site, before any work starts${min ? `, ${dollars(min)} minimum` : ""}`;
+          }),
         `- Trip fee: none within ${zoneMiles[0]} miles of ${business.baseCity}; ${([2, 3, 4] as const).map((z) => `${dollars(tripFees[z])} up to ${zoneMiles[z - 1]} miles`).join(", ")}, once per visit`,
         ...(neighborDiscount > 0
           ? [

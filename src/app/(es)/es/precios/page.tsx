@@ -8,6 +8,7 @@ import { CtaBand } from "@/components/layout/CtaBand";
 import { PageIntro } from "@/components/layout/PageIntro";
 import { Section } from "@/components/layout/Section";
 import { Keep } from "@/components/ui/Keep";
+import { quotedMinimum } from "@/lib/startingPrice";
 import { ofertasEs } from "@/content/es/offers";
 import { eyebrowEs, paginasEs } from "@/content/es/pages";
 import { serviciosEs } from "@/content/es/services";
@@ -155,18 +156,34 @@ export default function PreciosPage() {
                     </td>
                   </tr>
                 ) : null}
-                {onSite.map((s) => (
-                  <tr key={s.slug} className="border-b border-line">
-                    <th scope="row" className="py-3 pr-4 font-semibold">
-                      {serviciosEs[s.slug].name}
-                    </th>
-                    <td className="py-3 pr-4">{ui.quoted}</td>
-                    <td className="py-3">
-                      El precio se da después de ver el trabajo, en fotos o en
-                      persona.
-                    </td>
-                  </tr>
-                ))}
+                {onSite.map((s) => {
+                  const minimo = quotedMinimum(s.slug);
+                  return (
+                    <tr key={s.slug} className="border-b border-line">
+                      <th scope="row" className="py-3 pr-4 font-semibold">
+                        {serviciosEs[s.slug].name}
+                      </th>
+                      {minimo !== null ? (
+                        <td className="py-3 pr-4 font-display text-lg whitespace-nowrap">
+                          <Keep>{formatMoney(minimo)}</Keep>
+                        </td>
+                      ) : (
+                        <td className="py-3 pr-4">{ui.quoted}</td>
+                      )}
+                      <td className="py-3">
+                        {minimo !== null ? (
+                          <>
+                            El precio se da por trabajo después de verlo, en
+                            fotos o en persona, con un mínimo de{" "}
+                            <Keep>{formatMoney(minimo)}</Keep>.
+                          </>
+                        ) : (
+                          "El precio se da después de ver el trabajo, en fotos o en persona."
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

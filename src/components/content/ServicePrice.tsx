@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { business } from "@config/business";
+import { getService } from "@config/services";
 import { jobsOnline } from "@/lib/cta";
 import {
   formatList,
@@ -8,6 +9,7 @@ import {
   pricesVisible,
 } from "@/lib/format";
 import { dollars, fromPrice, offersFor, sameVisitExtras } from "@/lib/jobPrice";
+import { quotedMinimum } from "@/lib/startingPrice";
 import { workPromise } from "@/lib/workPromise";
 import type { Offer } from "@config/offers";
 
@@ -62,6 +64,15 @@ function priceRows(slug: string): Row[] {
       name: "Gutter guards",
       from: `From ${formatMoney(guards)}`,
       note: business.pricing.guards?.note ?? "",
+      href: `/quote?service=${slug}`,
+      cta: "Send photos for a price",
+    });
+  const minimum = quotedMinimum(slug);
+  if (minimum !== null)
+    rows.push({
+      name: getService(slug)?.name ?? "This job",
+      from: `From ${formatMoney(minimum)}`,
+      note: `Priced per job after we see it, in photos or in person, with a ${formatMoney(minimum)} minimum. You get the price before any work starts.`,
       href: `/quote?service=${slug}`,
       cta: "Send photos for a price",
     });
