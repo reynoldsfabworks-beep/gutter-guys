@@ -1,5 +1,6 @@
 import {
   Barlow,
+  Noto_Sans,
   Noto_Sans_Arabic,
   Noto_Sans_Devanagari,
   Noto_Sans_Gurmukhi,
@@ -77,3 +78,18 @@ export const fontClassesHi = `${fontClasses} ${devanagari.variable}`;
 export const fontClassesPa = `${fontClasses} ${gurmukhi.variable}`;
 /** CSS variable classes for <html> on the Arabic pages. */
 export const fontClassesAr = `${fontClasses} ${arabic.variable}`;
+
+/*
+ * Russian and Ukrainian: Rubik has Cyrillic letters for headings, but Barlow
+ * does not, so text falls through to Noto Sans Cyrillic as --font-script,
+ * the same way as Hindi, Punjabi and Arabic. Korean, like Chinese, uses the
+ * phone's or computer's own font.
+ */
+const cyrillic = Noto_Sans({
+  subsets: ["cyrillic"],
+  display: "swap",
+  variable: "--font-script",
+});
+
+/** CSS variable classes for <html> on the Russian and Ukrainian pages. */
+export const fontClassesCyrillic = `${fontClasses} ${cyrillic.variable}`;

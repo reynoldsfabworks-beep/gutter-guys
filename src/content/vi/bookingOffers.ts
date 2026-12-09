@@ -223,9 +223,9 @@ export const bookingOffers: Translation["bookingOffers"] = {
     measure: {
       label: "Kích cỡ bãi cỏ",
       options: {
-        small: "Nhỏ (đến khoảng 2,500 bộ vuông)",
-        medium: "Vừa (khoảng 2,500 đến 5,000 bộ vuông)",
-        large: "Lớn (khoảng 5,000 đến 8,000 bộ vuông)",
+        small: "Nhỏ (đến khoảng 2.500 bộ vuông)",
+        medium: "Vừa (khoảng 2.500 đến 5.000 bộ vuông)",
+        large: "Lớn (khoảng 5.000 đến 8.000 bộ vuông)",
       },
     },
     plans: { weekly: "Mỗi tuần", "every-2-weeks": "Mỗi 2 tuần" },

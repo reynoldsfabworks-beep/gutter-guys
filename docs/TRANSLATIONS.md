@@ -4,8 +4,8 @@ The site works in other languages two ways.
 
 ## 1. Every language: the translate button
 
-Korean, Persian, Russian, Japanese, French, Portuguese, Khmer, Armenian,
-Simplified Chinese and the rest read the English pages with the translate button built into their phone or browser
+Persian, Japanese, Portuguese, Khmer, Armenian, Simplified Chinese and the
+rest read the English pages with the translate button built into their phone or browser
 (Chrome, Safari, Edge, Samsung Internet, the Google app).
 
 The business name, phone number, email address and prices are marked
@@ -15,12 +15,13 @@ words like "Chicos de la canaleta". When you add a new place on the site
 that shows the phone number, a price or the name, wrap it the same way:
 `<Keep>{business.phone.display}</Keep>`.
 
-## 2. Seven languages with real pages
+## 2. Eleven languages with real pages
 
 After English, the most spoken languages at home in the Bay Area are
 Spanish, Chinese, Tagalog and Vietnamese. On December 8, 2026 you also
-asked for Hindi, Punjabi and Arabic. Each of the seven has its own pages,
-under its own folder:
+asked for Hindi, Punjabi and Arabic, and on December 9 for French,
+Russian, Ukrainian and Korean. Each of the eleven has its own pages, under
+its own folder:
 
 | Language | Folder | Shown as |
 | --- | --- | --- |
@@ -31,6 +32,10 @@ under its own folder:
 | Hindi | `/hi` | हिन्दी |
 | Punjabi (Gurmukhi) | `/pa` | ਪੰਜਾਬੀ |
 | Arabic | `/ar` | العربية |
+| French | `/fr` | Français |
+| Russian | `/ru` | Русский |
+| Ukrainian | `/uk` | Українська |
+| Korean | `/ko` | 한국어 |
 
 Every language has the same pages. Spanish came first, so its addresses
 are in Spanish; the others use the English page names:
@@ -95,7 +100,9 @@ you reply in English.
 The booking form works in every one of these languages too, since
 December 8, 2026, when you said the lawyer said it is OK (see
 `docs/LEGAL_REVIEW.md`, section 20). Hindi, Punjabi and Arabic got it the
-same day. It lives at `/es/reservar`, `/zh/book`, `/hi/book` and so on:
+same day, and French, Russian, Ukrainian and Korean on December 9; tell
+the lawyer about those, Korean above all (California's Civil Code 1632
+names it). It lives at `/es/reservar`, `/zh/book`, `/hi/book` and so on:
 
 - the form, the price box, the save-my-price box and the "you are booked"
   screen are in the language, with the same prices as the English form
@@ -124,10 +131,11 @@ read it, and the page tells the customer what it says.
 
 ### They are in Google, though nobody fluent has read them yet
 
-Claude wrote all seven translations on December 8, 2026. The same day you
-said "just post them", so all of them are listed (`listed: true` in
-`config/languages.ts`). Hindi, Punjabi and Arabic were listed the same way
-when you asked for them:
+Claude wrote the first seven translations on December 8, 2026. The same
+day you said "just post them", so all of them are listed (`listed: true`
+in `config/languages.ts`). Hindi, Punjabi and Arabic were listed the same
+way when you asked for them, and French, Russian, Ukrainian and Korean on
+December 9:
 
 - Google can list every translated page (except the thank-you pages);
 - the sitemap includes them;
@@ -146,7 +154,7 @@ set `listed: false` for it.
 ### Where the words are
 
 Each language has a folder: `src/content/es/`, `zh/`, `tl/`, `vi/`, `hi/`,
-`pa/` and `ar/`.
+`pa/`, `ar/`, `fr/`, `ru/`, `uk/` and `ko/`.
 
 | To change | File in that folder |
 | --- | --- |
@@ -158,6 +166,7 @@ Each language has a folder: `src/content/es/`, `zh/`, `tl/`, `vi/`, `hi/`,
 | The booking form, its email, the cancel page, and the booking terms beside the form | `bookingForm.ts` |
 | Each job's sizes, add-ons, plans, "what's included" and "how to get ready" on the booking form | `bookingOffers.ts` |
 | The photo quote form | `quoteForm.ts` |
+| About, Questions and Service areas pages, and the senior, military and first responder discount | `infoPages.ts` |
 | The re-clean promise, insurance and travel area | `local` near the bottom of `config/business.ts` |
 
 The pages themselves are shared by every language, in
@@ -176,9 +185,17 @@ its page words in every language (`serviceDetails.ts`), with as many
 
 Hindi, Punjabi and Arabic letters are not in the site's two fonts, so
 those pages also load Noto Sans Devanagari, Noto Sans Gurmukhi or Noto
-Sans Arabic (`src/lib/fonts.ts`). Chrome has no Punjabi month and day
-names built in, so the Punjabi pages spell dates out themselves
-(`src/lib/localDates.ts`).
+Sans Arabic (`src/lib/fonts.ts`). Russian and Ukrainian headings use the
+site's heading font, which has Cyrillic letters; their text loads Noto
+Sans for Cyrillic. Korean, like Chinese, uses the phone's or computer's
+own font. Chrome has no Punjabi month and day names built in, so the
+Punjabi pages spell dates out themselves (`src/lib/localDates.ts`).
+
+Big numbers (square feet, window counts) follow each language's habit:
+"2 500" in French, Russian and Ukrainian, "2.500" in Vietnamese, "2,500"
+in the rest. Prices stay "$2,500" everywhere, since they are dollars. French
+also puts a no-break space before `?`, `!`, `:` and `%`, as French readers
+expect.
 
 ## Adding another language later
 
@@ -187,7 +204,6 @@ Add an entry to `config/languages.ts`, copy one language's folder in
 `src/app` (a layout and the one-line page files) and change the language
 code in each. TypeScript stops the build until every word is there, and
 the tests stop it until the travel area, insurance and re-clean promise
-lines in `config/business.ts` say the same numbers. Korean would be the
-next most spoken. Another right-to-left language (Persian, Hebrew) copies
+lines in `config/business.ts` say the same numbers. Another right-to-left language (Persian, Hebrew) copies
 the Arabic layout (`dir: "rtl"`); a new alphabet also needs its font in
 `src/lib/fonts.ts`. Ask Claude.

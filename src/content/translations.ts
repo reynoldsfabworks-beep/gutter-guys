@@ -4,8 +4,11 @@ import { ar } from "./ar";
 import { es } from "./es";
 import { fr } from "./fr";
 import { hi } from "./hi";
+import { ko } from "./ko";
 import { pa } from "./pa";
+import { ru } from "./ru";
 import { tl } from "./tl";
+import { uk } from "./uk";
 import { vi } from "./vi";
 import { zh } from "./zh";
 
@@ -23,4 +26,7 @@ export const translations: Record<Lang, Translation> = {
   pa,
   ar,
   fr,
+  ru,
+  uk,
+  ko,
 };

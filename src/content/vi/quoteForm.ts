@@ -18,7 +18,7 @@ export const quoteForm: QuoteFormWords = {
     email: "Xin nhập địa chỉ email hợp lệ.",
     location: "Xin nhập thành phố hoặc mã ZIP.",
     service: "Xin chọn một dịch vụ.",
-    messageLong: "Lời nhắn phải ngắn hơn 2,000 ký tự.",
+    messageLong: "Lời nhắn phải ngắn hơn 2.000 ký tự.",
     consent:
       "Xin đánh dấu vào ô để chúng tôi có thể liên lạc với quý khách về yêu cầu này.",
     phoneOrEmail: "Xin cho số điện thoại hoặc email để chúng tôi trả lời.",

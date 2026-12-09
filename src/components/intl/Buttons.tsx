@@ -49,7 +49,7 @@ export function Actions({
         <PhoneIcon className="size-5" />
         <span>
           {t.ui.callUs}{" "}
-          <Keep className="font-display tracking-wide">
+          <Keep className="font-display tracking-wide whitespace-nowrap">
             {business.phone.display}
           </Keep>
         </span>

@@ -87,7 +87,10 @@ export function QuotePage({ t }: { t: Translation }) {
                 >
                   <PhoneIcon className="size-5" />
                   <span>
-                    {t.ui.callUs} <Keep>{business.phone.display}</Keep>
+                    {t.ui.callUs}{" "}
+                    <Keep className="whitespace-nowrap">
+                      {business.phone.display}
+                    </Keep>
                   </span>
                 </CallLink>
               </div>

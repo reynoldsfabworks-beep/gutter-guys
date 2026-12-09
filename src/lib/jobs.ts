@@ -266,7 +266,10 @@ export async function bookJob(deps: Deps, d: JobData): Promise<JobBookResult> {
   // priced in their language. Owner emails and the calendar stay in English.
   const l = d.lang ? bookingLang(d.lang) : null;
   const local = l
-    ? quoteJob({ ...d.job, zip: d.zip }, { offers: l.offers, words: l.w.quote })
+    ? quoteJob(
+        { ...d.job, zip: d.zip },
+        { offers: l.offers, words: l.w.quote, locale: l.w.locale },
+      )
     : null;
   const lq = local?.ok ? local.quote : null;
   const length = jobLength(q);

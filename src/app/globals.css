@@ -27,8 +27,9 @@
 }
 
 /*
- * --font-script is set only on the Hindi, Punjabi and Arabic pages (see
- * src/lib/fonts.ts): their letters fall through Rubik and Barlow to it.
+ * --font-script is set only on the Hindi, Punjabi, Arabic, Russian and
+ * Ukrainian pages (see src/lib/fonts.ts): their letters fall through Rubik
+ * and Barlow to it.
  * Elsewhere the fallback after the comma keeps the stack as it was.
  */
 @theme inline {

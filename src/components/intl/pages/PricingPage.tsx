@@ -26,7 +26,8 @@ import { discountNumbers } from "@/lib/seniorMilitary";
 import { quotedMinimum } from "@/lib/startingPrice";
 import { zoneMiles } from "@/lib/zipZones";
 
-const num = (n: number) => n.toLocaleString("en-US");
+/** Square feet in the language's own style ("2,500", French "2 500"). */
+const num = (n: number, locale: string) => n.toLocaleString(locale);
 
 /** The prices page in the page's language. Every number comes from config, like the English page. */
 export function PricingPage({ t }: { t: Translation }) {
@@ -60,10 +61,13 @@ export function PricingPage({ t }: { t: Translation }) {
     id: h.id,
     label:
       i === 0
-        ? fill(w.sizeUnder, { n: num(h.sqft[1]) })
+        ? fill(w.sizeUnder, { n: num(h.sqft[1], t.bookingForm.locale) })
         : i === all.length - 1
-          ? fill(w.sizeOver, { n: num(h.sqft[0]) })
-          : fill(w.sizeBetween, { a: num(h.sqft[0]), b: num(h.sqft[1]) }),
+          ? fill(w.sizeOver, { n: num(h.sqft[0], t.bookingForm.locale) })
+          : fill(w.sizeBetween, {
+              a: num(h.sqft[0], t.bookingForm.locale),
+              b: num(h.sqft[1], t.bookingForm.locale),
+            }),
   }));
   const stories = { 1: w.oneStory, 2: w.twoStories, 3: w.threeStories };
   const guarantee = business.guarantee

@@ -126,18 +126,29 @@ export const MIN_SQFT = 400;
 export const MAX_SQFT = 10000;
 
 const money = (n: number) => Math.round(n);
-const fmt = (n: number) => n.toLocaleString("en-US");
+const fmt = (n: number, locale = "en-US") => n.toLocaleString(locale);
 const plural = (n: number, one: string, many: string) =>
   `${fmt(n)} ${n === 1 ? one : many}`;
 /** "3 windows", in the words' language. */
-const count = (w: QuoteWords, n: number, unit: string, units: string) =>
-  say(n === 1 ? w.countOne : w.countMany, { n: fmt(n), unit, units });
+const count = (
+  w: QuoteWords,
+  n: number,
+  unit: string,
+  units: string,
+  locale?: string,
+) =>
+  say(n === 1 ? w.countOne : w.countMany, { n: fmt(n, locale), unit, units });
 
 /** Options for pricing a job in another language. */
 export type QuoteOptions = {
   /** The offers with their words in that language (src/lib/localOffers.ts). */
   offers?: Offer[];
   words?: QuoteWords;
+  /**
+   * How that language writes big numbers ("2,500", French "2 500"), from its
+   * bookingForm.locale. Prices stay US style. Leave out for "en-US".
+   */
+  locale?: string;
 };
 
 export const getOffer = (id: string) => offers.find((o) => o.id === id);
@@ -221,7 +232,7 @@ export function quoteJob(
     if (!Number.isFinite(sqft) || sqft < MIN_SQFT || sqft > MAX_SQFT)
       return { ok: false, error: "size" };
     size = say(w.homeSize, {
-      sqft: say(w.sqft, { n: fmt(sqft) }),
+      sqft: say(w.sqft, { n: fmt(sqft, opts.locale) }),
       stories: say(stories === 1 ? w.storyOne : w.storyMany, { n: stories }),
     });
     // A package (with a base) shows its own price, never a minimum line.
@@ -253,7 +264,7 @@ export function quoteJob(
       });
       minutes += qty * 60;
     } else {
-      size = count(w, qty, m.unit, m.units);
+      size = count(w, qty, m.unit, m.units, opts.locale);
       lines.push({
         label: say(w.countLine, { name: offer.name, size }),
         amount: money(m.first + m.each * (qty - 1)),
@@ -278,7 +289,7 @@ export function quoteJob(
       lines.push({
         label: say(w.extraCount, {
           label: extra.label,
-          count: count(w, n, extra.per.unit, extra.per.units),
+          count: count(w, n, extra.per.unit, extra.per.units, opts.locale),
         }),
         amount: money(extra.price * n),
       });

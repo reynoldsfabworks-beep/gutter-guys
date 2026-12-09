@@ -154,8 +154,13 @@ for (const file of files) {
     failures.push(`${name}: <html lang="${lang}"> missing`);
   if (!/<title>[^<]{10,}<\/title>/.test(html))
     failures.push(`${name}: <title> missing or too short`);
-  // Chinese says in 25 characters what takes 50 letters in English.
-  const minDescription = lang.startsWith("zh") ? 25 : 50;
+  // Chinese says in 25 characters what takes 50 letters in English, and
+  // Korean in about 30.
+  const minDescription = lang.startsWith("zh")
+    ? 25
+    : lang.startsWith("ko")
+      ? 30
+      : 50;
   if (
     !new RegExp(
       `<meta name="description" content="[^"]{${minDescription},}"`,

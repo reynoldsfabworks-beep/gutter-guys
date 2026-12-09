@@ -926,10 +926,11 @@ Added December 5, 2026.
 
 Added Dec 8, 2026: Spanish first, then Chinese (Traditional), Tagalog and
 Vietnamese the same day, then Hindi, Punjabi and Arabic at Jacob's request
-that evening. See `docs/TRANSLATIONS.md`.
+that evening. French, Russian, Ukrainian and Korean followed on Dec 9, 2026,
+also at Jacob's request. See `docs/TRANSLATIONS.md`.
 
-- **All seven are translations nobody fluent has checked.** They are in
-  Google anyway, at Jacob's request (Dec 8, 2026), and every translated
+- **All eleven are translations nobody fluent has checked.** They are in
+  Google anyway, at Jacob's request (Dec 8 and 9, 2026), and every translated
   page says that the English page counts if the two differ. Have someone
   fluent read them when you can. The booking terms, privacy policy
   and other legal pages are only in English, and the translated pages link
@@ -945,7 +946,12 @@ that evening. See `docs/TRANSLATIONS.md`.
   languages (`/es/reservar`, `/zh/book`, `/tl/book`, `/vi/book`). The
   same day it was also translated into Hindi, Punjabi and Arabic
   (`/hi/book`, `/pa/book`, `/ar/book`), which section 1632 does not name;
-  the same setup applies. What the customer gets in their language:
+  the same setup applies. On Dec 9, 2026 it was translated into French,
+  Russian and Ukrainian (not named in 1632) and **Korean, which section
+  1632 does name**, at `/fr/book`, `/ru/book`, `/uk/book` and `/ko/book`.
+  Jacob's Dec 8 OK from the lawyer was about the first four languages; the
+  lawyer has not yet heard about these. What the customer gets in their
+  language:
   - the booking terms, translated point by point beside the form (the
     same seven points as the "What if I book online?" section of the
     English terms), with a link to the full English terms;
@@ -960,7 +966,13 @@ that evening. See `docs/TRANSLATIONS.md`.
   that a translated summary of the booking terms beside the form, plus
   the full terms in English, is enough, or whether they want the whole
   terms page translated too, and that the same is fine for the Hindi,
-  Punjabi and Arabic booking forms added after their OK.
+  Punjabi, Arabic, French, Russian, Ukrainian and Korean booking forms
+  added after their OK. Korean matters most, since section 1632 names it.
+- **The senior, military and first responder discount** (Dec 9, 2026) is
+  described in every language on the prices page and offered as a box on
+  the quote and booking forms. Each says it is one discount per job, that
+  it does not combine with others, and that you may ask for ID at the
+  visit, the same as the English page.
 - **The translated quote forms** (`/es/cotizacion`, `/zh/quote` and the
   rest) only ask for a price; they book nothing and
   agree to no terms beyond being contacted. Each consent box says, in that
@@ -1006,7 +1018,7 @@ that evening. See `docs/TRANSLATIONS.md`.
 - [ ] Never put door hangers in mailboxes, and skip "No soliciting" homes (section 18)
 - [ ] Before the first storefront job, ask your insurance agent about business properties and certificates of insurance (section 18)
 - [ ] Ask a lawyer before ever charging a card automatically for a plan (section 18)
-- [ ] Tell the lawyer the booking terms summary is now also in Hindi, Punjabi and Arabic, and confirm the summary plus the English terms is enough (section 20)
+- [ ] Tell the lawyer the booking terms summary is now also in Hindi, Punjabi, Arabic, French, Russian, Ukrainian and Korean (Korean is a Civil Code 1632 language), and confirm the summary plus the English terms is enough (section 20)
 - [ ] Ask your insurance agent whether holiday light hanging is covered, and never hardwire (section 19)
 - [ ] Ask a lawyer to check the gift certificate rules (section 19)
 - [ ] Refund prepaid visits not done when a plan stops (section 19)

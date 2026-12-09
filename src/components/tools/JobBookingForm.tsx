@@ -157,8 +157,8 @@ const quoteMessages = (
   size: [
     "size",
     fill(w.errors.size, {
-      min: MIN_SQFT.toLocaleString("en-US"),
-      max: MAX_SQFT.toLocaleString("en-US"),
+      min: MIN_SQFT.toLocaleString(w.locale),
+      max: MAX_SQFT.toLocaleString(w.locale),
     }),
   ],
   option: ["option", w.errors.option],
@@ -280,7 +280,9 @@ export function JobBookingForm({
   const list = offerList ?? offers;
   const getOffer = (id: string) => list.find((o) => o.id === id);
   // English prices with the English words; other languages with theirs.
-  const quoteOpts = offerList ? { offers: offerList, words: w.quote } : {};
+  const quoteOpts = offerList
+    ? { offers: offerList, words: w.quote, locale: w.locale }
+    : {};
   const seasonOpts = offerList
     ? { locale: w.locale, words: w.quote }
     : undefined;

@@ -44,6 +44,9 @@ const inEnglish: Record<Lang, RegExp> = {
   pa: /ਅੰਗਰੇਜ/,
   ar: /الإنجليزي/,
   fr: /anglais/,
+  ru: /английск/,
+  uk: /англійськ/,
+  ko: /영어/,
 };
 
 /** Every string in a translation, by its key path ("pricing.range"). */
@@ -116,7 +119,9 @@ describe.each(langs.map((l) => [languages[l].englishName, l] as const))(
     });
 
     it("keep service page search text to a sensible length", () => {
-      const [min, max] = lang === "zh" ? [25, 80] : [50, 160];
+      // Chinese and Korean say more in fewer characters.
+      const [min, max] =
+        lang === "zh" ? [25, 80] : lang === "ko" ? [30, 110] : [50, 160];
       for (const s of enabledServices.filter((s) => serviceContent[s.slug])) {
         const words = t.services[s.slug];
         const text = fill(t.serviceDetail.description, {
@@ -230,7 +235,9 @@ describe.each(langs.map((l) => [languages[l].englishName, l] as const))(
     });
 
     it("keep search result text to a sensible length", () => {
-      const [min, max] = lang === "zh" ? [25, 80] : [50, 160];
+      // Chinese and Korean say more in fewer characters.
+      const [min, max] =
+        lang === "zh" ? [25, 80] : lang === "ko" ? [30, 110] : [50, 160];
       for (const [page, p] of Object.entries(t.pages)) {
         expect(p.description.length, `${lang} ${page}`).toBeGreaterThanOrEqual(
           min,
@@ -379,7 +386,9 @@ describe("the quote endpoint without JavaScript", () => {
       const html = await res.text();
       expect(html).toContain(`lang="${languages[lang].htmlLang}"`);
       expect(html).toContain(
-        translations[lang].quoteForm.messages.name.replace(/&/g, "&amp;"),
+        translations[lang].quoteForm.messages.name
+          .replace(/&/g, "&amp;")
+          .replace(/'/g, "&#39;"),
       );
       expect(html).toContain(`href="${pathFor(lang, "quote")}"`);
     },

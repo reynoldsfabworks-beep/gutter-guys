@@ -1,10 +1,11 @@
 /**
  * Languages the site has its own pages in, besides English: the four most
  * spoken in the Bay Area after English (Spanish, Chinese, Tagalog,
- * Vietnamese), then Hindi, Punjabi and Arabic, added Dec 8, 2026 at Jacob's
- * request. Each has a home, services, prices and contact page and the photo
- * quote form, under its own folder (/es, /zh, /tl, /vi, /hi, /pa, /ar).
- * Arabic pages run right to left (`dir: "rtl"`).
+ * Vietnamese), then Hindi, Punjabi and Arabic, added Dec 8, 2026, and
+ * French, Russian, Ukrainian and Korean, added Dec 9, 2026, all at Jacob's
+ * request. Each has its own pages and the photo quote and booking forms,
+ * under its own folder (/es, /zh, /tl, /vi, /hi, /pa, /ar, /fr, /ru, /uk,
+ * /ko). Arabic pages run right to left (`dir: "rtl"`).
  *
  * Every other language reads the English pages with the translate button
  * built into phones and browsers. The business name, phone number, email and
@@ -25,7 +26,9 @@
  * the first four of these languages, so this waited for the lawyer: on Dec
  * 8, 2026 Jacob said the lawyer said it is OK (docs/LEGAL_REVIEW.md, section
  * 20). Hindi, Punjabi and Arabic got the same translated booking terms the
- * same day; the lawyer should hear about those too. When false, the "see prices and book" buttons open the English form
+ * same day, and French, Russian, Ukrainian and Korean on Dec 9; the lawyer
+ * should hear about those too, Korean above all, since Civil Code 1632 names
+ * it as well. When false, the "see prices and book" buttons open the English form
  * and say "(in English)" in the page's language.
  */
 export type Language = {
@@ -139,11 +142,49 @@ export const languages = {
     quoteForm: true,
     bookingForm: true,
   },
+  ru: {
+    name: "Русский",
+    englishName: "Russian",
+    htmlLang: "ru",
+    ogLocale: "ru_RU",
+    // Added Dec 9, 2026 at Jacob's request and listed in Google the same
+    // day. Not yet read by a Russian speaker.
+    listed: true,
+    quoteForm: true,
+    bookingForm: true,
+  },
+  uk: {
+    name: "Українська",
+    englishName: "Ukrainian",
+    htmlLang: "uk",
+    ogLocale: "uk_UA",
+    // Added Dec 9, 2026 at Jacob's request and listed in Google the same
+    // day. Not yet read by a Ukrainian speaker.
+    listed: true,
+    quoteForm: true,
+    bookingForm: true,
+  },
+  ko: {
+    name: "한국어",
+    englishName: "Korean",
+    htmlLang: "ko",
+    ogLocale: "ko_KR",
+    // Added Dec 9, 2026 at Jacob's request and listed in Google the same
+    // day. Not yet read by a Korean speaker. Korean is one of the five
+    // languages California's Civil Code 1632 names (docs/LEGAL_REVIEW.md,
+    // section 20).
+    listed: true,
+    quoteForm: true,
+    bookingForm: true,
+  },
 } satisfies Record<string, Language>;
 
 export type Lang = keyof typeof languages;
 
-/** In menu order: by how many people speak it in the Bay Area. */
+/**
+ * In menu order: the first four by how many people speak them in the Bay
+ * Area, then the rest in the order Jacob asked for them.
+ */
 export const langs = Object.keys(languages) as Lang[];
 
 export const isLang = (s: string): s is Lang => s in languages;

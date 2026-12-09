@@ -448,10 +448,10 @@ export const business: Business = {
   // handyman ads.
   notLicensedDisclosure: false,
 
-  // The facts above in the other languages (Dec 8, 2026), for the pages in
-  // /es, /zh, /tl, /vi, /hi, /pa and /ar. Same promise, same numbers; drafts until someone
-  // fluent reads them (see docs/TRANSLATIONS.md). Change these with the
-  // English lines.
+  // The facts above in the other languages (Dec 8-9, 2026), for the pages in
+  // /es, /zh, /tl, /vi, /hi, /pa, /ar, /fr, /ru, /uk and /ko. Same promise,
+  // same numbers; drafts until someone fluent reads them (see
+  // docs/TRANSLATIONS.md). Change these with the English lines.
   local: {
     es: {
       travelRadius: "a unas 2½ horas en auto de Newark",
@@ -557,6 +557,45 @@ export const business: Business = {
         short: "Quelque chose d'oublié ? Nous revenons",
         detail:
           "Si nous avons oublié quelque chose, prévenez-nous dans les 30 jours suivant le nettoyage et nous revenons le nettoyer sans frais supplémentaires.",
+      },
+    },
+    ru: {
+      travelRadius: "в пределах примерно 2½ часов езды от Newark",
+      insurance: {
+        short: "Страхование гражданской ответственности, $1 млн на случай",
+        detail:
+          "У нас есть страхование гражданской ответственности: $1,000,000 на один случай и $2,000,000 в сумме за год. Если хотите, попросите у нас копию страхового сертификата.",
+      },
+      guarantee: {
+        short: "Что-то пропустили? Вернёмся",
+        detail:
+          "Если мы что-то пропустили, сообщите нам в течение 30 дней после чистки, и мы вернёмся и дочистим без доплаты.",
+      },
+    },
+    uk: {
+      travelRadius: "у межах приблизно 2½ годин їзди від Newark",
+      insurance: {
+        short: "Страхування цивільної відповідальності, $1 млн на випадок",
+        detail:
+          "Ми маємо страхування цивільної відповідальності: $1,000,000 на один випадок і $2,000,000 загалом за рік. Якщо бажаєте, попросіть у нас копію страхового сертифіката.",
+      },
+      guarantee: {
+        short: "Щось пропустили? Повернемося",
+        detail:
+          "Якщо ми щось пропустили, повідомте нас протягом 30 днів після чищення, і ми повернемося й дочистимо без доплати.",
+      },
+    },
+    ko: {
+      travelRadius: "Newark에서 차로 약 2½시간 이내의",
+      insurance: {
+        short: "사고당 $1M 배상책임보험",
+        detail:
+          "배상책임보험에 가입되어 있습니다. 사고당 $1,000,000, 연간 총 $2,000,000까지 보장됩니다. 원하시면 보험 증명서 사본을 요청하세요.",
+      },
+      guarantee: {
+        short: "빠뜨린 곳이 있나요? 다시 갑니다",
+        detail:
+          "빠뜨린 곳이 있으면 청소 후 30일 안에 알려 주세요. 추가 비용 없이 다시 가서 청소해 드립니다.",
       },
     },
   },

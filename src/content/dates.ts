@@ -22,6 +22,6 @@ export const contentDates = {
   plans: "2026-12-05",
   giftCertificates: "2026-12-05",
   membership: "2026-12-05",
-  /** The pages in /es, /zh, /tl, /vi, /hi, /pa, /ar and /fr. */
+  /** The pages in /es, /zh, /tl, /vi, /hi, /pa, /ar, /fr, /ru, /uk and /ko. */
   translations: "2026-12-09",
 } as const;
