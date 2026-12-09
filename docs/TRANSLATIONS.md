@@ -45,11 +45,28 @@ are in Spanish; the others use the English page names:
 | Photo quote form | `/es/cotizacion` | `/zh/quote` | `/quote` |
 | Thank-you page | `/es/cotizacion/enviada` | `/zh/quote/sent` | `/quote/sent` |
 | Booking form | `/es/reservar` | `/zh/book` | `/book` |
+| About | `/es/nosotros` | `/zh/about` | `/about` |
+| Questions | `/es/preguntas` | `/zh/faq` | `/faq` |
+| Service areas | `/es/zonas` | `/zh/service-areas` | `/service-areas` |
 
 Each service page says what the service is, what it includes and leaves
 out, and its price, and links to the longer English page for the steps and
 the questions and answers. The address keeps the English service name
 (`gutter-cleaning`) in every language, so each page maps to the others.
+
+The About, Questions and Service areas pages were added on December 9,
+2026. The About page tells your story and your promises from
+`config/business.ts` in each language; change the English and the
+translations together (the tests check that the numbers match). The
+Questions page answers the questions that hold no prices or hours (how
+often to clean, when to book, gutter guards and so on) and points to the
+price page for the rest. The Service areas page lists every county and
+city and links to the English county and city pages.
+
+Still English only, marked "(in English)" where a translated page links to
+them: the privacy policy, terms, cookie policy and accessibility page
+(legal wording a lawyer should read before it is translated), the county
+and city pages, the guides, and the longer English service pages.
 
 The Chinese pages use **Traditional** characters (中文), which most Bay Area
 Chinese families read: Cantonese and Taiwanese speakers, and San

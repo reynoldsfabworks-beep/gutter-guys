@@ -55,9 +55,6 @@ export const footer: Translation["footer"] = {
   pages: "हिन्दी पेज",
   english: "अंग्रेज़ी पेज",
   englishLinks: [
-    { href: "/about", label: "हमारे बारे में" },
-    { href: "/faq", label: "अक्सर पूछे जाने वाले सवाल" },
-    { href: "/service-areas", label: "हम किन शहरों में काम करते हैं" },
     { href: "/privacy", label: "गोपनीयता नीति" },
     { href: "/terms", label: "शर्तें" },
     { href: "/cookies", label: "कुकी नीति" },

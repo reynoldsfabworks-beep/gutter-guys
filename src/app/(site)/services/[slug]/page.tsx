@@ -183,7 +183,7 @@ export default async function ServicePage({
           heading="What does a cleaned gutter look like?"
           tone="off-white"
         >
-          <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_1fr]">
             {beforeAfter || showPlaceholders ? (
               <BeforeAfterSlider pair={beforeAfter} />
             ) : null}

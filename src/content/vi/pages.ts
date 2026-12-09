@@ -1,5 +1,6 @@
 import { business } from "@config/business";
 import type { Translation } from "@/content/i18n";
+import { infoPageCopy } from "./infoPages";
 
 /**
  * Text for the Vietnamese pages, in /vi. Prices, the phone number and the
@@ -10,6 +11,7 @@ import type { Translation } from "@/content/i18n";
  * docs/TRANSLATIONS.md.
  */
 export const pages: Translation["pages"] = {
+  ...infoPageCopy,
   home: {
     title: `${business.name}: vệ sinh máng xối ở Vùng Vịnh`,
     description:

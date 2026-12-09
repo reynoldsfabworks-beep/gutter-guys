@@ -1,5 +1,6 @@
 import { business } from "@config/business";
 import type { Translation } from "@/content/i18n";
+import { infoPageCopy } from "./infoPages";
 
 /**
  * Text for the Chinese pages, in /zh. Prices, the phone number and the email
@@ -10,6 +11,7 @@ import type { Translation } from "@/content/i18n";
  * Chinese speaker; see docs/TRANSLATIONS.md.
  */
 export const pages: Translation["pages"] = {
+  ...infoPageCopy,
   home: {
     title: `${business.name}：灣區簷槽清潔`,
     description:

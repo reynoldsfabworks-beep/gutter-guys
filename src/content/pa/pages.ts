@@ -1,5 +1,6 @@
 import { business } from "@config/business";
 import type { Translation } from "@/content/i18n";
+import { infoPageCopy } from "./infoPages";
 
 /**
  * Text for the Punjabi pages, in /pa. Prices, the phone number and the email
@@ -10,6 +11,7 @@ import type { Translation } from "@/content/i18n";
  * docs/TRANSLATIONS.md.
  */
 export const pages: Translation["pages"] = {
+  ...infoPageCopy,
   home: {
     title: `${business.name}: ਬੇ ਏਰੀਆ ਵਿੱਚ ਗਟਰਾਂ ਦੀ ਸਫ਼ਾਈ`,
     description:

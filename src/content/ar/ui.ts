@@ -55,9 +55,6 @@ export const footer: Translation["footer"] = {
   pages: "الصفحات العربية",
   english: "الصفحات الإنجليزية",
   englishLinks: [
-    { href: "/about", label: "من نحن" },
-    { href: "/faq", label: "الأسئلة الشائعة" },
-    { href: "/service-areas", label: "المدن التي نعمل فيها" },
     { href: "/privacy", label: "سياسة الخصوصية" },
     { href: "/terms", label: "الشروط" },
     { href: "/cookies", label: "سياسة ملفات تعريف الارتباط" },

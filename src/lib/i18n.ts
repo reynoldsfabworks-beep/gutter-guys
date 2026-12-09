@@ -11,6 +11,9 @@ export const englishPages: Record<PageKey, string> = {
   quoteSent: "/quote/sent",
   book: "/book",
   bookManage: "/quote/manage",
+  about: "/about",
+  faq: "/faq",
+  areas: "/service-areas",
 };
 
 /** English page names in the address, under the language's folder. */
@@ -23,6 +26,9 @@ const under = (prefix: string): Record<PageKey, string> => ({
   quoteSent: `${prefix}/quote/sent`,
   book: `${prefix}/book`,
   bookManage: `${prefix}/book/manage`,
+  about: `${prefix}/about`,
+  faq: `${prefix}/faq`,
+  areas: `${prefix}/service-areas`,
 });
 
 /**
@@ -40,6 +46,9 @@ export const localPages: Record<Lang, Record<PageKey, string>> = {
     quoteSent: "/es/cotizacion/enviada",
     book: "/es/reservar",
     bookManage: "/es/reservar/administrar",
+    about: "/es/nosotros",
+    faq: "/es/preguntas",
+    areas: "/es/zonas",
   },
   zh: under("/zh"),
   tl: under("/tl"),
@@ -82,6 +91,9 @@ export const linkablePages = (lang: Lang): PageKey[] => [
   "services",
   "pricing",
   "contact",
+  "about",
+  "faq",
+  "areas",
   ...(languages[lang].quoteForm ? (["quote"] as const) : []),
   ...(languages[lang].bookingForm ? (["book"] as const) : []),
 ];

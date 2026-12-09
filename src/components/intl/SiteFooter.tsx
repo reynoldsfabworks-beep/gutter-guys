@@ -55,6 +55,10 @@ export async function SiteFooter({ t }: { t: Translation }) {
   const localLinks = [
     { href: pathFor(t.lang, "home"), label: t.ui.breadcrumbHome },
     ...navFor(t),
+    ...(["about", "faq", "areas"] as const).map((page) => ({
+      href: pathFor(t.lang, page),
+      label: t.pages[page].title,
+    })),
   ];
 
   return (

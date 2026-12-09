@@ -60,9 +60,6 @@ export const footer: Translation["footer"] = {
   pages: "Mga pahina sa Tagalog",
   english: "Mga pahina sa English",
   englishLinks: [
-    { href: "/about", label: "Tungkol sa amin" },
-    { href: "/faq", label: "Mga madalas itanong" },
-    { href: "/service-areas", label: "Mga lungsod na pinagtatrabahuhan namin" },
     { href: "/privacy", label: "Patakaran sa privacy" },
     { href: "/terms", label: "Mga tuntunin" },
     { href: "/cookies", label: "Patakaran sa cookies" },

@@ -7,6 +7,7 @@ import { CallLink } from "@/components/ui/CallLink";
 import { Keep } from "@/components/ui/Keep";
 import { PhoneIcon } from "@/components/ui/icons";
 import type { Translation } from "@/content/i18n";
+import { comma } from "@/components/intl/meta";
 import { ctaIntl } from "@/lib/ctaIntl";
 import { isAlwaysOpen } from "@/lib/hours";
 import { pathFor } from "@/lib/i18n";
@@ -24,7 +25,7 @@ export function SiteHeader({ t }: { t: Translation }) {
           tone="dark"
           href={pathFor(t.lang, "home")}
           label={t.ui.homeLabel}
-          comma={t.lang === "zh" ? "，" : t.lang === "ar" ? "، " : ", "}
+          comma={comma(t)}
           taglineText={t.ui.tagline}
         />
 

@@ -1,6 +1,7 @@
 import type { Translation } from "@/content/i18n";
 import { bookingForm, bookPage } from "./bookingForm";
 import { bookingOffers } from "./bookingOffers";
+import { about, areas, faq } from "./infoPages";
 import { offers } from "./offers";
 import {
   contact,
@@ -43,4 +44,7 @@ export const tl: Translation = {
   contact,
   quotePage,
   quoteSent,
+  about,
+  faq,
+  areas,
 };

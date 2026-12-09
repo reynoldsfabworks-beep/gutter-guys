@@ -5,7 +5,8 @@ import { business } from "@config/business";
 import { langs, languages, type Lang } from "@config/languages";
 import { offers } from "@config/offers";
 import { enabledServices, handyman } from "@config/services";
-import { fill, type Translation } from "@/content/i18n";
+import { getFaqs } from "@/content/faq";
+import { fill, translatedFaqIds, type Translation } from "@/content/i18n";
 import { serviceContent } from "@/content/services";
 import { translations } from "@/content/translations";
 import { formatQuoteEmail } from "@/lib/email";
@@ -145,6 +146,36 @@ describe.each(langs.map((l) => [languages[l].englishName, l] as const))(
         expect(numbers(there ?? "")).toEqual(numbers(en));
       }
       if (business.insurance) expect(local.insurance?.short).toMatch(/\$1/);
+    });
+
+    it("tell Jacob's story and promises with the English numbers", () => {
+      const story = business.aboutStory ?? [];
+      expect(t.about.story).toHaveLength(story.length);
+      story.forEach((en, i) =>
+        expect(numbers(t.about.story[i] ?? ""), `${lang} story ${i}`).toEqual(
+          numbers(en),
+        ),
+      );
+      const promises = business.commitments ?? [];
+      expect(t.about.commitments).toHaveLength(promises.length);
+      promises.forEach((en, i) => {
+        const there = t.about.commitments[i];
+        expect(
+          numbers(`${there?.title} ${there?.body}`),
+          `${lang} promise ${i}`,
+        ).toEqual(numbers(`${en.title} ${en.body}`));
+      });
+    });
+
+    it("answer the FAQ with no number the English answer lacks", () => {
+      const english = new Map(getFaqs().map((f) => [f.id, f]));
+      for (const id of translatedFaqIds) {
+        const allowed = new Set(
+          numbers(english.get(id)?.answer.join(" ") ?? ""),
+        );
+        for (const n of numbers(t.faq.items[id].answer))
+          expect(allowed.has(n), `${lang} ${id}: ${n}`).toBe(true);
+      }
     });
 
     it("fill in the same {braces} as the Spanish words", () => {

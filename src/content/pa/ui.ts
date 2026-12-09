@@ -55,9 +55,6 @@ export const footer: Translation["footer"] = {
   pages: "ਪੰਜਾਬੀ ਪੇਜ",
   english: "ਅੰਗਰੇਜ਼ੀ ਪੇਜ",
   englishLinks: [
-    { href: "/about", label: "ਸਾਡੇ ਬਾਰੇ" },
-    { href: "/faq", label: "ਆਮ ਸਵਾਲ" },
-    { href: "/service-areas", label: "ਅਸੀਂ ਕਿਹੜੇ ਸ਼ਹਿਰਾਂ ਵਿੱਚ ਕੰਮ ਕਰਦੇ ਹਾਂ" },
     { href: "/privacy", label: "ਪਰਦੇਦਾਰੀ ਨੀਤੀ" },
     { href: "/terms", label: "ਸ਼ਰਤਾਂ" },
     { href: "/cookies", label: "ਕੂਕੀ ਨੀਤੀ" },

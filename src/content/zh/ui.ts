@@ -53,9 +53,6 @@ export const footer: Translation["footer"] = {
   pages: "中文網頁",
   english: "英文網頁",
   englishLinks: [
-    { href: "/about", label: "關於我們" },
-    { href: "/faq", label: "常見問題" },
-    { href: "/service-areas", label: "服務城市" },
     { href: "/privacy", label: "隱私政策" },
     { href: "/terms", label: "使用條款" },
     { href: "/cookies", label: "Cookie 政策" },

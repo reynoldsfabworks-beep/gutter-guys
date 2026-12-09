@@ -27,3 +27,11 @@ export const joinSentences = (t: Translation, parts: string[]): string =>
 
 /** The full stop the language uses. */
 export const stop = (t: Translation): string => (t.lang === "zh" ? "。" : ".");
+
+/** The comma after a name: "，" in Chinese, "،" in Arabic. */
+export const comma = (t: Translation): string =>
+  t.lang === "zh" ? "，" : t.lang === "ar" ? "، " : ", ";
+
+/** Between the names in a list: "、" in Chinese, "،" in Arabic. */
+export const listSeparator = (t: Translation): string =>
+  t.lang === "zh" ? "、" : t.lang === "ar" ? "، " : ", ";

@@ -138,11 +138,10 @@ export function HomePage({ t }: { t: Translation }) {
         </p>
         <p className="mt-4 text-lg">
           <Link
-            href="/service-areas"
-            hrefLang="en"
+            href={pathFor(t.lang, "areas")}
             className="font-semibold underline"
           >
-            {t.home.allCities} {t.ui.inEnglish}
+            {t.home.allCities}
           </Link>
         </p>
       </Section>

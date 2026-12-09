@@ -55,9 +55,6 @@ export const footer: Translation["footer"] = {
   pages: "Các trang tiếng Việt",
   english: "Các trang tiếng Anh",
   englishLinks: [
-    { href: "/about", label: "Về chúng tôi" },
-    { href: "/faq", label: "Câu hỏi thường gặp" },
-    { href: "/service-areas", label: "Các thành phố chúng tôi phục vụ" },
     { href: "/privacy", label: "Chính sách quyền riêng tư" },
     { href: "/terms", label: "Điều khoản" },
     { href: "/cookies", label: "Chính sách cookie" },

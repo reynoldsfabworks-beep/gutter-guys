@@ -23,7 +23,36 @@ export type PageKey =
   | "quote"
   | "quoteSent"
   | "book"
-  | "bookManage";
+  | "bookManage"
+  | "about"
+  | "faq"
+  | "areas";
+
+/**
+ * The questions from src/content/faq.ts that each language's FAQ page
+ * answers, in this order. None of these answers holds a price, an hour or
+ * another fact from config, so a translation cannot fall behind a change
+ * there; prices, trip fees, plans and booking are on the price page. A
+ * question shows only while the English FAQ shows it (its service is on).
+ */
+export const translatedFaqIds = [
+  "how-often",
+  "best-time",
+  "signs",
+  "if-not-cleaned",
+  "diy",
+  "be-home",
+  "gutter-guards",
+  "downspout-flushing",
+  "window-how-often",
+  "dryer-vent-signs",
+  "soft-washing-plants",
+  "solar-how-often",
+  "driveway-how-often",
+  "yard-waste",
+] as const;
+
+export type TranslatedFaqId = (typeof translatedFaqIds)[number];
 
 export type PageCopy = {
   /** For the browser tab and search results. */
@@ -339,6 +368,53 @@ export type Translation = {
   };
 
   quoteSent: { servicesLink: string };
+
+  /** The About page. */
+  about: {
+    /** {name}. */
+    storyHeading: string;
+    /** business.aboutStory in this language, paragraph for paragraph. */
+    story: string[];
+    /** business.founder.title in this language. */
+    founderTitle: string;
+    valuesHeading: string;
+    /** business.commitments in this language, in the same order. */
+    commitments: { title: string; body: string }[];
+    /** {name}. */
+    nameHeading: string;
+    /**
+     * {name}, {city}, {state} and {phone}: which company this is, since
+     * other companies use similar names.
+     */
+    nameBody: string;
+    /** {legal}: the LLC name. */
+    legalName: string;
+  };
+
+  /** The FAQ page. */
+  faq: {
+    items: Record<TranslatedFaqId, { question: string; answer: string }>;
+    /** Where prices, trip fees, plans and booking are answered. */
+    moreHeading: string;
+    moreBody: string;
+    pricesLink: string;
+    /** The longer English FAQ, with prices and hours. */
+    englishLink: string;
+  };
+
+  /** The service areas page. */
+  areas: {
+    findHeading: string;
+    /** Says the county and city pages are in English. */
+    findIntro: string;
+    core: string;
+    nearby: string;
+    notListedHeading: string;
+    notListed: string;
+    /** {radius} and {cities}: the travel area and the farther cities named. */
+    radius: string;
+    notSure: string;
+  };
 };
 
 /** Fills {braces} in a sentence with plain text. */
