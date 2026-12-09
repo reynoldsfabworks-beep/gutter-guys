@@ -13,6 +13,7 @@ import {
   prepayYear,
   referral,
   secondPlan,
+  seniorMilitaryDiscount,
 } from "@config/offers";
 import { CASH_BACK_UNDER } from "@/lib/giftRules";
 import { membershipRules, membershipShown } from "@/lib/membership";
@@ -72,6 +73,13 @@ export const privacyPolicy: LegalDoc = {
         p(
           "When you book a job online, we also make you a referral link. We keep your name and phone number with it, and how many friends booked with it, so we can give you and them the referral discounts.",
         ),
+        ...(seniorMilitaryDiscount
+          ? [
+              p(
+                "If you tick the senior, military or first responder box, we keep that you said you qualify, with your request or booking, so we can take the discount off. If we ask to see an ID at the visit, we only look at it. We do not copy or keep it.",
+              ),
+            ]
+          : []),
         p(
           "If you save a price on the booking page without booking, we get your name, your phone number or email, your ZIP code, the price you saw and that you agreed to be contacted about it. We keep it like a quote request.",
         ),
@@ -291,6 +299,24 @@ export const termsOfUse: LegalDoc = {
                 `For each friend who books, you get ${referral.referrerPercent}% off your next job, one job per friend. It comes off when you book online with the same phone number, or tell us when you book by phone.`,
                 "Referral discounts are not paid out as cash. If your friend cancels, the discount it earned you is removed.",
                 "We never give discounts or anything else in return for reviews.",
+              ),
+            ],
+          },
+        ]
+      : []),
+    ...(seniorMilitaryDiscount
+      ? [
+          {
+            id: "senior-military",
+            heading:
+              "How does the senior, military and first responder discount work?",
+            blocks: [
+              ul(
+                `Seniors ${seniorMilitaryDiscount.seniorAge} and older, active duty military (including the Guard and Reserve), veterans, and first responders (police officers, firefighters, EMTs and paramedics) get ${seniorMilitaryDiscount.percent}% off a one-time job.`,
+                "Tick the box when you ask for a quote or book online, or tell us when you call. It does not apply to repeat plans or memberships, which already have their own lower prices.",
+                "It is one discount per job. It is not combined with promotions, the neighbor deal, referral discounts or referral credits. You get whichever saves you more.",
+                "We may ask to see an ID at the visit, such as an ID showing your age, a military or veteran ID, or a work ID. If you do not qualify, the regular price applies.",
+                "It is not paid out as cash.",
               ),
             ],
           },

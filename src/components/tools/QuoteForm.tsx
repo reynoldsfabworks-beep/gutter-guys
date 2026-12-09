@@ -13,6 +13,7 @@ import {
 } from "@/lib/quoteSchema";
 import { Keep } from "@/components/ui/Keep";
 import { quoteFormEn, type QuoteFormWords } from "@/content/quoteForm";
+import { seniorMilitaryDiscount } from "@config/offers";
 
 type Errors = Partial<
   Record<
@@ -461,6 +462,31 @@ export function QuoteForm({
           />
         </div>
       </div>
+
+      {!kind && seniorMilitaryDiscount && w.discount ? (
+        <div>
+          <div className="flex items-start gap-3">
+            <input
+              id={fieldId("discount")}
+              name="discount"
+              type="checkbox"
+              value="yes"
+              aria-describedby={`${fieldId("discount")}-hint`}
+              className="mt-1 size-6 shrink-0 accent-navy"
+            />
+            <label htmlFor={fieldId("discount")} className="font-semibold">
+              {w.discount}{" "}
+              <span className="font-normal text-steel">{w.optional}</span>
+            </label>
+          </div>
+          <p
+            id={`${fieldId("discount")}-hint`}
+            className="mt-1 ps-9 text-sm text-steel"
+          >
+            {w.discountHint}
+          </p>
+        </div>
+      ) : null}
 
       <div>
         <div className="flex items-start gap-3">

@@ -695,6 +695,8 @@ export type OwnerVisit = {
     /** Dollars off from a promotion, and its headline. */
     promoOff?: number;
     promo?: string;
+    /** Dollars off for a senior, military or first responder. */
+    seniorOff?: number;
     /** The plan's first year, to collect at this visit. */
     prepaid?: { visits: number; total: number };
     /** A gift certificate the customer gave when booking. */
@@ -886,6 +888,7 @@ function ownerVisit(
             ...(v.job.promoOff
               ? { promoOff: v.job.promoOff, promo: v.job.promo ?? "" }
               : {}),
+            ...(v.job.seniorOff ? { seniorOff: v.job.seniorOff } : {}),
             ...(v.job.prepaid
               ? {
                   prepaid: {

@@ -903,6 +903,24 @@ Added December 5, 2026.
     any promotion that mentions reviews (section 7).
   - Don't use another company's name or logo, and don't promise results
     you can't guarantee.
+- **Senior, military and first responder discount** (added Dec 9, 2026).
+  15% off a one-time job for seniors 60 and older, active duty military
+  (including the Guard and Reserve), veterans, and first responders
+  (police officers, firefighters, EMTs and paramedics). The customer ticks
+  a box; the booking terms (section "How does the senior, military and
+  first responder discount work?") say it is one discount per job, not
+  for plans, that you may ask to see an ID, and that the regular price
+  applies if they do not qualify.
+  - Treat everyone who qualifies the same way. Discounts like these are
+    common, but California's Unruh Civil Rights Act limits charging people
+    differently based on who they are. **Ask the lawyer to confirm** this
+    one is fine as written.
+  - If you check an ID, just look at it. Don't copy, photograph or write
+    down the ID number; the privacy policy says you don't keep it.
+  - Don't ask anyone to prove military service with discharge papers
+    (DD-214): they hold private details. A military, veteran or VA ID, or a
+    veteran mark on a driver's license, is plenty, and you can also just
+    take their word for it.
 
 ## 20. Pages in other languages
 
@@ -993,11 +1011,12 @@ that evening. See `docs/TRANSLATIONS.md`.
 - [ ] Ask a lawyer to check the gift certificate rules (section 19)
 - [ ] Refund prepaid visits not done when a plan stops (section 19)
 - [ ] Have a lawyer read the membership rules once, and before ever charging cards automatically (section 19)
+- [ ] Ask the lawyer to confirm the senior, military and first responder discount, and only look at IDs, never copy them (section 19)
 - [ ] Never let dumpster-area wash water reach a storm drain; check city rules first (section 19)
 - [ ] Only real reviews on the site, each with the customer's OK, and never remove one for being negative (section 7)
 - [ ] Keep proof of your Encon Electronics training (section 14)
 - [ ] Call 811 at least two working days before digging a post hole or grinding a stump (section 14)
-- [ ] Have someone fluent read each language's pages (Spanish, Chinese, Tagalog, Vietnamese); they are already in Google (section 20)
+- [ ] Have someone fluent read each language's pages (Spanish, Chinese, Tagalog, Vietnamese, Hindi, Punjabi, Arabic); they are already in Google (section 20)
 - [x] Ask the lawyer about Civil Code 1632 before the booking form gets a translated version (section 20): Jacob said the lawyer said OK, Dec 8, 2026
 - [ ] Confirm with the lawyer that the translated booking terms beside the form, plus the full English terms, are enough (section 20)
 - [ ] Check the city's hauling rules before every junk removal quote (section 14)

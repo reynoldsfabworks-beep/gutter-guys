@@ -1,6 +1,7 @@
 import { MAX_PHOTO_BYTES, MAX_PHOTOS, NOT_SURE } from "@/lib/quoteSchema";
 import type { QuoteFormWords } from "@/content/quoteForm";
 import { services } from "./services";
+import { discountNumbers } from "@/lib/seniorMilitary";
 
 /**
  * The photo quote form in Hindi, on /hi/quote. Same keys as the English
@@ -72,4 +73,6 @@ export const quoteForm: QuoteFormWords = {
   sentHeading: "धन्यवाद, हमें आपका अनुरोध मिल गया",
   sentAfterName: "आपके दिए फ़ोन या ईमेल पर आपको अंग्रेज़ी में जवाब देंगे।",
   sentUrgent: "अगर जल्दी है, तो कॉल करें",
+  discount: `मैं वरिष्ठ नागरिक (${discountNumbers.age} वर्ष या उससे अधिक), सक्रिय सैन्य सेवा में या पूर्व सैनिक, या फ़र्स्ट रिस्पॉन्डर हूँ`,
+  discountHint: `एक बार के काम पर ${discountNumbers.percent}% की छूट। यह दूसरी छूटों के साथ नहीं जुड़ती: जिससे आपकी ज़्यादा बचत हो, वही मिलती है। काम पर आने के समय हम आपका पहचान पत्र देखने के लिए कह सकते हैं।`,
 };

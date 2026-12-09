@@ -1,5 +1,6 @@
 import type { BookingWords } from "@/content/bookingForm";
 import type { BookPageWords } from "@/content/i18n";
+import { quoteForm } from "./quoteForm";
 
 /**
  * The online booking form in Chinese, on /zh/book: the form, the price box,
@@ -148,6 +149,8 @@ export const bookingForm: BookingWords = {
     inAboutMonths: "{n} 個月",
     remindHint:
       "只會傳一則附預約連結的簡訊，不會有別的。為此我們只保留您的姓名、電話和這項工作。",
+    discount: quoteForm.discount,
+    discountHint: quoteForm.discountHint,
     consent:
       "我同意{terms}，也同意 {name} 就這項工作，用英語透過電話、簡訊或電郵和我聯絡。",
     consentTerms: "預約條款",
@@ -201,6 +204,7 @@ export const bookingForm: BookingWords = {
     neighbor: "鄰居優惠",
     friend: "朋友推薦",
     credit: "您的推薦回饋",
+    seniorMilitary: "長者、軍人及第一線救援人員折扣",
   },
   booked: {
     previewHeading: "預覽：這是客人看到的畫面",

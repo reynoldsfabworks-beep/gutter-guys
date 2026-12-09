@@ -167,3 +167,11 @@ export const areas: Translation["areas"] = {
   notSure:
     "Không chắc chúng tôi có đến được nhà quý khách? Hãy gọi, chúng tôi sẽ cho quý khách biết.",
 };
+
+/** The senior, military and first responder discount, on the prices page. */
+export const discount: Translation["discount"] = {
+  heading:
+    "Giảm {percent}% cho người cao niên, quân nhân và nhân viên ứng cứu khẩn cấp",
+  who: "Dành cho người cao niên từ {age} tuổi trở lên, quân nhân tại ngũ (kể cả Vệ binh Quốc gia và Lực lượng Trừ bị) và cựu chiến binh, cùng nhân viên ứng cứu khẩn cấp: cảnh sát, lính cứu hỏa, kỹ thuật viên cấp cứu (EMT) và nhân viên cấp cứu y tế (paramedic).",
+  how: "Hãy cho chúng tôi biết khi xin báo giá hoặc đặt lịch, chúng tôi sẽ giảm {percent}% cho công việc làm một lần. Mỗi công việc chỉ được một mức giảm: không cộng chung với giảm giá hay khuyến mãi khác, và quý vị được hưởng mức giảm nhiều hơn. Các gói làm định kỳ đã có giá thấp hơn riêng. Chúng tôi có thể xin xem giấy tờ tùy thân khi đến làm.",
+};

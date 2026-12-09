@@ -6,7 +6,13 @@ import { brandLine, pages } from "@/content/pages";
 import { serviceContent } from "@/content/services";
 import { allCities, cityPath, countyPath } from "./areas";
 import { formatHours } from "./hours";
-import { neighborDiscount, offers, referral, tripFees } from "@config/offers";
+import {
+  neighborDiscount,
+  offers,
+  referral,
+  seniorMilitaryDiscount,
+  tripFees,
+} from "@config/offers";
 import { dollars, fromPrice, priceLines } from "./jobPrice";
 import { zoneMiles } from "./zipZones";
 import { quoteVisitsOnline } from "./bookingStatus";
@@ -90,6 +96,11 @@ export function buildLlmsTxt(): string {
         ...(referral
           ? [
               `- Friend referral: ${referral.friendPercent}% off a friend's first job booked with a customer's link, and ${referral.referrerPercent}% off the customer's next job`,
+            ]
+          : []),
+        ...(seniorMilitaryDiscount
+          ? [
+              `- Senior, military and first responder discount: ${seniorMilitaryDiscount.percent}% off a one-time job for seniors ${seniorMilitaryDiscount.seniorAge}+, active duty military and veterans, police, firefighters, EMTs and paramedics; one discount per job`,
             ]
           : []),
         `- Full price list: ${absoluteUrl("/pricing")}`,

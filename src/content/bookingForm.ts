@@ -1,6 +1,7 @@
 import { bookingMessages, type BookingMessageKey } from "@/lib/bookingSchema";
 import { quoteWordsEn, type QuoteWords } from "@/lib/jobPrice";
 import type { QuoteMessageKey } from "@/lib/quoteSchema";
+import { quoteFormEn as quoteForm } from "@/content/quoteForm";
 
 /**
  * The words on the online booking form, its price box, the "you are booked"
@@ -150,6 +151,9 @@ export type BookingWords = {
     inAboutYears: string;
     inAboutMonths: string;
     remindHint: string;
+    /** The senior, military and first responder box (same words as the quote form). */
+    discount: string;
+    discountHint: string;
     /** {terms} {name} */
     consent: string;
     consentTerms: string;
@@ -211,6 +215,7 @@ export type BookingWords = {
     neighbor: string;
     friend: string;
     credit: string;
+    seniorMilitary: string;
   };
   booked: {
     previewHeading: string;
@@ -486,6 +491,8 @@ export const bookingEn: BookingWords = {
     inAboutMonths: "{n} months",
     remindHint:
       "One text with a link to book, nothing else. We keep only your name, phone number and the job for it.",
+    discount: quoteForm.discount,
+    discountHint: quoteForm.discountHint,
     consent:
       "I agree to the {terms} and that {name} may contact me by phone, text or email about this job.",
     consentTerms: "booking terms",
@@ -541,6 +548,7 @@ export const bookingEn: BookingWords = {
     neighbor: "Neighbor deal",
     friend: "Friend referral",
     credit: "Your referral credit",
+    seniorMilitary: "Senior, military or first responder discount",
   },
   booked: {
     previewHeading: "Preview: this is what customers see",

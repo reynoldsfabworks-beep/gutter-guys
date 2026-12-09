@@ -1,6 +1,7 @@
 import { MAX_PHOTO_BYTES, MAX_PHOTOS, NOT_SURE } from "@/lib/quoteSchema";
 import type { QuoteFormWords } from "@/content/quoteForm";
 import { services } from "./services";
+import { discountNumbers } from "@/lib/seniorMilitary";
 
 /**
  * The photo quote form in Arabic, on /ar/quote. Same keys as the English
@@ -70,4 +71,6 @@ export const quoteForm: QuoteFormWords = {
   sentAfterName:
     "سيرد عليك بالإنجليزية على الهاتف أو البريد الإلكتروني الذي أعطيتنا.",
   sentUrgent: "إذا كان الأمر عاجلًا، اتصل على",
+  discount: `أنا من كبار السن (${discountNumbers.age} عامًا أو أكثر)، أو عسكري في الخدمة الفعلية أو محارب قديم، أو من أفراد الاستجابة الأولى`,
+  discountHint: `خصم ${discountNumbers.percent}% على عمل لمرة واحدة. لا يُجمع مع خصومات أخرى: تحصل على الخصم الذي يوفّر لك أكثر. قد نطلب رؤية بطاقة هوية عند الزيارة.`,
 };

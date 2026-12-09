@@ -1,9 +1,15 @@
 import Link from "next/link";
 import { business } from "@config/business";
-import { homeZones, offers, tripFees } from "@config/offers";
+import {
+  homeZones,
+  offers,
+  seniorMilitaryDiscount,
+  tripFees,
+} from "@config/offers";
 import { enabledServices } from "@config/services";
 import { Actions } from "@/components/intl/Buttons";
 import { EnglishOnly } from "@/components/intl/EnglishOnly";
+import { DiscountSection } from "@/components/content/DiscountSection";
 import { CtaBand } from "@/components/layout/CtaBand";
 import { PageIntro } from "@/components/layout/PageIntro";
 import { Section } from "@/components/layout/Section";
@@ -16,6 +22,7 @@ import { estimate } from "@/lib/estimate";
 import { formatMoney, guardStartingPrice, pricesVisible } from "@/lib/format";
 import { pathFor } from "@/lib/i18n";
 import { dollars, fromPrice } from "@/lib/jobPrice";
+import { discountNumbers } from "@/lib/seniorMilitary";
 import { quotedMinimum } from "@/lib/startingPrice";
 import { zoneMiles } from "@/lib/zipZones";
 
@@ -65,6 +72,10 @@ export function PricingPage({ t }: { t: Translation }) {
   const tones = ["white", "off-white"] as const;
   let n = 0;
   const nextTone = () => tones[n++ % 2];
+  const discountWords = {
+    percent: String(discountNumbers.percent),
+    age: String(discountNumbers.age),
+  };
 
   return (
     <>
@@ -174,6 +185,15 @@ export function PricingPage({ t }: { t: Translation }) {
             <p className="mt-4 text-muted">{w.linksOpenBooking}</p>
           ) : null}
         </Section>
+      ) : null}
+
+      {seniorMilitaryDiscount ? (
+        <DiscountSection
+          heading={fill(t.discount.heading, discountWords)}
+          who={fill(t.discount.who, discountWords)}
+          how={fill(t.discount.how, discountWords)}
+          tone={nextTone()}
+        />
       ) : null}
 
       {showPrices ? (

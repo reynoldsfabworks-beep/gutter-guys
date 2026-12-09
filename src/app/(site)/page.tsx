@@ -29,6 +29,7 @@ import { publicPromos } from "@/lib/publicPromos";
 import { publicReviews } from "@/lib/publicReviews";
 import { faqSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
+import { discountHeadline } from "@/lib/seniorMilitary";
 import { Keep } from "@/components/ui/Keep";
 
 const copy = pages.home;
@@ -212,6 +213,14 @@ export default async function HomePage() {
             <h3 className="text-2xl">{homeCopy.costHeading}</h3>
             <p className="mt-3 text-lg">{homeCopy.costBody}</p>
             <WaysToSave className="mt-5" />
+            {discountHeadline ? (
+              <p className="mt-4">
+                <Link href="/pricing#discount" className="underline">
+                  {discountHeadline}
+                </Link>{" "}
+                on a one-time job.
+              </p>
+            ) : null}
             <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
               <QuoteButton />
               <Link href="/pricing" className="font-semibold underline">

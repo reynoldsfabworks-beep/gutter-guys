@@ -782,6 +782,9 @@ function VisitItem({
               v.job.promoOff
                 ? `Promotion ${dollars(-v.job.promoOff)}${v.job.promo ? ` (${v.job.promo})` : ""}`
                 : "",
+              v.job.seniorOff
+                ? `Senior/military/first responder ${dollars(-v.job.seniorOff)} (may check ID)`
+                : "",
               v.job.plan ? `Plan: ${v.job.plan}` : "",
               v.job.prepaid
                 ? `First year paid up front: ${v.job.prepaid.visits} visits`

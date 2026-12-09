@@ -1,5 +1,6 @@
 import type { BookingWords } from "@/content/bookingForm";
 import type { BookPageWords } from "@/content/i18n";
+import { quoteForm } from "./quoteForm";
 
 /**
  * The online booking form in Vietnamese, on /vi/book: the form, the price
@@ -159,6 +160,8 @@ export const bookingForm: BookingWords = {
     inAboutMonths: "{n} tháng",
     remindHint:
       "Chỉ một tin nhắn có đường link đặt lịch, không có gì khác. Để làm việc đó, chúng tôi chỉ giữ tên, số điện thoại và công việc.",
+    discount: quoteForm.discount,
+    discountHint: quoteForm.discountHint,
     consent:
       "Tôi đồng ý với {terms} và đồng ý để {name} liên lạc với tôi bằng tiếng Anh qua điện thoại, tin nhắn hoặc email về công việc này.",
     consentTerms: "điều khoản đặt lịch",
@@ -215,6 +218,8 @@ export const bookingForm: BookingWords = {
     neighbor: "Ưu đãi hàng xóm",
     friend: "Bạn bè giới thiệu",
     credit: "Phần thưởng giới thiệu của quý khách",
+    seniorMilitary:
+      "Giảm giá cho người cao niên, quân nhân và nhân viên ứng cứu khẩn cấp",
   },
   booked: {
     previewHeading: "Xem trước: đây là những gì khách hàng thấy",

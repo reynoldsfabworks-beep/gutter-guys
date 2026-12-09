@@ -4,6 +4,7 @@ import {
   quoteMessages,
   type QuoteMessageKey,
 } from "@/lib/quoteSchema";
+import { discountNumbers } from "@/lib/seniorMilitary";
 
 /**
  * The words on the photo quote form. The Spanish ones are in
@@ -55,6 +56,9 @@ export type QuoteFormWords = {
   sentHeading: string;
   sentAfterName: string;
   sentUrgent: string;
+  /** The senior, military and first responder box. */
+  discount: string;
+  discountHint: string;
 };
 
 export const quoteFormEn: QuoteFormWords = {
@@ -99,4 +103,6 @@ export const quoteFormEn: QuoteFormWords = {
   sentAfterName:
     "will get back to you using the phone number or email you gave us.",
   sentUrgent: "If it is urgent, call",
+  discount: `I'm a senior (${discountNumbers.age} or older), active duty military or a veteran, or a first responder`,
+  discountHint: `${discountNumbers.percent}% off a one-time job. It is not combined with other discounts: you get whichever saves you more. We may ask to see an ID at the visit.`,
 };

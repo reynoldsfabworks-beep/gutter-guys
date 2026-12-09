@@ -117,6 +117,8 @@ export const jobSchema = z.object({
   remind: z.string().max(5).optional(),
   /** "yes" to pay for a plan's first year up front. */
   prepay: z.string().max(5).optional(),
+  /** "yes" when they ticked the senior, military or first responder box. */
+  discount: z.string().max(5).optional(),
   /**
    * The language of the booking page ("es", "zh", "ar" and so on); left out on
    * the English page. The customer's confirmation is sent in it.

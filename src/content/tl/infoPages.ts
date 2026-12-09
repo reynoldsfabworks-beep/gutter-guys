@@ -169,3 +169,11 @@ export const areas: Translation["areas"] = {
   notSure:
     "Hindi sigurado kung abot namin kayo? Tawagan kami at sasabihin namin sa inyo.",
 };
+
+/** The senior, military and first responder discount, on the prices page. */
+export const discount: Translation["discount"] = {
+  heading:
+    "{percent}% diskwento para sa mga senior, militar at first responder",
+  who: "Para sa mga senior na {age} taong gulang pataas, aktibong militar (kasama ang Guard at Reserve) at mga beterano, at mga first responder: pulis, bumbero, EMT at paramedic.",
+  how: "Sabihin sa amin kapag humingi ka ng quote o nag-book, at babawasan namin ng {percent}% ang isang beses na trabaho. Isang diskwento lang bawat trabaho: hindi ito isinasabay sa ibang diskwento o promo, at makukuha mo ang mas nakakatipid. May sarili nang mas mababang presyo ang mga paulit-ulit na plano. Maaari naming hingin na makita ang ID sa pagbisita.",
+};

@@ -1,6 +1,7 @@
 import { MAX_PHOTO_BYTES, MAX_PHOTOS, NOT_SURE } from "@/lib/quoteSchema";
 import type { QuoteFormWords } from "@/content/quoteForm";
 import { services } from "./services";
+import { discountNumbers } from "@/lib/seniorMilitary";
 
 /**
  * The photo quote form in Spanish, on /es/cotizacion. Same keys as the
@@ -73,4 +74,6 @@ export const quoteForm: QuoteFormWords = {
   sentHeading: "Gracias, recibimos su solicitud",
   sentAfterName: "le responderá en inglés al teléfono o al correo que nos dio.",
   sentUrgent: "Si es urgente, llame al",
+  discount: `Soy una persona mayor (${discountNumbers.age} años o más), militar en servicio activo o veterano, o personal de primera respuesta`,
+  discountHint: `${discountNumbers.percent}% de descuento en un trabajo de una sola vez. No se combina con otros descuentos: usted recibe el que le ahorre más. Podemos pedirle una identificación en la visita.`,
 };

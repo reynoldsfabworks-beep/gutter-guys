@@ -67,6 +67,11 @@ export type JobDetails = {
   promoOff?: number;
   promo?: string;
   /**
+   * Dollars off for a senior, military or first responder. One-time jobs
+   * only, and it replaces the other discounts when it saves more.
+   */
+  seniorOff?: number;
+  /**
    * The plan's first year, paid up front at this visit: how many visits,
    * the price of each, the dollars off this visit, and the total to collect.
    */

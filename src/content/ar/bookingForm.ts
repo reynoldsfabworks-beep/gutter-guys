@@ -1,5 +1,6 @@
 import type { BookingWords } from "@/content/bookingForm";
 import type { BookPageWords } from "@/content/i18n";
+import { quoteForm } from "./quoteForm";
 
 /**
  * The online booking form in Arabic, on /ar/book: the form, the price box,
@@ -160,6 +161,8 @@ export const bookingForm: BookingWords = {
     inAboutMonths: "{n} أشهر",
     remindHint:
       "رسالة نصية واحدة فيها رابط للحجز، لا أكثر. لذلك نحتفظ فقط باسمك وهاتفك والعمل.",
+    discount: quoteForm.discount,
+    discountHint: quoteForm.discountHint,
     consent:
       "أوافق على {terms} وعلى أن تتواصل معي {name} بالإنجليزية عبر الهاتف أو الرسائل النصية أو البريد الإلكتروني بشأن هذا العمل.",
     consentTerms: "شروط الحجز",
@@ -214,6 +217,7 @@ export const bookingForm: BookingWords = {
     neighbor: "عرض الجيران",
     friend: "توصية من صديق",
     credit: "رصيد توصيتك",
+    seniorMilitary: "خصم كبار السن والعسكريين وأفراد الاستجابة الأولى",
   },
   booked: {
     previewHeading: "معاينة: هذا ما يراه العميل",

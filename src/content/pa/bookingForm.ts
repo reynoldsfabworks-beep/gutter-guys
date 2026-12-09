@@ -1,5 +1,6 @@
 import type { BookingWords } from "@/content/bookingForm";
 import type { BookPageWords } from "@/content/i18n";
+import { quoteForm } from "./quoteForm";
 
 /**
  * The online booking form in Punjabi (Gurmukhi), on /pa/book: the form, the
@@ -154,6 +155,8 @@ export const bookingForm: BookingWords = {
     inAboutMonths: "{n} ਮਹੀਨੇ",
     remindHint:
       "ਬੁੱਕ ਕਰਨ ਵਾਲੇ ਲਿੰਕ ਵਾਲਾ ਬੱਸ ਇੱਕ ਟੈਕਸਟ, ਹੋਰ ਕੁਝ ਨਹੀਂ। ਇਸ ਲਈ ਅਸੀਂ ਸਿਰਫ਼ ਤੁਹਾਡਾ ਨਾਮ, ਫ਼ੋਨ ਅਤੇ ਕੰਮ ਰੱਖਦੇ ਹਾਂ।",
+    discount: quoteForm.discount,
+    discountHint: quoteForm.discountHint,
     consent:
       "ਮੈਂ {terms} ਮੰਨਦਾ/ਮੰਨਦੀ ਹਾਂ ਅਤੇ ਸਹਿਮਤ ਹਾਂ ਕਿ {name} ਇਸ ਕੰਮ ਬਾਰੇ ਮੇਰੇ ਨਾਲ ਫ਼ੋਨ, ਟੈਕਸਟ ਮੈਸੇਜ ਜਾਂ ਈਮੇਲ ਰਾਹੀਂ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਸੰਪਰਕ ਕਰੇ।",
     consentTerms: "ਬੁਕਿੰਗ ਦੀਆਂ ਸ਼ਰਤਾਂ",
@@ -209,6 +212,7 @@ export const bookingForm: BookingWords = {
     neighbor: "ਗੁਆਂਢੀ ਆਫ਼ਰ",
     friend: "ਦੋਸਤ ਦੀ ਸਿਫ਼ਾਰਸ਼",
     credit: "ਤੁਹਾਡਾ ਸਿਫ਼ਾਰਸ਼ ਕ੍ਰੈਡਿਟ",
+    seniorMilitary: "ਸੀਨੀਅਰ, ਫ਼ੌਜੀ ਜਾਂ ਫ਼ਸਟ ਰਿਸਪਾਂਡਰ ਛੋਟ",
   },
   booked: {
     previewHeading: "ਝਲਕ: ਗਾਹਕ ਇਹ ਵੇਖਦਾ ਹੈ",

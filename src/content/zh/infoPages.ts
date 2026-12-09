@@ -164,3 +164,10 @@ export const areas: Translation["areas"] = {
   radius: "我們也服務{radius}的城市，例如 {cities}。",
   notSure: "不確定我們是否到得了您家？打電話給我們，我們會告訴您。",
 };
+
+/** The senior, military and first responder discount, on the prices page. */
+export const discount: Translation["discount"] = {
+  heading: "長者、軍人及第一線救援人員享 {percent}% 折扣",
+  who: "適用於 {age} 歲或以上的長者、現役軍人（包括國民警衛隊及後備部隊）和退伍軍人，以及第一線救援人員：警察、消防員、緊急醫療技術員（EMT）和醫護急救員。",
+  how: "詢價或預約時告訴我們，單次工作即可享 {percent}% 折扣。每項工作只能使用一種折扣：不可與其他折扣或促銷合併使用，我們會套用讓您最省錢的那一項。定期服務方案已有自己的較低價格。到府時我們可能會請您出示證件。",
+};

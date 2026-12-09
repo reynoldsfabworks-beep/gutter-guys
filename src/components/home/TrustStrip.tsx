@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
 import { business } from "@config/business";
 import { counties } from "@config/areas";
+import Link from "next/link";
 import {
   CalendarIcon,
+  CheckIcon,
   ClockIcon,
   MapIcon,
   PhoneIcon,
@@ -12,6 +14,7 @@ import { CallLink } from "@/components/ui/CallLink";
 import { formatHours } from "@/lib/hours";
 import { workPromise } from "@/lib/workPromise";
 import { Keep } from "@/components/ui/Keep";
+import { discountHeadline } from "@/lib/seniorMilitary";
 
 type Fact = { icon: ReactNode; text: ReactNode };
 
@@ -55,6 +58,18 @@ export function trustFacts(): Fact[] {
     facts.push({
       icon: <CalendarIcon className="size-5" />,
       text: `Since ${business.foundedYear}`,
+    });
+  if (discountHeadline)
+    facts.push({
+      icon: <CheckIcon className="size-5" />,
+      text: (
+        <Link
+          href="/pricing#discount"
+          className="text-navy no-underline hover:underline"
+        >
+          {discountHeadline}
+        </Link>
+      ),
     });
   // No star average: the site shows reviews the owner picks, so an average
   // of them could overstate the rating (FTC review rule). See the reviews section.

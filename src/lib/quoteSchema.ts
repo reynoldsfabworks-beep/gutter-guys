@@ -87,6 +87,8 @@ export const quoteSchema = z
     consent: z.literal("yes", {
       error: quoteMessages.consent,
     }),
+    /** "yes" when they ticked the senior, military or first responder box. */
+    discount: z.string().max(5).optional(),
     /** Honeypot: hidden from people, filled in by bots. */
     company: z.string().max(200),
     /** Where the form was sent from, for analytics. */
@@ -118,6 +120,7 @@ export function fieldsFromFormData(
     consent: text(form.get("consent")),
     service: text(form.get("service")),
     message: text(form.get("message")),
+    discount: text(form.get("discount")),
     company: text(form.get("company")),
     source: text(form.get("source")),
   };

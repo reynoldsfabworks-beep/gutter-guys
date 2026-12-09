@@ -1,6 +1,7 @@
 import { MAX_PHOTO_BYTES, MAX_PHOTOS, NOT_SURE } from "@/lib/quoteSchema";
 import type { QuoteFormWords } from "@/content/quoteForm";
 import { services } from "./services";
+import { discountNumbers } from "@/lib/seniorMilitary";
 
 /**
  * The photo quote form in Vietnamese, on /vi/quote. Same keys as the English
@@ -72,4 +73,6 @@ export const quoteForm: QuoteFormWords = {
   sentAfterName:
     "sẽ trả lời bằng tiếng Anh qua số điện thoại hoặc email quý khách đã cho.",
   sentUrgent: "Nếu gấp, xin gọi số",
+  discount: `Tôi là người cao niên (từ ${discountNumbers.age} tuổi trở lên), quân nhân tại ngũ hoặc cựu chiến binh, hoặc nhân viên ứng cứu khẩn cấp`,
+  discountHint: `Giảm ${discountNumbers.percent}% cho công việc làm một lần. Không cộng chung với giảm giá khác: quý vị được hưởng mức giảm nhiều hơn. Chúng tôi có thể xin xem giấy tờ tùy thân khi đến làm.`,
 };

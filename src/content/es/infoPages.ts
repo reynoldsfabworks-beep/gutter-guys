@@ -169,3 +169,11 @@ export const areas: Translation["areas"] = {
   radius: "Trabajamos en ciudades {radius}, como {cities}.",
   notSure: "¿No sabe si llegamos hasta su casa? Llámenos y le decimos.",
 };
+
+/** The senior, military and first responder discount, on the prices page. */
+export const discount: Translation["discount"] = {
+  heading:
+    "{percent}% de descuento para personas mayores, militares y personal de primera respuesta",
+  who: "Para personas de {age} años o más, militares en servicio activo (incluidas la Guardia Nacional y la Reserva) y veteranos, y personal de primera respuesta: policías, bomberos, técnicos en emergencias médicas (EMT) y paramédicos.",
+  how: "Díganos cuando pida una cotización o reserve, y le descontamos el {percent}% de un trabajo de una sola vez. Es un descuento por trabajo: no se combina con otros descuentos ni promociones, y usted recibe el que le ahorre más. Los planes de visitas repetidas ya tienen sus propios precios más bajos. Podemos pedirle una identificación en la visita.",
+};

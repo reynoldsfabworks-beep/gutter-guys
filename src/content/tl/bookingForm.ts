@@ -1,5 +1,6 @@
 import type { BookingWords } from "@/content/bookingForm";
 import type { BookPageWords } from "@/content/i18n";
+import { quoteForm } from "./quoteForm";
 
 /**
  * The online booking form in Tagalog, on /tl/book: the form, the price box,
@@ -160,6 +161,8 @@ export const bookingForm: BookingWords = {
     inAboutMonths: "{n} buwan",
     remindHint:
       "Isang text lang na may link para mag-book, wala nang iba. Para dito, ang pangalan, telepono at trabaho lang ninyo ang itatabi namin.",
+    discount: quoteForm.discount,
+    discountHint: quoteForm.discountHint,
     consent:
       "Pumapayag ako sa {terms} at na ang {name} ay kumontak sa akin sa English sa telepono, text o email tungkol sa trabahong ito.",
     consentTerms: "mga tuntunin sa booking",
@@ -217,6 +220,7 @@ export const bookingForm: BookingWords = {
     neighbor: "Deal para sa kapitbahay",
     friend: "Referral ng kaibigan",
     credit: "Ang inyong referral credit",
+    seniorMilitary: "Diskwento para sa senior, militar o first responder",
   },
   booked: {
     previewHeading: "Preview: ito ang nakikita ng customer",

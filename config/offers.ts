@@ -1463,6 +1463,21 @@ export const referral: {
 } | null = { friendPercent: 10, referrerPercent: 10 };
 
 /**
+ * Senior, military and first responder discount (Jacob, Dec 9, 2026):
+ * `percent` off a one-time job for seniors `seniorAge` and older, active
+ * duty military (the Guard and Reserve too) and veterans, and first
+ * responders (police officers, firefighters, EMTs and paramedics). One
+ * discount per job: it is not combined with any other discount or
+ * promotion, and the customer gets whichever saves more. Repeat plans have
+ * their own lower prices, so it is for one-time jobs. We may ask to see an
+ * ID at the visit. null turns it off everywhere.
+ */
+export const seniorMilitaryDiscount: {
+  percent: number;
+  seniorAge: number;
+} | null = { percent: 15, seniorAge: 60 };
+
+/**
  * Second plan at the same home (approved by Jacob, Dec 5, 2026). Once a
  * home (same street address and ZIP code) has two or more repeat plans,
  * every visit of each plan costs this much less. When it is down to one

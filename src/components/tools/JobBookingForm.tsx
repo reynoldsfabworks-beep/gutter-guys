@@ -11,6 +11,7 @@ import {
   prepayYear,
   referral,
   secondPlan,
+  seniorMilitaryDiscount,
   tripFees,
   type Offer,
 } from "@config/offers";
@@ -48,6 +49,7 @@ import {
   type JobQuote,
   type QuoteError,
 } from "@/lib/jobPrice";
+import { discountOff } from "@/lib/seniorMilitary";
 import { workPromise } from "@/lib/workPromise";
 import { zipZone } from "@/lib/zipZones";
 import { FieldError, TextField, cardClass, inputClass } from "./BookingForm";
@@ -301,6 +303,7 @@ export function JobBookingForm({
   const [booked, setBooked] = useState<Booked | null>(null);
   /** Pay for the plan's first year up front. */
   const [prepay, setPrepay] = useState(false);
+  const [senior, setSenior] = useState(false);
 
   const formRef = useRef<HTMLFormElement>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
@@ -341,6 +344,11 @@ export function JobBookingForm({
   // same amount off when the job is booked.
   const deal =
     quote && !tooLong ? bestPromo(deals, quote.offer.id, quote.total) : null;
+  // Senior, military or first responder: one discount per job, so it shows
+  // in place of a promotion that saves less. One-time jobs only.
+  const seniorOff =
+    senior && quote && !quote.plan && !tooLong ? discountOff(quote.total) : 0;
+  const useSenior = seniorOff > (deal?.amount ?? 0);
 
   // Read ?offer=, ?service=, ?plan=, ?location=, ?neighbor= and ?ref= once.
   useEffect(() => {
@@ -469,6 +477,7 @@ export function JobBookingForm({
       consent: text("consent"),
       remind: text("remind"),
       prepay: prepaying ? "yes" : "",
+      discount: text("discount"),
       gift: text("gift"),
       company: text("company"),
       ...(lang ? { lang } : {}),
@@ -506,17 +515,24 @@ export function JobBookingForm({
               Math.round((afterPromo * referral.friendPercent) / 100),
             )
           : 0;
-      const savings = [
-        ...(deal
-          ? [
-              {
-                label: promoSavingLabel(deal.deal.headline, w),
-                amount: promoOff,
-              },
-            ]
-          : []),
-        ...(friendOff ? [{ label: w.savings.friend, amount: friendOff }] : []),
-      ];
+      const seniorAmount =
+        d.discount === "yes" && !quote.plan ? discountOff(quote.total) : 0;
+      const seniorWins = seniorAmount > promoOff + friendOff;
+      const savings = seniorWins
+        ? [{ label: w.savings.seniorMilitary, amount: seniorAmount }]
+        : [
+            ...(deal
+              ? [
+                  {
+                    label: promoSavingLabel(deal.deal.headline, w),
+                    amount: promoOff,
+                  },
+                ]
+              : []),
+            ...(friendOff
+              ? [{ label: w.savings.friend, amount: friendOff }]
+              : []),
+          ];
       setBooked({
         token: "",
         neighbor: null,
@@ -533,7 +549,9 @@ export function JobBookingForm({
           size: quote.size,
           lines: quote.lines,
           tripFee: quote.tripFee,
-          total: afterPromo - friendOff,
+          total: seniorWins
+            ? quote.total - seniorAmount
+            : afterPromo - friendOff,
           length: formatMinutes(quote.minutes, w.quote),
           ...(quote.plan
             ? { plan: { label: quote.plan.label, perVisit: quote.total } }
@@ -1123,10 +1141,38 @@ export function JobBookingForm({
             quote={quote}
             zipKnown={Boolean(zone)}
             tooLong={tooLong}
-            deal={deal}
+            deal={useSenior ? null : deal}
+            seniorOff={useSenior ? seniorOff : 0}
             words={w}
             promise={promise}
           />
+          {seniorMilitaryDiscount && quote && !quote.plan ? (
+            <div className="mt-4 flex items-start gap-3">
+              <input
+                id={fieldId("discount")}
+                name="discount"
+                type="checkbox"
+                value="yes"
+                checked={senior}
+                onChange={(e) => setSenior(e.target.checked)}
+                aria-describedby={`${fieldId("discount")}-hint`}
+                aria-controls="your-price"
+                className="mt-1 size-6 shrink-0 accent-navy"
+              />
+              <div>
+                <label htmlFor={fieldId("discount")} className="font-semibold">
+                  {f.discount}{" "}
+                  <span className="font-normal text-steel">{w.optional}</span>
+                </label>
+                <p
+                  id={`${fieldId("discount")}-hint`}
+                  className="mt-1 text-sm text-steel"
+                >
+                  {f.discountHint}
+                </p>
+              </div>
+            </div>
+          ) : null}
           {quote && zone && !tooLong ? (
             <SavePrice
               quote={quote}
@@ -1594,6 +1640,7 @@ function PriceBox({
   zipKnown,
   tooLong,
   deal,
+  seniorOff,
   words: w,
   promise,
 }: {
@@ -1601,6 +1648,8 @@ function PriceBox({
   zipKnown: boolean;
   tooLong: boolean;
   deal: { deal: PromoDeal; amount: number } | null;
+  /** Dollars off for a senior, military or first responder (in place of a deal). */
+  seniorOff: number;
   words: BookingWords;
   promise?: PromiseWords;
 }) {
@@ -1647,13 +1696,23 @@ function PriceBox({
             </dd>
           </div>
         ) : null}
+        {seniorOff ? (
+          <div className="contents font-semibold">
+            <dt>{w.savings.seniorMilitary}</dt>
+            <dd className="text-end">
+              <Keep>{dollars(-seniorOff)}</Keep>
+            </dd>
+          </div>
+        ) : null}
         <div className="contents text-lg font-semibold">
           <dt className="mt-2 border-t border-line pt-2">
             {quote.plan ? (deal ? p.firstVisit : p.eachVisit) : p.total}
             {zipKnown ? "" : p.beforeTrip}
           </dt>
           <dd className="mt-2 border-t border-line pt-2 text-end">
-            <Keep>{dollars(quote.total - (deal?.amount ?? 0))}</Keep>
+            <Keep>
+              {dollars(quote.total - (deal?.amount ?? 0) - seniorOff)}
+            </Keep>
           </dd>
         </div>
       </dl>

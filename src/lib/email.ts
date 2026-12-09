@@ -2,6 +2,7 @@ import { business } from "@config/business";
 import { languages } from "@config/languages";
 import { sourceLang } from "./i18n";
 import { serviceOptions, type QuoteData } from "./quoteSchema";
+import { discountEmailLine } from "./seniorMilitary";
 
 /** Quote requests from the business pages, by `source`. */
 const businessKinds: Record<
@@ -43,6 +44,9 @@ export function formatQuoteEmail(
     `Location: ${d.location}`,
     `Service:  ${service}`,
     `Photos:   ${photoCount > 0 ? `${photoCount} attached` : "none"}`,
+    ...(d.discount === "yes" && discountEmailLine
+      ? [`Discount: ${discountEmailLine}`]
+      : []),
     `Consent:  agreed to be contacted about this request (${receivedAt.toISOString()})`,
     ...(lang
       ? [

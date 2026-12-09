@@ -1,6 +1,7 @@
 import { MAX_PHOTO_BYTES, MAX_PHOTOS, NOT_SURE } from "@/lib/quoteSchema";
 import type { QuoteFormWords } from "@/content/quoteForm";
 import { services } from "./services";
+import { discountNumbers } from "@/lib/seniorMilitary";
 
 /**
  * The photo quote form in Chinese, on /zh/quote. Same keys as the English
@@ -68,4 +69,6 @@ export const quoteForm: QuoteFormWords = {
   sentHeading: "謝謝，我們已收到您的詢價",
   sentAfterName: "會用英語透過您留下的電話或電郵回覆您。",
   sentUrgent: "如有急事，請致電",
+  discount: `我是長者（${discountNumbers.age} 歲或以上）、現役軍人或退伍軍人，或第一線救援人員`,
+  discountHint: `單次工作可享 ${discountNumbers.percent}% 折扣。不可與其他優惠合併使用：我們會套用讓您最省錢的那一項。到府時我們可能會請您出示證件。`,
 };

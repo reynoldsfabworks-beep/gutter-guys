@@ -5,6 +5,7 @@ import { enabledServices } from "@config/services";
 import { BlockView } from "@/components/content/Blocks";
 import { FaqList } from "@/components/content/FaqList";
 import { MembershipNote } from "@/components/content/MembershipNote";
+import { DiscountSection } from "@/components/content/DiscountSection";
 import { WaysToSave } from "@/components/content/WaysToSave";
 import { CtaBand } from "@/components/layout/CtaBand";
 import { PageIntro } from "@/components/layout/PageIntro";
@@ -26,6 +27,11 @@ import { dollars, fromPrice, priceLines } from "@/lib/jobPrice";
 import { membershipShown } from "@/lib/membership";
 import { faqSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
+import {
+  discountHeadline,
+  discountHow,
+  discountWho,
+} from "@/lib/seniorMilitary";
 import { zoneMiles } from "@/lib/zipZones";
 import { Keep } from "@/components/ui/Keep";
 import { quotedMinimum } from "@/lib/startingPrice";
@@ -194,6 +200,13 @@ export default function PricingPage() {
           </div>
         </Section>
       ) : null}
+
+      <DiscountSection
+        heading={discountHeadline}
+        who={discountWho}
+        how={discountHow}
+        tone={discountHeadline ? nextTone() : "white"}
+      />
 
       {showPrices ? (
         <Section

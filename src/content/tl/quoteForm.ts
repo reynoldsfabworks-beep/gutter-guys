@@ -1,6 +1,7 @@
 import { MAX_PHOTO_BYTES, MAX_PHOTOS, NOT_SURE } from "@/lib/quoteSchema";
 import type { QuoteFormWords } from "@/content/quoteForm";
 import { services } from "./services";
+import { discountNumbers } from "@/lib/seniorMilitary";
 
 /**
  * The photo quote form in Tagalog, on /tl/quote. Same keys as the English
@@ -74,4 +75,6 @@ export const quoteForm: QuoteFormWords = {
   sentHeading: "Salamat, natanggap namin ang request ninyo",
   sentAfterName: "ay sasagot sa English sa telepono o email na ibinigay ninyo.",
   sentUrgent: "Kung apurahan, tumawag sa",
+  discount: `Ako ay senior (${discountNumbers.age} taong gulang pataas), aktibong militar o beterano, o first responder`,
+  discountHint: `${discountNumbers.percent}% diskwento sa isang beses na trabaho. Hindi ito isinasabay sa ibang diskwento: makukuha mo ang mas nakakatipid. Maaari naming hingin na makita ang ID sa pagbisita.`,
 };

@@ -1,5 +1,6 @@
 import type { BookingWords } from "@/content/bookingForm";
 import type { BookPageWords } from "@/content/i18n";
+import { quoteForm } from "./quoteForm";
 
 /**
  * The online booking form in Spanish, on /es/reservar: the form, the price
@@ -160,6 +161,8 @@ export const bookingForm: BookingWords = {
     inAboutMonths: "{n} meses",
     remindHint:
       "Un solo texto con un enlace para reservar, nada más. Para eso solo guardamos su nombre, su teléfono y el trabajo.",
+    discount: quoteForm.discount,
+    discountHint: quoteForm.discountHint,
     consent:
       "Acepto las {terms} y que {name} se comunique conmigo en inglés por teléfono, mensaje de texto o correo sobre este trabajo.",
     consentTerms: "condiciones de reserva",
@@ -215,6 +218,8 @@ export const bookingForm: BookingWords = {
     neighbor: "Oferta para vecinos",
     friend: "Recomendación de un amigo",
     credit: "Su crédito por recomendación",
+    seniorMilitary:
+      "Descuento para personas mayores, militares y personal de primera respuesta",
   },
   booked: {
     previewHeading: "Vista previa: esto es lo que ve el cliente",

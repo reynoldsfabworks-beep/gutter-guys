@@ -5,6 +5,7 @@ import {
   neighborDiscount,
   referral,
   secondPlan,
+  seniorMilitaryDiscount,
 } from "@config/offers";
 import {
   addMonths,
@@ -53,6 +54,7 @@ import { bookingLang } from "./bookingIntl";
 import { applyReferrals, saveReferrals, type ReferralUse } from "./referrals";
 import { bestPromo, promoDeals, promoSavingLabel } from "./promoDiscount";
 import { livePromos, promoToday } from "./promos";
+import { discountOff } from "./seniorMilitary";
 import {
   addressOf,
   dayBusy,
@@ -172,6 +174,9 @@ const savingsOf = (j: JobDetails, w: BookingWords = bookingEn) => [
     ? [{ label: w.savings.friend, amount: j.referralOff }]
     : []),
   ...(j.creditOff ? [{ label: w.savings.credit, amount: j.creditOff }] : []),
+  ...(j.seniorOff
+    ? [{ label: w.savings.seniorMilitary, amount: j.seniorOff }]
+    : []),
 ];
 
 /**
@@ -274,6 +279,10 @@ export async function bookJob(deps: Deps, d: JobData): Promise<JobBookResult> {
   const neighborOf = d.neighbor
     ? readNeighborToken(deps.linkSecret, d.neighbor)
     : null;
+
+  // They ticked the senior, military or first responder box (one-time jobs).
+  const seniorClaim =
+    seniorMilitaryDiscount !== null && !q.plan && d.discount === "yes";
 
   // A gift certificate code must be real and have money left.
   let gift: JobDetails["gift"];
@@ -378,6 +387,22 @@ export async function bookJob(deps: Deps, d: JobData): Promise<JobBookResult> {
 
     // Friend referral and the customer's own referral credit.
     refs = await applyReferrals(deps.store, job, d);
+
+    // Senior, military or first responder: one discount per job, so it
+    // replaces the ones above when it saves more. One-time jobs only. The
+    // neighbor still keeps their own neighbor deal, and a friend who shared
+    // a link still gets credit for it.
+    const senior = seniorClaim ? discountOff(q.total) : 0;
+    if (senior > q.total - job.total) {
+      if (job.creditOff && refs.own) refs.own.credits += 1;
+      delete job.promoOff;
+      delete job.promo;
+      delete job.neighborOff;
+      delete job.referralOff;
+      delete job.creditOff;
+      job.seniorOff = senior;
+      job.total = q.total - senior;
+    }
 
     // The year paid up front: this visit (after its discounts) and the rest.
     if (job.prepaid)
@@ -581,6 +606,14 @@ export async function bookJob(deps: Deps, d: JobData): Promise<JobBookResult> {
       ...(referralNote ? ["", `Referral: ${referralNote}`] : []),
       ...(job.creditOff
         ? ["", "Referral credit: this customer used one of their credits."]
+        : []),
+      ...(seniorClaim
+        ? [
+            "",
+            job.seniorOff
+              ? `Senior/military/first responder: they say they qualify, so ${seniorMilitaryDiscount?.percent}% is off in place of any other discount. You may ask to see an ID at the visit.`
+              : "Senior/military/first responder: they say they qualify, but their other discounts already save more, so those are used instead.",
+          ]
         : []),
       ...(l
         ? [

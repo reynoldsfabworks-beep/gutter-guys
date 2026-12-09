@@ -1,5 +1,6 @@
 import type { BookingWords } from "@/content/bookingForm";
 import type { BookPageWords } from "@/content/i18n";
+import { quoteForm } from "./quoteForm";
 
 /**
  * The online booking form in Hindi, on /hi/book: the form, the price box,
@@ -154,6 +155,8 @@ export const bookingForm: BookingWords = {
     inAboutMonths: "{n} महीने",
     remindHint:
       "बुक करने के लिंक वाला बस एक टेक्स्ट, और कुछ नहीं। इसके लिए हम सिर्फ़ आपका नाम, फ़ोन और काम रखते हैं।",
+    discount: quoteForm.discount,
+    discountHint: quoteForm.discountHint,
     consent:
       "मैं {terms} मानता/मानती हूँ और सहमत हूँ कि {name} इस काम के बारे में मुझसे फ़ोन, टेक्स्ट मैसेज या ईमेल से अंग्रेज़ी में संपर्क करे।",
     consentTerms: "बुकिंग की शर्तें",
@@ -209,6 +212,7 @@ export const bookingForm: BookingWords = {
     neighbor: "पड़ोसी ऑफ़र",
     friend: "दोस्त की सिफ़ारिश",
     credit: "आपका सिफ़ारिश क्रेडिट",
+    seniorMilitary: "वरिष्ठ नागरिक, सैनिक या फ़र्स्ट रिस्पॉन्डर छूट",
   },
   booked: {
     previewHeading: "झलक: ग्राहक यह देखता है",

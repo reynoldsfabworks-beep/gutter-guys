@@ -415,6 +415,12 @@ export type Translation = {
     radius: string;
     notSure: string;
   };
+
+  /**
+   * The senior, military and first responder discount on the prices page.
+   * {percent} and {age} come from config/offers.ts.
+   */
+  discount: { heading: string; who: string; how: string };
 };
 
 /** Fills {braces} in a sentence with plain text. */
