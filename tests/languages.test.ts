@@ -43,6 +43,7 @@ const inEnglish: Record<Lang, RegExp> = {
   hi: /अंग्रेज/,
   pa: /ਅੰਗਰੇਜ/,
   ar: /الإنجليزي/,
+  fr: /anglais/,
 };
 
 /** Every string in a translation, by its key path ("pricing.range"). */

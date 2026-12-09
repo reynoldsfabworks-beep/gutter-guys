@@ -56,6 +56,7 @@ export const localPages: Record<Lang, Record<PageKey, string>> = {
   hi: under("/hi"),
   pa: under("/pa"),
   ar: under("/ar"),
+  fr: under("/fr"),
 };
 
 export const pathFor = (lang: Lang, page: PageKey): string =>

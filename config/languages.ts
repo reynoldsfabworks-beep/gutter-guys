@@ -128,6 +128,17 @@ export const languages = {
     quoteForm: true,
     bookingForm: true,
   },
+  fr: {
+    name: "Français",
+    englishName: "French",
+    htmlLang: "fr",
+    ogLocale: "fr_FR",
+    // Added Dec 9, 2026 at Jacob's request and listed in Google the same
+    // day, like the others. Not yet read by a French speaker.
+    listed: true,
+    quoteForm: true,
+    bookingForm: true,
+  },
 } satisfies Record<string, Language>;
 
 export type Lang = keyof typeof languages;

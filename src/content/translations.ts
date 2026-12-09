@@ -2,6 +2,7 @@ import type { Lang } from "@config/languages";
 import type { Translation } from "./i18n";
 import { ar } from "./ar";
 import { es } from "./es";
+import { fr } from "./fr";
 import { hi } from "./hi";
 import { pa } from "./pa";
 import { tl } from "./tl";
@@ -21,4 +22,5 @@ export const translations: Record<Lang, Translation> = {
   hi,
   pa,
   ar,
+  fr,
 };

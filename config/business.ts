@@ -546,6 +546,19 @@ export const business: Business = {
           "إذا فاتنا شيء، أخبرنا خلال 30 يومًا من التنظيف، ونعود لتنظيفه دون أي تكلفة إضافية.",
       },
     },
+    fr: {
+      travelRadius: "situées à environ 2½ heures de route de Newark",
+      insurance: {
+        short: "Assurance responsabilité civile, $1M par sinistre",
+        detail:
+          "Nous avons une assurance responsabilité civile : $1,000,000 par sinistre et $2,000,000 au total par an. Demandez-nous une copie de l'attestation d'assurance si vous le souhaitez.",
+      },
+      guarantee: {
+        short: "Quelque chose d'oublié ? Nous revenons",
+        detail:
+          "Si nous avons oublié quelque chose, prévenez-nous dans les 30 jours suivant le nettoyage et nous revenons le nettoyer sans frais supplémentaires.",
+      },
+    },
   },
 
   // TODO(owner): real customer reviews only, copied from where they were posted.

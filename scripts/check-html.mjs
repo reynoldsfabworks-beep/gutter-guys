@@ -65,7 +65,11 @@ for (const code of Object.keys(htmlLangs)) {
     "utf8",
   ).catch(() => "");
   const words = ui.match(/newTab: "\(?([^")]+)\)?"/)?.[1];
-  if (words) newTabWords.push(words.replace(/^（|）$/g, ""));
+  // React writes an apostrophe as &#x27; (French "s'ouvre").
+  if (words) {
+    const w = words.replace(/^（|）$/g, "");
+    newTabWords.push(w, w.replaceAll("'", "&#x27;"));
+  }
 }
 
 async function htmlFiles(dir) {

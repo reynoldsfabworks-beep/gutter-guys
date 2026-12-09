@@ -224,12 +224,14 @@ describe("senior, military and first responder discount", () => {
     for (const lang of langs) {
       const t = translations[lang];
       expect(t.quoteForm.discount, lang).toContain(String(cfg.seniorAge));
-      expect(t.quoteForm.discountHint, lang).toContain(`${cfg.percent}%`);
+      expect(t.quoteForm.discountHint, lang).toMatch(
+        new RegExp(`${cfg.percent}[\\s\\u00a0]?%`),
+      );
       expect(t.bookingForm.form.discount, lang).toBe(t.quoteForm.discount);
       expect(t.bookingForm.savings.seniorMilitary, lang).not.toBe("");
-      expect(t.discount.heading, lang).toContain("{percent}%");
+      expect(t.discount.heading, lang).toMatch(/\{percent\}[\s\u00a0]?%/);
       expect(t.discount.who, lang).toContain("{age}");
-      expect(t.discount.how, lang).toContain("{percent}%");
+      expect(t.discount.how, lang).toMatch(/\{percent\}[\s\u00a0]?%/);
       for (const s of [t.discount.heading, t.discount.who, t.discount.how])
         expect(s.replace(/\{\w+\}/g, ""), lang).not.toMatch(/\d/);
     }
