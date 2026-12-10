@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { business } from "@config/business";
 import { PageIntro } from "@/components/layout/PageIntro";
-import { QuoteForm } from "@/components/tools/QuoteForm";
+import { QuoteRequest } from "@/components/tools/QuoteRequest";
 import { CallButton, TextButton } from "@/components/ui/buttons";
 import { CameraIcon, CheckIcon, PhoneIcon } from "@/components/ui/icons";
 import { pages } from "@/content/pages";
@@ -35,7 +35,7 @@ export default function QuotePage() {
       </PageIntro>
       <div className="bg-off-white">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.6fr_1fr]">
-          <QuoteForm />
+          <QuoteRequest />
           <aside
             aria-labelledby="quote-tips"
             className="grid content-start gap-6"

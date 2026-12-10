@@ -3,7 +3,7 @@ import { business } from "@config/business";
 import { Actions } from "@/components/intl/Buttons";
 import { EnglishOnly } from "@/components/intl/EnglishOnly";
 import { PageIntro } from "@/components/layout/PageIntro";
-import { QuoteForm } from "@/components/tools/QuoteForm";
+import { QuoteRequest } from "@/components/tools/QuoteRequest";
 import { CallLink } from "@/components/ui/CallLink";
 import { Fill } from "@/components/ui/Fill";
 import { Keep } from "@/components/ui/Keep";
@@ -33,7 +33,7 @@ export function QuotePage({ t }: { t: Translation }) {
       </PageIntro>
       <div className="bg-off-white">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.6fr_1fr]">
-          <QuoteForm source={`${t.lang}-quote-page`} words={t.quoteForm} />
+          <QuoteRequest source={`${t.lang}-quote-page`} t={t} />
           <aside aria-labelledby="tips" className="grid content-start gap-6">
             {online ? (
               <div className="rounded-card bg-white p-6 ring-1 ring-line">

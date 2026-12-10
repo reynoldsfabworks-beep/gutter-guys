@@ -97,6 +97,17 @@ export function isEmailConfigured(c: EmailConfig): c is Required<EmailConfig> {
   return Boolean(c.apiKey && c.to && c.from);
 }
 
+/**
+ * True when the photo quote form can deliver: email is set up, or this is a
+ * development server (which logs requests instead of sending them). Pages
+ * read it at build time, so after adding RESEND_API_KEY, redeploy.
+ */
+export function quoteFormLive(
+  env: Record<string, string | undefined> = process.env,
+): boolean {
+  return env.NODE_ENV !== "production" || isEmailConfigured(emailConfig(env));
+}
+
 /** True when mail can go to any address: the sender is on your own verified domain. */
 export function canEmailCustomers(c: EmailConfig): boolean {
   return Boolean(c.from && !/@resend\.dev>?\s*$/i.test(c.from));

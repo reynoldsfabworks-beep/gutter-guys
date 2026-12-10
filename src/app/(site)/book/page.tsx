@@ -4,7 +4,7 @@ import { homeZones, tripFees } from "@config/offers";
 import { WaysToSave } from "@/components/content/WaysToSave";
 import { PageIntro } from "@/components/layout/PageIntro";
 import { JobBookingForm } from "@/components/tools/JobBookingForm";
-import { QuoteForm } from "@/components/tools/QuoteForm";
+import { QuoteRequest } from "@/components/tools/QuoteRequest";
 import { CallButton, TextButton } from "@/components/ui/buttons";
 import { CheckIcon, PhoneIcon } from "@/components/ui/icons";
 import { pages } from "@/content/pages";
@@ -62,7 +62,7 @@ export default async function BookPage() {
           {online ? (
             <JobBookingForm demo={mode === "demo"} deals={deals} />
           ) : (
-            <QuoteForm />
+            <QuoteRequest />
           )}
           <aside
             aria-labelledby="book-how"

@@ -43,7 +43,10 @@ account, copy the API key, and add it in Vercel as `RESEND_API_KEY`. Then
 open **Deployments**, click the **...** on the top one, and **Redeploy**.
 
 Until this is done, people can still call and text you, but the quote form
-and online booking can't send you anything.
+and online booking can't send you anything. So, in every language, the
+quote pages show a "Text us your photos" box with your phone number and
+email in place of the form. The form comes back on its own with the
+redeploy.
 
 ## 3. Turn on online booking (10 minutes)
 

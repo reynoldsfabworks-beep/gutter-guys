@@ -5,7 +5,8 @@ import { CtaBand } from "@/components/layout/CtaBand";
 import { PageIntro } from "@/components/layout/PageIntro";
 import { Section } from "@/components/layout/Section";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { QuoteForm } from "@/components/tools/QuoteForm";
+import { QuoteRequest } from "@/components/tools/QuoteRequest";
+import { quoteFormLive } from "@/lib/email";
 import {
   CallButton,
   MainActions,
@@ -107,11 +108,11 @@ export function AudiencePage({
         <Section
           id={formId}
           heading={quote.heading}
-          intro={quote.intro}
+          intro={quoteFormLive() ? quote.intro : undefined}
           tone="off-white"
         >
           <div className="max-w-2xl">
-            <QuoteForm source={quote.source} defaultService={a.service} />
+            <QuoteRequest source={quote.source} defaultService={a.service} />
           </div>
         </Section>
       ) : null}

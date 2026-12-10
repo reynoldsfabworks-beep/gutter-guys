@@ -151,6 +151,30 @@ when you can, starting with the booking form and its terms, the prices
 and each service's "not included" list. To take a language back out of Google,
 set `listed: false` for it.
 
+### Checklist for a fluent reader
+
+Send the reader this list with the language's address (for example
+`www.thegutter-guys.com/ko`). Spanish uses Spanish addresses (`/es/reservar`,
+`/es/precios`, `/es/servicios`); the others keep the English ones after the
+language (`/ko/book`, `/ko/pricing`, `/ko/services`). Go in this order,
+since a customer can act on the first ones:
+
+1. **Booking form and its terms** (`/book`): pick a job, then read every
+   choice, the price lines, the discount box, and the booking terms beside
+   the form. Does anything promise more than the English page?
+2. **Prices** (`/pricing`): job names, what each price covers, the
+   discount note.
+3. **Each service page** (`/services/...`): above all the "not included"
+   list, so nobody expects work we do not do.
+4. **The photo quote form** (`/quote`) and **contact page** (`/contact`).
+5. **About, Questions and Service areas**, then the home page.
+
+Ask them to mark three things: words that are wrong, words that sound
+machine-made or rude, and anything that says something the English page
+does not. Send their notes to Claude with the language name. Once the
+fixes are in, the comment above that language in `config/languages.ts`
+should say who checked it and when.
+
 ### Where the words are
 
 Each language has a folder: `src/content/es/`, `zh/`, `tl/`, `vi/`, `hi/`,

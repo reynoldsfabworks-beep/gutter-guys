@@ -5,7 +5,7 @@ import { Actions } from "@/components/intl/Buttons";
 import { EnglishOnly } from "@/components/intl/EnglishOnly";
 import { PageIntro } from "@/components/layout/PageIntro";
 import { JobBookingForm } from "@/components/tools/JobBookingForm";
-import { QuoteForm } from "@/components/tools/QuoteForm";
+import { QuoteRequest } from "@/components/tools/QuoteRequest";
 import { CallLink } from "@/components/ui/CallLink";
 import { Fill } from "@/components/ui/Fill";
 import { Keep } from "@/components/ui/Keep";
@@ -113,7 +113,7 @@ export async function BookPage({ t }: { t: Translation }) {
               promise={promise}
             />
           ) : (
-            <QuoteForm source={`${t.lang}-book-page`} words={t.quoteForm} />
+            <QuoteRequest source={`${t.lang}-book-page`} t={t} />
           )}
           <aside
             aria-labelledby={online ? "book-how" : undefined}

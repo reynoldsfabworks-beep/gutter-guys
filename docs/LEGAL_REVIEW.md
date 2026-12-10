@@ -968,6 +968,9 @@ also at Jacob's request. See `docs/TRANSLATIONS.md`.
   terms page translated too, and that the same is fine for the Hindi,
   Punjabi, Arabic, French, Russian, Ukrainian and Korean booking forms
   added after their OK. Korean matters most, since section 1632 names it.
+  On Dec 10, 2026 an email asking this, and about the discount wording
+  below, was left in Jacob's Gmail drafts (not sent) for him to address
+  and send.
 - **The senior, military and first responder discount** (Dec 9, 2026) is
   described in every language on the prices page and offered as a box on
   the quote and booking forms. Each says it is one discount per job, that

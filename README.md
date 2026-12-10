@@ -196,7 +196,9 @@ right away, without a redeploy.
    (thegutterguys2026@gmail.com).
 2. Create an API key with sending access.
 3. Put it in `RESEND_API_KEY` on Vercel and redeploy. Quote requests now
-   reach the business email.
+   reach the business email. (Without the key, live builds show a "Text us
+   your photos" box in place of the form, so nobody fills in a form that
+   can't be sent: `QuoteRequest` and `quoteFormLive()`.)
 4. Send a test request from the live `/quote` page.
 
 Optional, later: to email customers too (booking confirmations), add

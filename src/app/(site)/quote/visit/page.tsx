@@ -3,7 +3,7 @@ import { business } from "@config/business";
 import { homeZones } from "@config/offers";
 import { PageIntro } from "@/components/layout/PageIntro";
 import { BookingForm } from "@/components/tools/BookingForm";
-import { QuoteForm } from "@/components/tools/QuoteForm";
+import { QuoteRequest } from "@/components/tools/QuoteRequest";
 import { CallButton } from "@/components/ui/buttons";
 import { CheckIcon, PhoneIcon } from "@/components/ui/icons";
 import { pages } from "@/content/pages";
@@ -45,7 +45,7 @@ export default function QuoteVisitPage() {
       </PageIntro>
       <div className="bg-off-white">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.6fr_1fr]">
-          {visits ? <BookingForm demo={mode === "demo"} /> : <QuoteForm />}
+          {visits ? <BookingForm demo={mode === "demo"} /> : <QuoteRequest />}
           <aside
             aria-labelledby="visit-how"
             className="grid content-start gap-6"

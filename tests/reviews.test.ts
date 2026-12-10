@@ -6,6 +6,7 @@ import {
   canEmailCustomers,
   emailConfig,
   isEmailConfigured,
+  quoteFormLive,
 } from "@/lib/email";
 import {
   MAX_REVIEWS,
@@ -50,6 +51,15 @@ describe("email setup", () => {
         }),
       ),
     ).toBe(true);
+  });
+
+  it("shows the quote form only when requests can reach the owner", () => {
+    expect(quoteFormLive({ NODE_ENV: "production" })).toBe(false);
+    expect(
+      quoteFormLive({ NODE_ENV: "production", RESEND_API_KEY: "re_x" }),
+    ).toBe(true);
+    // The development server logs requests instead of sending them.
+    expect(quoteFormLive({ NODE_ENV: "development" })).toBe(true);
   });
 
   it("booking goes live with the database, password and key alone", () => {
