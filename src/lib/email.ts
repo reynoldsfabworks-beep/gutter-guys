@@ -3,6 +3,7 @@ import { languages } from "@config/languages";
 import { sourceLang } from "./i18n";
 import { serviceOptions, type QuoteData } from "./quoteSchema";
 import { discountEmailLine } from "./seniorMilitary";
+import { ESTIMATE_SUBJECT } from "./estimateSubject";
 
 /** Quote requests from the business pages, by `source`. */
 const businessKinds: Record<
@@ -21,13 +22,9 @@ const businessKinds: Record<
   },
 };
 
-/**
- * Every estimate form email's subject starts with this, so one Gmail filter
- * (Subject: "Form submission from estimate form") catches them all. The job
- * and city follow it, so each request gets its own thread instead of Gmail
- * stacking every lead into one conversation.
- */
-export const ESTIMATE_SUBJECT = "Form submission from estimate form";
+// The job and city follow the subject's fixed start, so each request gets
+// its own thread instead of Gmail stacking every lead into one conversation.
+export { ESTIMATE_SUBJECT };
 
 export function formatQuoteEmail(
   d: QuoteData,

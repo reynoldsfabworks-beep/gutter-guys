@@ -14,6 +14,8 @@ export type HomeSeason = {
   months: number[];
   /** One line under the main heading. */
   valueProp: string;
+  /** The same line while online booking is off, without "book online". */
+  valuePropOff?: string;
   /** Heading on the price card in the first view. */
   cardHeading: string;
   /** Offer (from config/offers.ts) the price card starts with. */
@@ -27,6 +29,8 @@ export const homeSeasons: HomeSeason[] = [
     months: [1, 2],
     valueProp:
       "Overflowing gutters? See your price and book a cleaning online in about a minute.",
+    valuePropOff:
+      "Overflowing gutters? Tell us the job and where, and we will reply with a price.",
     cardHeading: "See your price and book",
     offer: "gutter-cleaning",
     featured: [
@@ -45,6 +49,8 @@ export const homeSeasons: HomeSeason[] = [
     months: [11, 12],
     valueProp:
       "Gutters cleared before the storms and holiday lights hung for the season. See your price and book online in about a minute.",
+    valuePropOff:
+      "Gutters cleared before the storms and holiday lights hung for the season.",
     cardHeading: "See your price and book",
     offer: "gutter-cleaning",
     featured: [
@@ -80,6 +86,8 @@ export const homeSeasons: HomeSeason[] = [
     months: [6, 7, 8],
     valueProp:
       "Summer jobs: solar panels, windows, dryer vents, soft washing and yard work, booked online at a set price.",
+    valuePropOff:
+      "Summer jobs: solar panels, windows, dryer vents, soft washing and yard work.",
     cardHeading: "See your price and book",
     offer: "solar-panel-cleaning",
     featured: [

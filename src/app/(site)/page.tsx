@@ -85,8 +85,8 @@ export default async function HomePage() {
         aria-labelledby="hero-heading"
         className="surface-dark relative overflow-hidden bg-navy text-white"
       >
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 pt-10 pb-14 sm:px-6 sm:pt-16 sm:pb-20 lg:grid-cols-[1.15fr_1fr] lg:gap-x-12">
-          <div className="lg:self-start lg:pt-10">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 pt-10 pb-14 sm:px-6 sm:pt-16 sm:pb-20 lg:grid-cols-[1.15fr_1fr] lg:gap-x-12 lg:gap-y-6">
+          <div className="lg:self-end">
             {/* One H1: the Google category and base city, then a friendly line. */}
             <h1 id="hero-heading">
               <span className="block text-lg tracking-wide text-sky sm:text-xl">
@@ -97,8 +97,24 @@ export default async function HomePage() {
                 {homeCopy.heroLine}
               </span>
             </h1>
-            <p className="mt-5 max-w-xl font-display text-xl text-white sm:text-2xl">
-              {season.valueProp}
+          </div>
+          {/* The estimate form: right under the headline on phones, beside it
+              on wide screens. */}
+          <div
+            id="estimate"
+            className="surface-light mx-auto w-full max-w-xl scroll-mt-24 text-navy lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-none lg:self-center"
+          >
+            <QuoteRequest
+              source="home-hero"
+              compact
+              heading={homeCopy.heroFormHeading}
+            />
+          </div>
+          <div className="lg:self-start">
+            <p className="max-w-xl font-display text-xl text-white sm:text-2xl">
+              {jobsOnline()
+                ? season.valueProp
+                : (season.valuePropOff ?? season.valueProp)}
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <CallButton location="hero" className="text-lg" />
@@ -138,17 +154,6 @@ export default async function HomePage() {
                 .
               </p>
             ) : null}
-          </div>
-          {/* The estimate form, right next to the headline. */}
-          <div
-            id="estimate"
-            className="surface-light mx-auto w-full max-w-xl scroll-mt-24 text-navy lg:max-w-none lg:self-center"
-          >
-            <QuoteRequest
-              source="home-hero"
-              compact
-              heading={homeCopy.heroFormHeading}
-            />
           </div>
         </div>
       </section>

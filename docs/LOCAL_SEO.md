@@ -86,10 +86,10 @@ The job and city come after the colon so each request gets its own thread.
 The form needs these settings in Vercel (Settings, Environment Variables,
 Production), then a redeploy:
 
-| Setting            | Needed? | What                                                                                                                      |
-| ------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `RESEND_API_KEY`   | Yes     | API key from resend.com (Sending access). Until it is set, the site shows a "Text us your photos" box instead of the form |
-| `QUOTE_TO_EMAIL`   | No      | Where requests go. Default: the business email                                                                            |
-| `QUOTE_FROM_EMAIL` | No      | The sender, on a domain verified in Resend. Needed only to email customers a copy                                         |
+| Setting            | Needed? | What                                                                                                                                                                                                       |
+| ------------------ | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `RESEND_API_KEY`   | Yes     | API key from resend.com (Sending access). Until it is set, the English pages show a short form that opens a filled-in text or email to you (same subject), and the other languages show a text-or-call box |
+| `QUOTE_TO_EMAIL`   | No      | Where requests go. Default: the business email                                                                                                                                                             |
+| `QUOTE_FROM_EMAIL` | No      | The sender, on a domain verified in Resend. Needed only to email customers a copy                                                                                                                          |
 
 Never paste a key into the code or a chat; it goes only in Vercel.

@@ -2,17 +2,18 @@ import { business } from "@config/business";
 import type { Translation } from "@/content/i18n";
 import { quoteFormLive } from "@/lib/email";
 import { Actions } from "@/components/intl/Buttons";
-import { CallButton, TextButton } from "@/components/ui/buttons";
 import { Keep } from "@/components/ui/Keep";
+import { QuoteByMessage } from "./QuoteByMessage";
 import { QuoteForm } from "./QuoteForm";
 
 const box = "rounded-card bg-white p-6 ring-1 ring-line sm:p-8";
 
 /**
- * The photo quote form, or, while quote email is not set up, a box that
- * asks people to text or call instead. Without email the form can only
- * fail, so nobody types out a request that never arrives. Server only:
- * it reads the email settings at build time.
+ * The photo quote form, or, while quote email is not set up, a short form
+ * that opens a filled-in text or email to us (QuoteByMessage; translated
+ * pages get a text-or-call box). Without email the full form could only
+ * fail, so nobody types out a request that never arrives. Server only: it
+ * reads the email settings at build time.
  */
 export function QuoteRequest({
   source = "quote-page",
@@ -41,49 +42,15 @@ export function QuoteRequest({
       />
     );
   const id = `${source}-reach-us`;
+  // English pages get a short form that opens a filled-in text or email.
   return t ? (
     <TranslatedBox t={t} id={id} source={source} />
   ) : (
-    <EnglishBox id={id} location={`${source}-fallback`} />
-  );
-}
-
-function EnglishBox({ id, location }: { id: string; location: string }) {
-  const phone = (
-    <a href={`tel:${business.phone.e164}`} className="font-semibold underline">
-      <Keep className="whitespace-nowrap">{business.phone.display}</Keep>
-    </a>
-  );
-  return (
-    <section aria-labelledby={id} className={box}>
-      <h2 id={id} className="text-2xl">
-        {business.phone.texts ? "Text us your photos" : "Call us for a price"}
-      </h2>
-      <p className="mt-3">
-        {business.phone.texts ? (
-          <>
-            Text a few photos of the job and your city or ZIP code to {phone},
-            and we will reply with a price. Or call and we will take your
-            details over the phone.
-          </>
-        ) : (
-          <>Call {phone} and we will take your details over the phone.</>
-        )}
-      </p>
-      {business.email ? (
-        <p className="mt-3">
-          You can also email photos to{" "}
-          <a href={`mailto:${business.email}`} className="underline">
-            <Keep>{business.email}</Keep>
-          </a>
-          .
-        </p>
-      ) : null}
-      <div className="mt-6 flex flex-wrap gap-3">
-        <TextButton location={`${location}-text`} />
-        <CallButton location={location} outline="light" />
-      </div>
-    </section>
+    <QuoteByMessage
+      source={source}
+      defaultService={defaultService}
+      heading={heading ?? `Get a ${business.freeQuotes ? "free " : ""}estimate`}
+    />
   );
 }
 
