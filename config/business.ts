@@ -410,7 +410,8 @@ export const business: Business = {
 
   // Jacob's links (Dec 8, 2026), the same ones as on the /links page
   // (public/links/index.html). Google is the share link to the profile
-  // itself, so it keeps working after a name change.
+  // itself. Jacob confirmed every link on Dec 10, 2026, and said the name
+  // stays Gutter Guys ("there will be no new name").
   // TODO(owner): add Angi once it exists.
   profiles: {
     googleBusinessProfile: "https://maps.app.goo.gl/VAHy8EWJhXdyYTR3A",
