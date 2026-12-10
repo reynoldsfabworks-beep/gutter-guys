@@ -12,7 +12,10 @@
  *    "es-US" in /es, from config/languages.ts), a <title>, a meta
  *    description and a canonical link
  *  - no unfinished placeholders ("[YOUR", "TODO", "lorem") in the visible HTML
- *  - the phone number shown matches config (one consistent NAP everywhere)
+ *  - one consistent NAP everywhere, read from config/business.ts: the phone
+ *    is shown, and only ever as "(510) 371-4872"; the only email shown is
+ *    the business email; the business JSON-LD has the same name, phone
+ *    and email
  *  - every <img> has an alt attribute (empty alt only for decorative images)
  *  - every link that opens a new tab says so to screen readers
  *  - every translated page says calls and visits are in English
@@ -39,7 +42,22 @@ function stop(message) {
   console.error(message);
   process.exit(1);
 }
-const PHONE = "(510) 371-4872";
+/** Name, phone and email, read from config/business.ts (NAP). */
+const businessSource = await readFile(
+  join(process.cwd(), "config/business.ts"),
+  "utf8",
+);
+const NAME = businessSource.match(/^  name: "([^"]+)"/m)?.[1];
+const PHONE = businessSource.match(/^    display: "([^"]+)"/m)?.[1];
+const E164 = businessSource.match(/^    e164: "([^"]+)"/m)?.[1];
+const EMAIL = businessSource.match(/^  email: "([^"]+)"/m)?.[1];
+if (!NAME || !PHONE || !E164)
+  stop("check-html: could not read the name and phone in config/business.ts.");
+const digits = E164.replace(/\D/g, "").slice(-10);
+/** The same number written any other way: 510-371-4872, 510.371.4872... */
+const otherPhone = new RegExp(
+  `${digits.slice(0, 3)}[\\s.-]?${digits.slice(3, 6)}[\\s.-]?${digits.slice(6)}`,
+);
 
 /**
  * The translated folders and their <html lang>, read from
@@ -133,8 +151,17 @@ for (const file of files) {
         const nodes = Array.isArray(node["@graph"]) ? node["@graph"] : [node];
         for (const n of nodes) {
           if (!n["@type"]) failures.push(`${name}: JSON-LD node missing @type`);
-          if (n["@type"] === "HomeAndConstructionBusiness" && n.telephone)
+          if (n["@type"] === "HomeAndConstructionBusiness" && n.telephone) {
             hasBusiness = true;
+            if (n.name !== NAME || n.telephone !== E164)
+              failures.push(
+                `${name}: business JSON-LD name or phone differs from config (${n.name}, ${n.telephone})`,
+              );
+            if (EMAIL && n.email && n.email !== EMAIL)
+              failures.push(
+                `${name}: business JSON-LD email differs from config (${n.email})`,
+              );
+          }
         }
       }
     } catch (err) {
@@ -183,6 +210,15 @@ for (const file of files) {
   }
   if (!html.includes(PHONE))
     failures.push(`${name}: phone number ${PHONE} not shown`);
+  const odd = text.match(otherPhone);
+  if (odd)
+    failures.push(
+      `${name}: phone written as "${odd[0]}"; write it as ${PHONE} everywhere`,
+    );
+  for (const email of text.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g) ?? []) {
+    if (email !== EMAIL && !/@example\.(com|org)$/.test(email))
+      failures.push(`${name}: email "${email}" is not the business email`);
+  }
 
   for (const img of html.match(/<img\b[^>]*>/g) ?? []) {
     if (!/\salt="/.test(img))

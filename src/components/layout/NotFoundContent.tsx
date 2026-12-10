@@ -7,7 +7,7 @@ import { mainNav } from "@/lib/nav";
 
 /** The 404 message, used by (site)/not-found.tsx and global-not-found.tsx. */
 export function NotFoundContent() {
-  const links = [{ href: "/", label: "Home" }, ...mainNav];
+  const links = mainNav;
   return (
     <section
       aria-labelledby="nf-heading"

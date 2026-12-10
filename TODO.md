@@ -264,6 +264,14 @@ hides itself until you fill it in. Most edits are in `config/business.ts`.
     told within 30 days of the cleaning.
 25. **Old domain.** If you had a previous domain, add it to the Vercel project
     and list it in `OLD_DOMAINS` so it 301s to the new one.
+26. **Local search values** (`config/business.ts`, see `docs/LOCAL_SEO.md`):
+    confirm `categories.primary` matches your Google profile's primary
+    category word for word and copy in your additional categories;
+    `googleRating` (stars, review count and the date you copied them),
+    `familyOwned` (only if true) and `mapEmbedUrl` (Google Maps, Share,
+    Embed a map). Each one stays hidden on the site until it is filled in.
+27. **Service card photos** (`servicePhotos` in `config/photos.ts`): one real
+    job photo per main service for the cards on the home and services pages.
 
 ## Logo
 

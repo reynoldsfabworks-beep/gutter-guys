@@ -28,3 +28,21 @@ export const beforeAfter: BeforeAfter | null = null;
 
 /** Job photos shown on the gutter cleaning page (up to 3). */
 export const jobPhotos: Photo[] = [];
+
+/**
+ * One photo per service card (home and services pages), by service slug, for
+ * example:
+ *
+ *   "gutter-cleaning": {
+ *     src: "/photos/gutter-cleaning-fremont.jpg",
+ *     width: 1600,
+ *     height: 1200,
+ *     alt: "Gutter Guys clearing packed leaves from a two-story gutter in Fremont",
+ *   },
+ *
+ * Until a service has one, its card shows only its icon. Photos load lazily
+ * and are resized by Next.js, so a 1600px-wide JPEG is fine.
+ *
+ * TODO(owner): add a real photo of your own work for each main service.
+ */
+export const servicePhotos: Partial<Record<string, Photo>> = {};

@@ -21,6 +21,14 @@ const businessKinds: Record<
   },
 };
 
+/**
+ * Every estimate form email's subject starts with this, so one Gmail filter
+ * (Subject: "Form submission from estimate form") catches them all. The job
+ * and city follow it, so each request gets its own thread instead of Gmail
+ * stacking every lead into one conversation.
+ */
+export const ESTIMATE_SUBJECT = "Form submission from estimate form";
+
 export function formatQuoteEmail(
   d: QuoteData,
   photoCount: number,
@@ -38,6 +46,7 @@ export function formatQuoteEmail(
         ? `New ${kind.what} from the ${business.name} website (${kind.note})`
         : `New quote request from the ${business.name} website`,
     "",
+    `Form:     estimate form (${d.source})`,
     `Name:     ${d.name}`,
     `Phone:    ${d.phone || "(not given)"}`,
     `Email:    ${d.email || "(not given)"}`,
@@ -60,11 +69,10 @@ export function formatQuoteEmail(
   ].join("\n");
 
   return {
-    subject:
-      `${saved ? "Saved price" : (kind?.subject ?? "Quote request")}: ${service}, ${d.location}`.slice(
-        0,
-        150,
-      ),
+    subject: (saved
+      ? `Saved price: ${service}, ${d.location}`
+      : `${ESTIMATE_SUBJECT}: ${kind ? `${kind.subject}, ` : ""}${service}, ${d.location}`
+    ).slice(0, 150),
     text,
   };
 }

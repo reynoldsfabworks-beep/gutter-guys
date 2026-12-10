@@ -1021,7 +1021,7 @@ export const serviceContent: Record<string, ServiceContent> = {
 
   "yard-care-and-landscaping": {
     heading: "Yard care and basic landscaping",
-    title: "Yard Care, Leaf Removal and Landscaping in the Bay Area",
+    title: "Yard Care and Landscaping in the Bay Area",
     description: `Basic landscaping for Bay Area homes: mowing, trimming, weeding, fresh mulch, and leaf blowing and removal. Call ${business.phone.display}.`,
     answer:
       "Yard care and basic landscaping covers the regular jobs that keep a yard tidy: mowing, trimming, pulling weeds, spreading fresh mulch, and blowing, mulching or hauling away fallen leaves. In the Bay Area, a fall leaf cleanup pairs well with a gutter cleaning, since the same trees fill both.",
@@ -1384,7 +1384,7 @@ export const serviceContent: Record<string, ServiceContent> = {
 
   "welding-repairs": {
     heading: "Welding repairs",
-    title: "Welding Repairs for Gates, Railings and Metal Around the Home",
+    title: "Gate and Railing Welding Repairs in the Bay Area",
     description: `Welding repairs for broken metal gates, railings, fences, brackets and yard equipment at Bay Area homes. Send photos for a quote from ${name}.`,
     answer:
       "Welding repairs fix broken metal around the home and yard: cracked gate frames and hinges, loose railings, snapped fence brackets, and carts, racks and other yard equipment. Most repairs are a weld or two, then grinding and finishing, and often cost less than replacing the whole piece. Photos are enough for a price on most jobs.",

@@ -27,11 +27,11 @@ describe("business structured data", () => {
     expect(node.paymentAccepted).toBe(business.paymentMethods.join(", "));
   });
 
-  it("pairs the brand with its area and service", () => {
+  it("pairs the brand with its Google category and base city", () => {
     expect(node.name).toBe("Gutter Guys");
     expect(node.alternateName).toBeUndefined();
     expect(String(node.description)).toContain(
-      "Gutter Guys, Bay Area gutter cleaning",
+      "Gutter Guys, gutter cleaning service in Newark, CA",
     );
   });
 

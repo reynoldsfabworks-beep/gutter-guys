@@ -62,7 +62,11 @@ export function withPrice(
     endings
       .map((e) => `${base} ${e}`)
       .find((d) => d.length <= MAX_DESCRIPTION) ?? meta.description;
-  return { title: `${meta.title}, From ${price}`, description };
+  // The price goes in the title only while the whole title still fits in
+  // search results (about 60 characters).
+  const priced = `${meta.title}, From ${price}`;
+  const title = `${priced}${titleSuffix}`.length <= 60 ? priced : meta.title;
+  return { title, description };
 }
 
 export function fullTitle(

@@ -12,6 +12,7 @@ import { LicenseNotice } from "@/components/business/LicenseNotice";
 import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
 import { LanguageItems } from "@/components/layout/Language";
 import { brandLine, pages } from "@/content/pages";
+import { serviceAreaLine } from "@/lib/nap";
 import { countyPath } from "@/lib/areas";
 import { formatHours } from "@/lib/hours";
 import { bayAreaYear } from "@/lib/season";
@@ -61,14 +62,7 @@ export async function SiteFooter() {
           {/* Name, area and phone: identical wherever they appear. */}
           <address className="mt-6 grid gap-1 not-italic">
             <strong className="text-white">{brandLine}</strong>
-            <span className="text-steel-light">
-              Based in {business.baseCity}, {business.state}. Serving the{" "}
-              {business.region}
-              {business.travelRadius
-                ? ` and cities within ${business.travelRadius}`
-                : " and nearby counties"}
-              .
-            </span>
+            <span className="text-steel-light">{serviceAreaLine}</span>
             <CallLink
               location="footer"
               className="mt-2 font-display text-2xl text-sky no-underline hover:underline"

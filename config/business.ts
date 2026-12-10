@@ -116,6 +116,27 @@ export type Business = {
    */
   googleReviewUrl: string;
   /**
+   * The categories on your Google Business Profile, word for word as Google
+   * writes them. The primary one leads the home page title ("Gutter Cleaning
+   * Service in Newark, CA") and the footer. Keep them the same as the profile.
+   */
+  categories: { primary: string; additional: string[] };
+  /**
+   * Your star rating and number of reviews on Google, copied from the
+   * profile, with the date you copied them. Shown in the home page trust row
+   * only when set. Update it when it changes; never type a rating you can't
+   * see on Google.
+   */
+  googleRating?: { stars: number; count: number; asOf: string };
+  /** True only if the business is family-owned. Shown in the trust row when true. */
+  familyOwned?: boolean;
+  /**
+   * The map from your Google Business Profile: on Google Maps, open your
+   * profile, tap Share, then Embed a map, and copy the address inside
+   * src="...". While empty, the home page map shows the base city.
+   */
+  mapEmbedUrl: string;
+  /**
    * How customers can pay, for the "Job done" text on the owner page, e.g.
    * "Zelle or Venmo to (510) 371-4872, or cash". Empty leaves it out.
    */
@@ -247,9 +268,10 @@ export const business: Business = {
   // "Reynolds Fabworks LLC, doing business as Gutter Guys".
   legalName: "Reynolds Fabworks LLC",
 
-  // Jacob confirmed Newark (Dec 4, 2026). Used in the structured data, the
-  // footer, llms.txt and lower on the home page; titles and the home H1 say
-  // "Bay Area" instead.
+  // Jacob confirmed Newark (Dec 4, 2026). Titles and H1s lead with the
+  // service and "Newark, CA" for local search (Dec 10, 2026), and the
+  // footer, contact page, map block and structured data use it too
+  // (src/lib/nap.ts).
   baseCity: "Newark",
   state: "CA",
   region: "San Francisco Bay Area",
@@ -427,6 +449,22 @@ export const business: Business = {
   // (Dec 8, 2026): show the review buttons now, link them once Google has
   // verified the profile.
   googleReviewUrl: "",
+
+  // From docs/GOOGLE_PROFILE_KIT.md. TODO(owner): check that the primary
+  // category matches your Google profile, and list any additional categories
+  // you picked there, word for word (they are not shown until then).
+  categories: { primary: "Gutter cleaning service", additional: [] },
+
+  // TODO(owner): your Google star rating and review count, once Google shows
+  // them, e.g. { stars: 4.9, count: 12, asOf: "2027-01-15" }.
+  googleRating: undefined,
+
+  // TODO(owner): true only if Gutter Guys is family-owned.
+  familyOwned: undefined,
+
+  // TODO(owner): the "Embed a map" address from your Google profile (see the
+  // note on mapEmbedUrl above). Until then the map shows Newark, CA.
+  mapEmbedUrl: "",
 
   // Jacob (Dec 4, 2026): "I take any and all payment methods." The "Job
   // done" text on /admin says "You can pay by <this>."

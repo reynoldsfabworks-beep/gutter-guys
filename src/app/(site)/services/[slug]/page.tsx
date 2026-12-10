@@ -23,7 +23,8 @@ import { serviceKeywords } from "@/content/keywords";
 import { serviceContent } from "@/content/services";
 import { faqSchema, serviceSchema } from "@/lib/schema";
 import { ctaFor, jobsOnline } from "@/lib/cta";
-import { pageMetadata, withPrice } from "@/lib/seo";
+import { pageMetadata, withPrice, titleSuffix } from "@/lib/seo";
+import { localHeading, localServiceTitle } from "@/lib/nap";
 import { startingPriceFor } from "@/lib/startingPrice";
 import {
   hasServicePrice,
@@ -72,12 +73,15 @@ export async function generateMetadata({
   const data = load((await params).slug);
   if (!data) return {};
   const slug = data.service.slug;
+  const price = startingPriceFor(slug);
   return pageMetadata({
     ...withPrice(
       { title: data.content.title, description: data.content.description },
-      startingPriceFor(slug),
+      price,
       jobsOnline() && ctaFor(slug).href.startsWith("/book"),
     ),
+    // Leads with the service and the base city (local search).
+    title: localServiceTitle(data.content.title, price, titleSuffix),
     path: `/services/${slug}`,
     keywords: serviceKeywords(data.service),
   });
@@ -102,7 +106,7 @@ export default async function ServicePage({
       {faqs.length > 0 ? <JsonLd data={faqSchema(faqs)} /> : null}
 
       <PageIntro
-        heading={content.heading}
+        heading={localHeading(content.heading)}
         answer={content.answer}
         eyebrow={
           service.group === "gutters"

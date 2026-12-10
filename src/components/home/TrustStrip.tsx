@@ -9,6 +9,7 @@ import {
   MapIcon,
   PhoneIcon,
   ShieldIcon,
+  StarIcon,
 } from "@/components/ui/icons";
 import { CallLink } from "@/components/ui/CallLink";
 import { formatHours } from "@/lib/hours";
@@ -19,19 +20,51 @@ import { discountHeadline } from "@/lib/seniorMilitary";
 type Fact = { icon: ReactNode; text: ReactNode };
 
 /**
- * Only real facts from config/business.ts. License, insurance, years and
- * ratings appear only when they are filled in.
+ * Only real facts from config/business.ts. The Google rating, family-owned,
+ * license, insurance and the year we started appear only when filled in.
  */
 export function trustFacts(): Fact[] {
   const core = counties.filter((c) => c.tier === "core").length;
   const nearby = counties.length - core;
-  // No base city here: Jacob wants the region first (Dec 2026).
-  const facts: Fact[] = [
-    {
-      icon: <MapIcon className="size-5" />,
-      text: `${core === 9 ? "All 9" : core} Bay Area counties${nearby > 0 ? ` + ${nearby} nearby` : ""}`,
-    },
-  ];
+  const facts: Fact[] = [];
+  // Copied by hand from the Google Business Profile: the whole profile's
+  // average and count, never an average of reviews picked for this site.
+  const rating = business.googleRating;
+  const profile = business.profiles.googleBusinessProfile.trim();
+  if (rating && rating.count > 0) {
+    const text = `${rating.stars.toFixed(1)} stars on Google (${rating.count} ${rating.count === 1 ? "review" : "reviews"})`;
+    facts.push({
+      icon: <StarIcon className="size-5" />,
+      text: profile ? (
+        <a
+          href={profile}
+          target="_blank"
+          rel="noopener"
+          className="text-navy no-underline hover:underline"
+        >
+          {text}
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      ) : (
+        text
+      ),
+    });
+  }
+  if (business.foundedYear)
+    facts.push({
+      icon: <CalendarIcon className="size-5" />,
+      text: `Since ${business.foundedYear}`,
+    });
+  if (business.familyOwned)
+    facts.push({
+      icon: <CheckIcon className="size-5" />,
+      text: "Family-owned",
+    });
+  // The base city has its own section on the home page, with the map.
+  facts.push({
+    icon: <MapIcon className="size-5" />,
+    text: `${core === 9 ? "All 9" : core} Bay Area counties${nearby > 0 ? ` + ${nearby} nearby` : ""}`,
+  });
   if (business.hours?.length)
     facts.push({
       icon: <ClockIcon className="size-5" />,
@@ -54,11 +87,6 @@ export function trustFacts(): Fact[] {
       icon: <ShieldIcon className="size-5" />,
       text: promise.short,
     });
-  if (business.foundedYear)
-    facts.push({
-      icon: <CalendarIcon className="size-5" />,
-      text: `Since ${business.foundedYear}`,
-    });
   if (discountHeadline)
     facts.push({
       icon: <CheckIcon className="size-5" />,
@@ -71,8 +99,8 @@ export function trustFacts(): Fact[] {
         </Link>
       ),
     });
-  // No star average: the site shows reviews the owner picks, so an average
-  // of them could overstate the rating (FTC review rule). See the reviews section.
+  // The only star average is Google's own (above): the site shows reviews the
+  // owner picks, so an average of those could overstate the rating (FTC rule).
   facts.push({
     icon: <PhoneIcon className="size-5" />,
     text: (

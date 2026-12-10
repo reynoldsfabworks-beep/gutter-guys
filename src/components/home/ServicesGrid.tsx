@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { servicePhotos } from "@config/photos";
 import {
   enabledServices,
   handyman,
@@ -53,11 +55,22 @@ export function ServicesGrid({
         const from = startingPriceFor(s.slug);
         const cta = ctaFor(s.slug);
         const priced = jobsOnline() && cta.href.startsWith("/book");
+        const photo = servicePhotos[s.slug];
         return (
           <li
             key={s.slug}
-            className="relative flex h-full flex-col rounded-card border border-line bg-white p-5 text-navy shadow-sm transition-shadow hover:shadow-md sm:p-6"
+            className="relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-white p-5 text-navy shadow-sm transition-shadow hover:shadow-md sm:p-6"
           >
+            {photo ? (
+              <Image
+                src={photo.src}
+                width={photo.width}
+                height={photo.height}
+                alt={photo.alt}
+                sizes={`(min-width: 1024px) ${wide ? "270px" : "360px"}, (min-width: 640px) 50vw, 100vw`}
+                className="-mx-5 -mt-5 mb-5 aspect-[4/3] w-[calc(100%+2.5rem)] max-w-none object-cover sm:-mx-6 sm:-mt-6 sm:w-[calc(100%+3rem)]"
+              />
+            ) : null}
             <div className="flex items-center gap-4 sm:block">
               <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-sky text-navy">
                 <ServiceIcon name={s.icon} className="size-7" />

@@ -36,7 +36,7 @@ export const quoteRetentionMonths = 12;
 export type LegalDoc = { updated: string; sections: ContentSection[] };
 
 export const privacyPolicy: LegalDoc = {
-  updated: "2026-12-04",
+  updated: "2026-12-10",
   sections: [
     {
       heading: "Who is responsible for your information?",
@@ -146,6 +146,9 @@ export const privacyPolicy: LegalDoc = {
         ),
         p(
           'You can turn them off at any time: choose "Don\'t count my visit" under the "Cookie settings" link at the bottom of every page. If your browser sends a Global Privacy Control or Do Not Track signal, they stay off unless you turn them on yourself. The cookie policy has the details.',
+        ),
+        p(
+          'The map of where we are based stays off until you choose "Show the map". Only then does it load from Google Maps, which may set its own cookies under Google\'s privacy policy.',
         ),
       ],
     },
@@ -420,13 +423,16 @@ export const termsOfUse: LegalDoc = {
 };
 
 export const cookiePolicy: LegalDoc = {
-  updated: "2026-12-04",
+  updated: "2026-12-10",
   sections: [
     {
       heading: "Does this site use cookies?",
       blocks: [
         p(
-          `Not for visitors. ${name} does not set cookies for people using this website. There are no advertising, social media or tracking cookies, and no embedded videos, maps or chat widgets that could set their own.`,
+          `Not for visitors. ${name} does not set cookies for people using this website. There are no advertising, social media or tracking cookies, and no embedded videos or chat widgets that could set their own.`,
+        ),
+        p(
+          `Some pages have a map of where we are based. It stays off until you choose "Show the map". If you do, the map loads from Google Maps, which may set its own cookies and receives your IP address, under Google's privacy policy. Nothing from Google loads if you do not choose to show it.`,
         ),
         p(
           `The one cookie on the site is "gg_owner", a sign-in cookie for the owner's calendar page. Only the business owner gets it, when they sign in with the owner password. It is needed for that page to work, is sent only to the calendar's own server address, and lasts 30 days or until the owner signs out.`,

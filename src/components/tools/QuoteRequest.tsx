@@ -18,11 +18,17 @@ export function QuoteRequest({
   source = "quote-page",
   defaultService,
   t,
+  compact,
+  heading,
 }: {
   source?: string;
   defaultService?: string;
   /** A translated page's words; English without it. */
   t?: Translation;
+  /** The short form, for the home page hero (see QuoteForm). */
+  compact?: boolean;
+  /** A heading for the form; the text-us box has its own. */
+  heading?: string;
 }) {
   if (quoteFormLive())
     return (
@@ -30,6 +36,8 @@ export function QuoteRequest({
         source={source}
         defaultService={defaultService}
         words={t?.quoteForm}
+        compact={compact}
+        heading={heading}
       />
     );
   const id = `${source}-reach-us`;

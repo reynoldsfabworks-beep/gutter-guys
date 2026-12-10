@@ -6,7 +6,11 @@ import { Section } from "@/components/layout/Section";
 import { CallLink } from "@/components/ui/CallLink";
 import { FindUsOnline, findUsEn } from "@/components/business/FindUsOnline";
 import { LicenseNotice } from "@/components/business/LicenseNotice";
-import { MainActions, QuoteButton } from "@/components/ui/buttons";
+import { MainActions } from "@/components/ui/buttons";
+import { BasedIn } from "@/components/business/BasedIn";
+import { QuoteRequest } from "@/components/tools/QuoteRequest";
+import { basePlace, serviceAreaLine } from "@/lib/nap";
+import { quoteFormLive } from "@/lib/email";
 import { ClockIcon, MapIcon, PhoneIcon } from "@/components/ui/icons";
 import { brandLine, pages } from "@/content/pages";
 import { legalNameLine } from "@/lib/format";
@@ -89,36 +93,36 @@ export default function ContactPage() {
               <MapIcon className="mt-1 size-5 shrink-0" />
               <span>
                 <span className="block font-semibold">Service area</span>
-                Based in {business.baseCity}, {business.state}. We come to you
-                across the {business.region} and{" "}
+                {serviceAreaLine} We come to you; there is no office or shop to
+                visit.{" "}
                 <Link href="/service-areas" className="underline">
-                  nearby counties
+                  All cities we serve
                 </Link>
-                {business.travelRadius
-                  ? `, in cities within ${business.travelRadius}`
-                  : ""}
-                . There is no office or shop to visit.
               </span>
             </p>
             <LicenseNotice />
           </address>
-          <div className="rounded-card bg-navy p-6 text-white surface-dark">
-            <h3 className="text-2xl">Prefer to write?</h3>
-            <p className="mt-3 text-steel-light">
-              Send the quote form with your city, the job you need done and a
-              few photos if you have them
-              {business.email ? (
-                <>
-                  , or email <Keep>{business.email}</Keep>
-                </>
-              ) : null}
-              . We will reply with a price.
-            </p>
-            <div className="mt-6">
-              <QuoteButton tone="dark">Open the quote form</QuoteButton>
-            </div>
+          <div id="estimate" className="scroll-mt-24">
+            <QuoteRequest
+              source="contact"
+              compact
+              heading={`Get a ${business.freeQuotes ? "free " : ""}estimate`}
+            />
+            {quoteFormLive() ? (
+              <p className="mt-4">
+                Have photos of the job?{" "}
+                <Link href="/quote" className="font-semibold underline">
+                  Use the full form to add them
+                </Link>
+                .
+              </p>
+            ) : null}
           </div>
         </div>
+      </Section>
+
+      <Section id="area" heading={`Based in ${basePlace}`}>
+        <BasedIn />
       </Section>
 
       <CtaBand location="contact-cta" />

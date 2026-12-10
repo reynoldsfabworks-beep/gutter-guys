@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { business } from "@config/business";
-import { counties } from "@config/areas";
 import { homePageServices } from "@config/services";
 import { WaysToSave } from "@/components/content/WaysToSave";
 import { FaqList } from "@/components/content/FaqList";
@@ -13,14 +12,15 @@ import { TrustStrip } from "@/components/home/TrustStrip";
 import { CtaBand } from "@/components/layout/CtaBand";
 import { Section } from "@/components/layout/Section";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { BasedIn } from "@/components/business/BasedIn";
 import { QuickQuoteCard } from "@/components/tools/QuickQuote";
+import { QuoteRequest } from "@/components/tools/QuoteRequest";
 import { CallButton, QuoteButton, TextButton } from "@/components/ui/buttons";
 import { CheckIcon } from "@/components/ui/icons";
 import { TextLink } from "@/components/ui/TextLink";
 import { getFaqsById } from "@/content/faq";
 import { homeCopy, howItWorks, pages, whyChooseUs } from "@/content/pages";
 import { homeNoteFor, homeSeasonFor } from "@/content/seasonal";
-import { countyPath } from "@/lib/areas";
 import { jobsOnline } from "@/lib/cta";
 import { heroChoices, heroPrices } from "@/lib/heroChoices";
 import { bayAreaMonth } from "@/lib/season";
@@ -30,7 +30,6 @@ import { publicReviews } from "@/lib/publicReviews";
 import { faqSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import { discountHeadline } from "@/lib/seniorMilitary";
-import { Keep } from "@/components/ui/Keep";
 
 const copy = pages.home;
 
@@ -44,8 +43,9 @@ async function currentMonth(): Promise<number> {
 }
 
 /**
- * The home page, kept short: who we are, what we do, what customers say,
- * how it works, price and area, a few questions, then call or book.
+ * The home page, kept short: what we do and where (with the estimate form),
+ * quick facts, services, what customers say, how it works, price, where we
+ * are based (with the map), questions before you call, then call or book.
  */
 export default async function HomePage() {
   const reviews = await publicReviews();
@@ -67,7 +67,6 @@ export default async function HomePage() {
     )
     .slice(0, 4);
   const faqs = getFaqsById(["cost", "book-online", "how-often", "areas"]);
-  const coreCounties = counties.filter((c) => c.tier === "core");
 
   // Alternate white and off-white down the page, whatever is shown.
   const tones = ["white", "off-white"] as const;
@@ -86,41 +85,23 @@ export default async function HomePage() {
         aria-labelledby="hero-heading"
         className="surface-dark relative overflow-hidden bg-navy text-white"
       >
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 pt-10 pb-14 sm:px-6 sm:pt-16 sm:pb-20 lg:grid-cols-[1.3fr_1fr] lg:gap-x-10 lg:gap-y-8">
-          <div className="lg:self-end">
-            <h1
-              id="hero-heading"
-              className="text-[2.6rem] leading-[1.02] sm:text-6xl"
-            >
-              <span className="text-sky">
-                <Keep>{business.name}</Keep>,
-              </span>{" "}
-              {homeCopy.heroLine}
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 pt-10 pb-14 sm:px-6 sm:pt-16 sm:pb-20 lg:grid-cols-[1.15fr_1fr] lg:gap-x-12">
+          <div className="lg:self-start lg:pt-10">
+            {/* One H1: the Google category and base city, then a friendly line. */}
+            <h1 id="hero-heading">
+              <span className="block text-lg tracking-wide text-sky sm:text-xl">
+                {homeCopy.heroKicker}
+                <span className="sr-only">{": "}</span>
+              </span>
+              <span className="mt-3 block text-[2.5rem] leading-[1.04] sm:text-6xl">
+                {homeCopy.heroLine}
+              </span>
             </h1>
             <p className="mt-5 max-w-xl font-display text-xl text-white sm:text-2xl">
               {season.valueProp}
             </p>
-          </div>
-          {/* On phones the price card comes right after the headline. */}
-          <QuickQuoteCard
-            id="hero-quote"
-            heading={jobsOnline() ? season.cardHeading : "Get your price"}
-            intro={
-              jobsOnline()
-                ? heroPrices(choices) ||
-                  "Pick the job and enter your ZIP code to see your price and open times."
-                : "Pick the job and enter your ZIP code to start. You get a price before any work starts."
-            }
-            choices={choices}
-            className="mx-auto w-full max-w-md lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center lg:justify-self-end"
-          />
-          <div className="grid gap-5 lg:self-start">
-            <div className="flex flex-wrap gap-3">
-              <CallButton
-                location="hero"
-                className="text-lg"
-                outline={jobsOnline() ? "dark" : undefined}
-              />
+            <div className="mt-7 flex flex-wrap gap-3">
+              <CallButton location="hero" className="text-lg" />
               <TextButton
                 location="hero-text"
                 tone="dark"
@@ -128,7 +109,7 @@ export default async function HomePage() {
               />
             </div>
             {note ? (
-              <p className="max-w-xl text-lg text-steel-light">
+              <p className="mt-6 max-w-xl text-lg text-steel-light">
                 <span className="font-semibold text-white">{note.lead}:</span>{" "}
                 {note.text}{" "}
                 {note.offer && jobsOnline() ? (
@@ -157,6 +138,17 @@ export default async function HomePage() {
                 .
               </p>
             ) : null}
+          </div>
+          {/* The estimate form, right next to the headline. */}
+          <div
+            id="estimate"
+            className="surface-light mx-auto w-full max-w-xl scroll-mt-24 text-navy lg:max-w-none lg:self-center"
+          >
+            <QuoteRequest
+              source="home-hero"
+              compact
+              heading={homeCopy.heroFormHeading}
+            />
           </div>
         </div>
       </section>
@@ -203,15 +195,10 @@ export default async function HomePage() {
         </Section>
       ) : null}
 
-      <Section
-        id="cost-area"
-        heading={homeCopy.costAreaHeading}
-        tone={nextTone()}
-      >
-        <div className="grid gap-10 md:grid-cols-2">
+      <Section id="cost" heading={homeCopy.costHeading} tone={nextTone()}>
+        <div className="grid gap-10 md:grid-cols-2 md:items-start">
           <div>
-            <h3 className="text-2xl">{homeCopy.costHeading}</h3>
-            <p className="mt-3 text-lg">{homeCopy.costBody}</p>
+            <p className="text-lg">{homeCopy.costBody}</p>
             <WaysToSave className="mt-5" />
             {discountHeadline ? (
               <p className="mt-4">
@@ -228,28 +215,30 @@ export default async function HomePage() {
               </Link>
             </div>
           </div>
-          <div>
-            <h3 className="text-2xl">{homeCopy.areasHeading}</h3>
-            <p className="mt-3 text-lg" data-answer>
-              {copy.answer}
-            </p>
-            <p className="mt-4">
-              {coreCounties.map((c, i) => (
-                <span key={c.slug}>
-                  <Link href={countyPath(c)} className="underline">
-                    {c.name.replace(/ County$/, "")}
-                  </Link>
-                  {i < coreCounties.length - 1 ? " · " : ""}
-                </span>
-              ))}
-            </p>
-            <p className="mt-4">
-              <Link href="/service-areas" className="font-semibold underline">
-                All cities we serve
-              </Link>
-            </p>
-          </div>
+          <QuickQuoteCard
+            id="price-check"
+            headingLevel="h3"
+            heading={
+              jobsOnline() ? season.cardHeading : homeCopy.costPriceHeading
+            }
+            intro={
+              jobsOnline()
+                ? heroPrices(choices) ||
+                  "Pick the job and enter your ZIP code to see your price and open times."
+                : "Pick the job and enter your ZIP code to start. You get a price before any work starts."
+            }
+            choices={choices}
+            className="w-full"
+          />
         </div>
+      </Section>
+
+      <Section id="area" heading={homeCopy.areasHeading} tone={nextTone()}>
+        <BasedIn>
+          <p className="mt-3 text-lg" data-answer>
+            {copy.answer}
+          </p>
+        </BasedIn>
       </Section>
 
       <Section id="faq" heading={homeCopy.faqHeading} tone={nextTone()}>

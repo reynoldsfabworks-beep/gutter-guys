@@ -8,6 +8,7 @@ import { MainActions } from "@/components/ui/buttons";
 import { CheckIcon } from "@/components/ui/icons";
 import { GoogleLinks } from "@/components/business/GoogleLinks";
 import { brandLine, pages } from "@/content/pages";
+import { basePlace, category } from "@/lib/nap";
 import { pageMetadata } from "@/lib/seo";
 import { Keep } from "@/components/ui/Keep";
 
@@ -95,8 +96,8 @@ export default function AboutPage() {
 
       <Section id="name" heading={`Which ${business.name} is this?`}>
         <p className="max-w-3xl text-lg">
-          This is {brandLine}: gutter cleaning and other home care needs, based
-          in {business.baseCity}, {business.state}, and reachable at{" "}
+          This is {business.name}, a {category} based in {basePlace}, doing
+          gutter cleaning and other home care, and reachable at{" "}
           <Keep>{business.phone.display}</Keep>.
           {business.legalName
             ? ` Our registered business name is ${business.legalName}.`

@@ -7,6 +7,7 @@
  * cleanup) belong in config/business.ts `commitments`, set by the owner.
  */
 import { business } from "@config/business";
+import { basePlace, category, categoryTitle } from "@/lib/nap";
 import { isAlwaysOpen } from "@/lib/hours";
 import { quoteVisitsOnline } from "@/lib/bookingStatus";
 import { enabledServices, handyman } from "@config/services";
@@ -97,10 +98,11 @@ const membershipPriceWords = () =>
     .join(" and ");
 
 /**
- * "Gutter Guys, Bay Area gutter cleaning": the brand always travels with its
- * area and service. Jacob asked for the region, not the base city (Dec 2026).
+ * "Gutter Guys, gutter cleaning service in Newark, CA": the brand always
+ * travels with its Google category and base city (local search, Dec 2026;
+ * this replaced the region-first "Bay Area gutter cleaning").
  */
-export const brandLine = `${business.name}, ${area} gutter cleaning`;
+export const brandLine = `${business.name}, ${category} in ${basePlace}`;
 
 /** The same line for a service page: "Gutter Guys, Bay Area window cleaning". */
 export const serviceBrandLine = (noun: string) =>
@@ -109,22 +111,22 @@ export const serviceBrandLine = (noun: string) =>
 export const pages = {
   home: {
     path: "/",
-    title: `${business.name} | ${area} Gutter & Window Cleaning, Home Care`,
+    title: `${categoryTitle} in ${basePlace} | ${business.name}`,
     absoluteTitle: true,
     // Written short by hand to stay under 160 characters; update it if you
     // turn a service off.
     description: quoteVisitsOnline()
-      ? `Gutter cleaning from ${formatMoney(startingPrice())}, plus windows, dryer vents, soft washing, solar panels, driveways, yard care and holiday lights across the ${area}. Book online.`
-      : `Gutter and window cleaning, dryer vents, soft washing, solar panels, driveways, yard care and holiday lights across the ${area}. ${business.freeQuotes ? "Free quotes: " : "Call or text "}${phone}.`,
+      ? `Gutter cleaning in ${basePlace} from ${formatMoney(startingPrice())}, plus windows, dryer vents, soft washing, solar panels, driveways and yard care across the ${area}. Book online.`
+      : `Gutter cleaning in ${basePlace} and across the ${area}, plus windows, dryer vents, soft washing, solar panels and yard care. ${business.freeQuotes ? "Free quotes: " : "Call or text "}${phone}.`,
     heading: brandLine,
     answer: `${business.name}, based in ${city}, CA, serves homes across the San Francisco Bay Area. We offer ${offerList}. ${quoteVisitsOnline() ? `See prices and book online, or call or text ${phone}.` : `Call ${phone} or request a quote with a few photos.`}`,
   },
   services: {
     path: "/services",
-    title: "Services: Gutters, Windows, Dryer Vents, Soft Washing and More",
+    title: `Gutter & Home Care Services in ${basePlace}`,
     // Written short by hand to stay under 160 characters.
     description: `Gutters, windows, dryer vents, soft washing, solar panels, driveways, yard care, holiday lights, repairs and junk removal from ${business.name} in ${city}, CA.`,
-    heading: "Services",
+    heading: `Gutter and home care services in ${city} and the ${area}`,
     answer: `${business.name} offers ${offerList} across the San Francisco Bay Area. ${
       handyman.enabled
         ? "Describe any other job and we will say if we can help."
@@ -133,16 +135,16 @@ export const pages = {
   },
   serviceAreas: {
     path: "/service-areas",
-    title: "Service Areas: Bay Area Counties and Cities",
+    title: `Gutter Cleaning Service Areas Near ${basePlace}`,
     description: `Where ${business.name} works: all ${coreNames.length} Bay Area counties plus ${nearbyNames.length} nearby counties. Find local notes for your city.`,
-    heading: "Where we work",
+    heading: `Gutter cleaning across the ${area}, from ${city}`,
     answer: `${business.name} works across ${coreNames.length === 9 ? "all nine" : coreNames.length} Bay Area counties: ${formatList(coreNames)}. We also serve the nearby counties of ${formatList(nearbyNames)}${business.travelRadius ? `, and cities within ${business.travelRadius}` : ""}. Pick your county or city below for local notes.`,
   },
   pricing: {
     path: "/pricing",
-    title: "Prices for Gutter Cleaning, Windows and Home Care",
+    title: `Gutter Cleaning & Home Care Prices, ${basePlace}`,
     description: `Starting prices from ${business.name} for gutter and window cleaning, dryer vents, soft washing, solar panels, driveways, yard care and trash cans.`,
-    heading: "Prices",
+    heading: `Gutter cleaning prices in ${city} and the ${area}`,
     answer: pricesVisible()
       ? `Gutter cleaning with ${business.name} starts at ${formatMoney(startingPrice())}, set by your home's size and stories${windowsFrom ? `, and window cleaning at ${formatMoney(windowsFrom)}` : ""}. Every service below has a starting price${visits ? ", and online booking shows your exact price before you book" : ""}. Homes more than ${zoneMiles[0]} miles from ${city} pay a trip fee from ${formatMoney(tripFees[2])}. Plans, packages and neighbor bookings cost less.`
       : `${business.name} prices gutter cleaning by the size of your home in square feet and how many stories it has. Heavy debris and gutters that are hard to reach can add to the price. ${
@@ -153,16 +155,16 @@ export const pages = {
   },
   faq: {
     path: "/faq",
-    title: "Gutter and Window Cleaning FAQ",
-    description: `Answers to common gutter, window and home care questions: how often to clean, cost, timing and gutter guards. From ${brandLine}.`,
-    heading: "Gutter, window and home care questions, answered",
+    title: `Gutter Cleaning FAQ for ${basePlace} Homes`,
+    description: `Answers to common gutter, window and home care questions: how often to clean, cost, timing and gutter guards. From ${business.name} in ${basePlace}.`,
+    heading: `Gutter cleaning questions from ${city} and ${area} homeowners`,
     answer: `Straight answers to the questions Bay Area homeowners ask most about gutters, windows, dryer vents and outdoor cleaning: how often to clean them, what affects the cost, when to book, what gutter guards can and cannot do, and what happens if you wait. If your question is not here, call ${business.name} at ${phone}.`,
   },
   about: {
     path: "/about",
-    title: "About Us",
+    title: `Gutter Cleaning in ${basePlace}: About Us`,
     description: `About ${brandLine}${business.founder ? `, started by ${business.founder.name}` : ""}: gutter and window cleaning and home care across the San Francisco Bay Area.`,
-    heading: `About ${business.name}`,
+    heading: `About ${business.name}, gutter cleaning in ${basePlace}`,
     answer: `${business.name} is a local business based in ${city}, CA, that cleans gutters and windows and helps with other home care needs across the San Francisco Bay Area and nearby counties. ${
       business.founder
         ? `${business.founder.name} started it ${business.founder.reason}.`
@@ -171,25 +173,23 @@ export const pages = {
   },
   contact: {
     path: "/contact",
-    title: "Contact Us",
+    title: `Gutter Cleaning in ${basePlace}: Contact Us`,
     description: `Call ${business.name} at ${phone} for gutter cleaning, window cleaning and home care in the Bay Area, or send a quote request online.`,
-    heading: `Contact ${business.name}`,
+    heading: `Contact ${business.name} for gutter cleaning in ${basePlace}`,
     answer: `Call ${business.name} at ${phone} about gutter cleaning, window cleaning or other home care needs anywhere in the San Francisco Bay Area and nearby counties, or send the quote form and we will get back to you. We are based in ${city}, CA, and we come to you, so there is no office to visit.`,
   },
   book: {
     path: "/book",
-    title: "Book Online at a Set Price",
+    title: `Book Gutter Cleaning Online in ${basePlace}`,
     description: `See your price and book online with ${business.name}: gutter and window cleaning, dryer vents, soft washing, solar panels, driveways and yard care.`,
-    heading: "See your price and book",
+    heading: `See your price and book gutter cleaning in ${basePlace}`,
     answer: `Pick the job, enter a few details such as your home's size, and see your price right away. Then choose a day and a ${windowWords} arrival window. Nothing is due when you book. If the job matches what you entered, that is the price; if not, we tell you before we start and you can say no.`,
   },
   quote: {
     path: "/quote",
-    title: business.freeQuotes
-      ? "Send Photos for a Free Quote"
-      : "Send Photos for a Quote",
+    title: `${business.freeQuotes ? "Free " : ""}Gutter Cleaning Estimate in ${basePlace}`,
     description: `Send ${business.name} a few photos and a short note about the job, here or by text, and we reply with a price${business.freeQuotes ? " at no charge" : ""}.`,
-    heading: "Send photos for a price",
+    heading: `Get a ${free}gutter cleaning estimate in ${basePlace}`,
     answer: `Tell ${business.name} what you need and where, add up to three photos, and we reply with a price${business.freeQuotes ? " at no charge" : ""}. ${business.phone.texts ? `You can also text photos to ${phone}.` : `You can also call ${phone}.`} ${
       visits
         ? "For jobs with a set price, such as gutter cleaning, you can see the price and book online right away."
@@ -198,9 +198,7 @@ export const pages = {
   },
   quoteVisit: {
     path: "/quote/visit",
-    title: business.freeQuotes
-      ? "Book a Free Quote Visit"
-      : "Book a Quote Visit",
+    title: `Book a ${business.freeQuotes ? "Free " : ""}Quote Visit in ${basePlace}`,
     description: `Book a ${free}quote visit with ${business.name} for homes near ${city}: pick a day and a ${windowWords} window, and we look at the job and price it.`,
     heading: `Book a ${free}quote visit`,
     answer: `Pick a day and a ${windowWords} arrival window, and ${business.name} comes to your home, looks at the job and gives you a price${business.freeQuotes ? " at no charge" : ""}. Quote visits are for homes within about ${zoneMiles[0]} miles of ${city}. If you say yes and there is time, we can do the work on the same visit.`,
@@ -215,7 +213,7 @@ export const pages = {
   admin: {
     path: "/admin",
     title: "Owner Page",
-    description: `The ${business.name} owner's page: bookings, repeat plans, time off and customer reviews.`,
+    description: `The owner's page for ${business.name}: bookings, repeat plans, time off and customer reviews.`,
     heading: "Your owner page",
     answer:
       "Every job and quote visit customers book, with their details, plus repeat plans. Block time off so customers cannot book it, ask recent customers for a review, and add real reviews to the home page.",
@@ -243,7 +241,7 @@ export const pages = {
   },
   plans: {
     path: "/plans",
-    title: "Repeat Plans for Gutters, Windows, Lawns and Trash Cans",
+    title: `Repeat Gutter & Home Care Plans, ${basePlace}`,
     description:
       "Put gutters, windows, lawn mowing and trash cans on a schedule. The same weekday each visit, most plans cost less, and you can stop any time.",
     heading: "Repeat plans for your home",
@@ -251,14 +249,14 @@ export const pages = {
   },
   giftCertificates: {
     path: "/gift-certificates",
-    title: "Gift Certificates for Gutter, Window and Home Care",
+    title: `Gutter Cleaning Gift Certificates, ${basePlace}`,
     description: `Give a Bay Area home a clean: ${business.name} gift certificates for gutters, windows, holiday lights and more. Any amount, no expiration and no fees.`,
     heading: "Gift certificates",
     answer: `A ${business.name} gift certificate pays for any job we do: gutters, windows, holiday lights, dryer vents, washing and more. ${callOrText} ${phone} with the amount and who it is for, pay any way you like, and we text you a link to print or forward. It never expires and has no fees.`,
   },
   membership: {
     path: "/membership",
-    title: "Home Care Membership: Gutters, Windows, Vents and Cans",
+    title: `Gutter & Home Care Membership in ${basePlace}`,
     description:
       "One monthly payment covers gutter cleaning, window cleaning, a dryer vent cleaning and trash can cleaning all year. No card on file; stop any time.",
     heading: "Home care membership",
@@ -273,34 +271,34 @@ export const pages = {
   },
   realEstate: {
     path: "/real-estate",
-    title: "Gutter and Window Cleaning for Listings, Move-Ins and Flips",
+    title: `Listing & Move-In Gutter Cleaning, ${basePlace}`,
     description:
       "Gutters, windows, siding and driveways cleaned for listing photos, move-ins, move-outs and flips. Nobody needs to be home. For Bay Area agents and owners.",
-    heading: "Get a home ready to list, flip or move into",
+    heading: `Get a home in ${city} or the ${area} ready to list, flip or move into`,
     answer: `${business.name} gets a home ready for listing photos, inspections, move-ins, move-outs and flips: gutters, windows, siding, driveways, dryer vents and trash cans. Nobody needs to be home, so leave a lockbox or gate code in the booking notes. ${visits ? "Book online to see your price first" : `Call ${phone} for a price`}, and we send photos when we finish.`,
   },
   propertyManagers: {
     path: "/property-managers",
-    title: "Home Care for Rentals, Landlords and Property Managers",
+    title: `Gutter Cleaning for Landlords in ${basePlace}`,
     description:
       "Gutter cleaning, dryer vents, windows and trash cans for Bay Area rentals. Tenants need not be home, and photos come after every job. Repeat plans too.",
-    heading: "Home care for landlords and property managers",
+    heading: `Gutter cleaning and home care for landlords in ${city} and the ${area}`,
     answer: `${business.name} looks after rental homes for landlords and property managers across the Bay Area: gutters before the rains, dryer vents, windows at turnover, trash cans and yard care. Tenants do not need to be home. We send photos when we finish, so you can see the work without driving over.`,
   },
   communities: {
     path: "/hoa-and-apartment-services",
-    title: "Gutter and Window Contracts for HOAs and Apartments",
+    title: `HOA Gutter & Window Contracts in ${basePlace}`,
     description:
       "Yearly service for Bay Area HOAs and apartment complexes: gutters on every building, common-area windows, walkways, trash enclosures and dryer vents.",
-    heading: "Service contracts for HOAs and apartment complexes",
+    heading: `Gutter and window contracts for HOAs and apartments in ${city} and the ${area}`,
     answer: `${business.name} works on a yearly schedule for HOAs, apartment complexes and owners of several properties across the Bay Area: gutters on every building, common-area windows, walkways and stairs, trash enclosures and dryer vents. We look at the property, in person or from photos, then send a price per visit and a schedule for you to approve.`,
   },
   storefronts: {
     path: "/storefront-window-cleaning",
-    title: "Storefront Window Cleaning for Shops and Offices",
+    title: `Storefront Window Cleaning in ${basePlace}`,
     description:
       "Storefront window cleaning for Bay Area shops, cafes, salons and offices: glass and doors, inside and out. Send photos or call for a price per visit.",
-    heading: "Storefront window cleaning",
+    heading: `Storefront window cleaning in ${city} and the ${area}`,
     answer: `${business.name} cleans storefront glass for shops, cafes, salons and small offices across the Bay Area: windows and glass doors, inside and out, with frames and sills wiped. Every storefront is different, so send a few photos or call ${phone} for a price, and tell us how often you want the glass done.`,
   },
   privacy: {
@@ -313,16 +311,16 @@ export const pages = {
   terms: {
     path: "/terms",
     title: "Terms of Use",
-    description: `The terms for using the ${business.name} website: online booking, set prices, repeat plans, quote requests, content you send, links and limits.`,
+    description: `The terms for using this website, run by ${business.name}: online booking, set prices, repeat plans, quote requests, content you send, links and limits.`,
     heading: "Terms of use",
-    answer: `These terms cover your use of the ${business.name} website. A price you book online holds when the job matches what you entered; if it does not, we tell you the new price before we start and you can cancel at no charge. Quote requests do not commit you to anything. Other prices here are guides.`,
+    answer: `These terms cover your use of this website, run by ${business.name}. A price you book online holds when the job matches what you entered; if it does not, we tell you the new price before we start and you can cancel at no charge. Quote requests do not commit you to anything. Other prices here are guides.`,
   },
   cookies: {
     path: "/cookies",
     title: "Cookie Policy",
     description: `${business.name} sets no cookies for visitors. See the two settings this site keeps in your browser and how to change your analytics choice.`,
     heading: "Cookie policy",
-    answer: `The ${business.name} website does not set cookies for visitors. It keeps two small settings in your own browser: your analytics choice and your rain-ready checklist ticks. Vercel Web Analytics, which sets no cookies, counts visits unless you turn it off, and a Global Privacy Control signal turns it off too.`,
+    answer: `This website does not set cookies for visitors. It keeps two small settings in your own browser: your analytics choice and your rain-ready checklist ticks. Vercel Web Analytics, which sets no cookies, counts visits unless you turn it off, and a Global Privacy Control signal turns it off too.`,
   },
   accessibility: {
     path: "/accessibility",
@@ -335,9 +333,15 @@ export const pages = {
 
 /** Home page section headings and short copy. */
 export const homeCopy = {
-  /** The rest of the home page H1, after the brand name. */
-  heroLine: `${area} gutter cleaning`,
-  costAreaHeading: "Prices and where we work",
+  /**
+   * The home page H1, in two parts: the Google category and base city (for
+   * local search), then a friendly line.
+   */
+  heroKicker: `${categoryTitle} in ${basePlace}`,
+  heroLine: "Need a hand with your gutters? Let's talk.",
+  /** The hero form's heading. */
+  heroFormHeading: `Get a ${business.freeQuotes ? "free " : ""}estimate`,
+  costPriceHeading: "Check your price",
   valueProp:
     "Clear gutters before the rain, and a hand with other home care needs.",
   servicesHeading: `What can ${business.name} do for your home?`,
@@ -355,8 +359,8 @@ export const homeCopy = {
           ? ` Gutter cleaning starts at ${formatMoney(startingPrice())}.`
           : ""
       } Request a quote and we will reply with a price for your home.`,
-  areasHeading: `Where does ${business.name} work?`,
-  faqHeading: "Questions homeowners ask",
+  areasHeading: `Based in ${basePlace}, serving the whole ${area}`,
+  faqHeading: "Questions before you call",
   ctaHeading: "Ready for the rain?",
   ctaBody: visits
     ? "See your price and book online in about a minute, or text us photos for a price."

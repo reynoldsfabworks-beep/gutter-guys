@@ -140,6 +140,13 @@ export function businessSchema(b: Business = business): JsonLd {
     };
   const links = sameAs(b);
   if (links.length > 0) node.sameAs = links;
+  // The Google Business Profile, which is where the map pin lives.
+  const map = b.profiles.googleBusinessProfile.trim();
+  if (map) node.hasMap = map;
+  // The Google categories, word for word as on the profile.
+  node.keywords = [b.categories.primary, ...b.categories.additional].join(", ");
+  // No aggregateRating: Google does not allow marking up ratings copied
+  // from Google itself, and the reviews shown here are picked by the owner.
   if (b.pricing.published)
     node.priceRange = `From ${formatMoney(b.pricing.minimumJob)}`;
   if (b.paymentMethods.length > 0)

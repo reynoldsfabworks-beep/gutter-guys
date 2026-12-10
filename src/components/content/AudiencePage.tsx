@@ -22,6 +22,14 @@ import { jobsOnline } from "@/lib/cta";
 import { pricesVisible } from "@/lib/format";
 import { faqSchema } from "@/lib/schema";
 
+/** Short breadcrumb names; the headings carry the city and run long. */
+const crumbs: Record<Audience["key"], string> = {
+  realEstate: "Real estate",
+  propertyManagers: "Landlords and property managers",
+  storefronts: "Storefront windows",
+  communities: "HOAs and apartments",
+};
+
 /**
  * A page for one kind of customer (agents, landlords, storefronts, HOAs):
  * the answer, what we do for them, prices from config, questions and a call
@@ -61,7 +69,7 @@ export function AudiencePage({
       <PageIntro
         heading={copy.heading}
         answer={copy.answer}
-        trail={[{ name: copy.heading, path: copy.path }]}
+        trail={[{ name: crumbs[a.key], path: copy.path }]}
       >
         {quoted ? (
           quotedActions("dark", `${a.key}-intro`)

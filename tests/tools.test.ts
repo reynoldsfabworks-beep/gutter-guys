@@ -166,6 +166,24 @@ describe("quote form validation", () => {
     expect(text).toContain("Location: Fremont");
   });
 
+  it("emails the estimate form with its fixed subject and every field", () => {
+    const parsed = quoteSchema.parse({ ...valid, source: "home-hero" });
+    const { subject, text } = formatQuoteEmail(parsed, 0);
+    expect(subject).toMatch(/^Form submission from estimate form: /);
+    expect(subject).toContain(parsed.location);
+    for (const label of [
+      "Form:",
+      "Name:",
+      "Phone:",
+      "Email:",
+      "Location:",
+      "Service:",
+      "Message:",
+    ])
+      expect(text).toContain(label);
+    expect(text).toContain(parsed.name);
+  });
+
   it("needs the contact consent box ticked", () => {
     expect(quoteSchema.safeParse({ ...valid, consent: "" }).success).toBe(
       false,

@@ -8,7 +8,6 @@ import { getFaqsById } from "@/content/faq";
 import { pages } from "@/content/pages";
 import { formatQuoteEmail } from "@/lib/email";
 import { fromPrice, planFromPrice } from "@/lib/jobPrice";
-import { mainNav } from "@/lib/nav";
 import { indexableRoutes } from "@/lib/routes";
 
 const root = join(__dirname, "..");
@@ -90,7 +89,9 @@ describe("pages for agents, landlords, storefronts and HOAs", () => {
       } as Parameters<typeof formatQuoteEmail>[0],
       0,
     );
-    expect(e.subject).toMatch(/^HOA\/apartment quote: /);
+    expect(e.subject).toMatch(
+      /^Form submission from estimate form: HOA\/apartment quote, /,
+    );
     expect(e.text).toMatch(/HOA or apartment quote request/);
   });
 
@@ -109,14 +110,19 @@ describe("pages for agents, landlords, storefronts and HOAs", () => {
       } as Parameters<typeof formatQuoteEmail>[0],
       2,
     );
-    expect(e.subject).toMatch(/^Storefront quote: /);
+    expect(e.subject).toMatch(
+      /^Form submission from estimate form: Storefront quote, /,
+    );
     expect(e.text).toMatch(/storefront quote request/i);
   });
 });
 
 describe("repeat plans page", () => {
-  it("is listed in the menu and the sitemap", () => {
-    expect(mainNav.map((n) => n.href)).toContain(pages.plans.path);
+  it("is linked from the footer and listed in the sitemap", () => {
+    // The header menu is kept to the main pages; plans live in the footer.
+    expect(
+      readFileSync(join(root, "src/components/layout/SiteFooter.tsx"), "utf8"),
+    ).toContain("pages.plans.path");
     expect(indexableRoutes().map((r) => r.path)).toContain(pages.plans.path);
     expect(existsSync(join(root, "src/app/(site)/plans/page.tsx"))).toBe(true);
   });

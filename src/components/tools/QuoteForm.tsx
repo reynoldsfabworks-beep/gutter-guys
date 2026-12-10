@@ -98,12 +98,21 @@ export function QuoteForm({
   source = "quote-page",
   defaultService = "",
   words: w = quoteFormEn,
+  compact = false,
+  heading,
 }: {
   source?: string;
   /** Service picked to start with; a ?service= link still wins. */
   defaultService?: string;
   /** The form's words; English unless a page passes another language. */
   words?: QuoteFormWords;
+  /**
+   * A shorter form for the home page hero: no photo upload or discount box,
+   * and two columns only when its own box is wide enough.
+   */
+  compact?: boolean;
+  /** A heading at the top of the form, which also names it. */
+  heading?: string;
 }) {
   const uid = useId();
   const formRef = useRef<HTMLFormElement>(null);
@@ -139,6 +148,9 @@ export function QuoteForm({
   }, [status]);
 
   const fieldId = (name: string) => `${uid}-${name}`;
+  // Literal class names, so Tailwind finds them.
+  const cols = compact ? "@sm:grid-cols-2" : "sm:grid-cols-2";
+  const wide = compact ? "@sm:col-span-2" : "sm:col-span-2";
   const describedBy = (name: keyof Errors, hint?: boolean) =>
     [
       errors[name] ? `${fieldId(name)}-error` : "",
@@ -256,44 +268,61 @@ export function QuoteForm({
       encType="multipart/form-data"
       noValidate
       onSubmit={onSubmit}
-      className="grid gap-6 rounded-card bg-white p-5 ring-1 ring-line sm:p-8"
+      aria-labelledby={heading ? fieldId("heading") : undefined}
+      className={`@container grid rounded-card bg-white p-5 ring-1 ring-line ${compact ? "gap-5 text-navy sm:p-6" : "gap-6 sm:p-8"}`}
     >
-      <div ref={summaryRef} tabIndex={-1} aria-live="assertive">
-        {errorList.length > 0 ? (
-          <div className="rounded-lg border-2 border-red-700 bg-red-50 p-4">
-            <h2 className="font-display text-lg text-red-900">
-              {errorList.length === 1 ? w.checkOne : w.checkMany}
-            </h2>
-            <ul className="mt-2 grid gap-1">
-              {errorList.map(([k, msg]) => (
-                <li key={k}>
-                  <a href={`#${fieldId(k)}`} className="text-red-900 underline">
-                    {msg}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+      {/* The heading and the error list share one row, so an empty list adds no gap. */}
+      <div>
+        {heading ? (
+          <h2 id={fieldId("heading")} className="text-2xl sm:text-3xl">
+            {heading}
+          </h2>
         ) : null}
-        {status === "failed" ? (
-          <div className="rounded-lg border-2 border-navy bg-off-white p-4">
-            <p className="font-semibold">{failMessage}</p>
-            <p className="mt-1">
-              {w.failBefore}{" "}
-              <a
-                href={`tel:${business.phone.e164}`}
-                className="font-semibold underline"
-              >
-                <Keep>{business.phone.display}</Keep>
-              </a>{" "}
-              {w.failAfter}
-            </p>
-          </div>
-        ) : null}
+        <div
+          ref={summaryRef}
+          tabIndex={-1}
+          aria-live="assertive"
+          className={heading ? "[&:not(:empty)]:mt-4" : undefined}
+        >
+          {errorList.length > 0 ? (
+            <div className="rounded-lg border-2 border-red-700 bg-red-50 p-4">
+              <h2 className="font-display text-lg text-red-900">
+                {errorList.length === 1 ? w.checkOne : w.checkMany}
+              </h2>
+              <ul className="mt-2 grid gap-1">
+                {errorList.map(([k, msg]) => (
+                  <li key={k}>
+                    <a
+                      href={`#${fieldId(k)}`}
+                      className="text-red-900 underline"
+                    >
+                      {msg}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          {status === "failed" ? (
+            <div className="rounded-lg border-2 border-navy bg-off-white p-4">
+              <p className="font-semibold">{failMessage}</p>
+              <p className="mt-1">
+                {w.failBefore}{" "}
+                <a
+                  href={`tel:${business.phone.e164}`}
+                  className="font-semibold underline"
+                >
+                  <Keep>{business.phone.display}</Keep>
+                </a>{" "}
+                {w.failAfter}
+              </p>
+            </div>
+          ) : null}
+        </div>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2">
-        <div className="sm:col-span-2">
+      <div className={`grid ${compact ? "gap-5" : "gap-6"} ${cols}`}>
+        <div className={wide}>
           <label htmlFor={fieldId("name")} className="font-semibold">
             {w.name}{" "}
             <span className="font-normal text-steel">{w.required}</span>
@@ -352,7 +381,7 @@ export function QuoteForm({
           <FieldError id={`${fieldId("email")}-error`} message={errors.email} />
         </div>
 
-        <div className="sm:col-span-2">
+        <div className={wide}>
           <label htmlFor={fieldId("location")} className="font-semibold">
             {w.location}{" "}
             <span className="font-normal text-steel">{w.required}</span>
@@ -379,7 +408,7 @@ export function QuoteForm({
           />
         </div>
 
-        <div className="sm:col-span-2">
+        <div className={wide}>
           <label htmlFor={fieldId("service")} className="font-semibold">
             {w.service}{" "}
             <span className="font-normal text-steel">{w.required}</span>
@@ -409,7 +438,7 @@ export function QuoteForm({
 
         <input type="hidden" name="source" value={source} />
 
-        <div className="sm:col-span-2">
+        <div className={wide}>
           <label htmlFor={fieldId("message")} className="font-semibold">
             {w.message}{" "}
             <span className="font-normal text-steel">{w.optional}</span>
@@ -417,7 +446,7 @@ export function QuoteForm({
           <textarea
             id={fieldId("message")}
             name="message"
-            rows={4}
+            rows={compact ? 3 : 4}
             maxLength={2000}
             aria-invalid={errors.message ? true : undefined}
             aria-describedby={describedBy("message", true)}
@@ -435,35 +464,37 @@ export function QuoteForm({
           />
         </div>
 
-        <div className="sm:col-span-2">
-          <label htmlFor={fieldId("photos")} className="font-semibold">
-            {kind ? kind.photos : w.photos}{" "}
-            <span className="font-normal text-steel">{w.photosOptional}</span>
-          </label>
-          <input
-            id={fieldId("photos")}
-            name="photos"
-            type="file"
-            accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
-            multiple
-            aria-invalid={errors.photos ? true : undefined}
-            aria-describedby={describedBy("photos", true)}
-            className="mt-2 block w-full rounded-lg border-2 border-dashed border-line bg-off-white px-3 py-3 text-base file:me-3 file:min-h-10 file:rounded-md file:border-0 file:bg-navy file:px-4 file:font-semibold file:text-white"
-          />
-          <p
-            id={`${fieldId("photos")}-hint`}
-            className="mt-1 text-sm text-steel"
-          >
-            {w.photosHint}
-          </p>
-          <FieldError
-            id={`${fieldId("photos")}-error`}
-            message={errors.photos}
-          />
-        </div>
+        {compact ? null : (
+          <div className="sm:col-span-2">
+            <label htmlFor={fieldId("photos")} className="font-semibold">
+              {kind ? kind.photos : w.photos}{" "}
+              <span className="font-normal text-steel">{w.photosOptional}</span>
+            </label>
+            <input
+              id={fieldId("photos")}
+              name="photos"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+              multiple
+              aria-invalid={errors.photos ? true : undefined}
+              aria-describedby={describedBy("photos", true)}
+              className="mt-2 block w-full rounded-lg border-2 border-dashed border-line bg-off-white px-3 py-3 text-base file:me-3 file:min-h-10 file:rounded-md file:border-0 file:bg-navy file:px-4 file:font-semibold file:text-white"
+            />
+            <p
+              id={`${fieldId("photos")}-hint`}
+              className="mt-1 text-sm text-steel"
+            >
+              {w.photosHint}
+            </p>
+            <FieldError
+              id={`${fieldId("photos")}-error`}
+              message={errors.photos}
+            />
+          </div>
+        )}
       </div>
 
-      {!kind && seniorMilitaryDiscount && w.discount ? (
+      {!kind && !compact && seniorMilitaryDiscount && w.discount ? (
         <div>
           <div className="flex items-start gap-3">
             <input
