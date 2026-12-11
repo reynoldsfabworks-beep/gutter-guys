@@ -1,4 +1,5 @@
 import { business } from "@config/business";
+import { jobsDoneBy } from "@config/offers";
 import { CallLink } from "@/components/ui/CallLink";
 import { ArrowIcon } from "@/components/ui/icons";
 import { NextOpening } from "./NextOpening";
@@ -177,7 +178,12 @@ export function QuickQuoteCard({
         className="mt-5"
       />
       {jobsOnline() ? (
-        <NextOpening demo={bookingMode() === "demo"} className="mt-4" />
+        <NextOpening
+          demo={bookingMode() === "demo"}
+          className="mt-4"
+          booking={business.booking}
+          doneBy={jobsDoneBy}
+        />
       ) : null}
       {call ? (
         <RatherTalk

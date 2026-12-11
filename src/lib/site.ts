@@ -1,4 +1,5 @@
 import { business } from "@config/business";
+import { contact } from "@config/contact";
 
 /**
  * Canonical origin, from one setting: SITE_URL (e.g. https://example.com).
@@ -25,7 +26,7 @@ export function absoluteUrl(path = "/"): string {
 
 export const siteHost = new URL(siteUrl).host;
 
-export const telHref = `tel:${business.phone.e164}`;
+export const telHref = `tel:${contact.phone.e164}`;
 
 /**
  * True only on Vercel production deployments. Placeholder images and

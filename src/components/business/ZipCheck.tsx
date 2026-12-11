@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { business } from "@config/business";
+import { contact } from "@config/contact";
 import { trackEvent } from "@/lib/analytics";
 import type { ZipReach } from "@/lib/zipReach";
 import { Keep } from "@/components/ui/Keep";
@@ -20,8 +20,11 @@ type Result = { zip: string; reach: ZipReach } | null;
  */
 export function ZipCheck({
   heading = "Do we come to your ZIP code?",
+  feesPublished,
 }: {
   heading?: string;
+  /** Whether prices are shown on the site (business.pricing.published). */
+  feesPublished: boolean;
 }) {
   const uid = useId();
   const [zip, setZip] = useState("");
@@ -81,16 +84,30 @@ export function ZipCheck({
         </p>
       ) : null}
       <div role="status" className="mt-3">
-        {result ? <Answer zip={result.zip} reach={result.reach} /> : null}
+        {result ? (
+          <Answer
+            zip={result.zip}
+            reach={result.reach}
+            prices={feesPublished}
+          />
+        ) : null}
       </div>
     </div>
   );
 }
 
-function Answer({ zip, reach }: { zip: string; reach: ZipReach }) {
+function Answer({
+  zip,
+  reach,
+  prices,
+}: {
+  zip: string;
+  reach: ZipReach;
+  prices: boolean;
+}) {
   const phone = (
-    <a href={`tel:${business.phone.e164}`} className="font-semibold underline">
-      <Keep className="whitespace-nowrap">{business.phone.display}</Keep>
+    <a href={`tel:${contact.phone.e164}`} className="font-semibold underline">
+      <Keep className="whitespace-nowrap">{contact.phone.display}</Keep>
     </a>
   );
   if (reach.kind === "unknown")
@@ -100,7 +117,6 @@ function Answer({ zip, reach }: { zip: string; reach: ZipReach }) {
         tell you whether we can make the trip.
       </p>
     );
-  const prices = business.pricing.published;
   const fee =
     reach.kind === "far"
       ? "It is past our trip-fee zones, so the trip fee is quoted with your job."

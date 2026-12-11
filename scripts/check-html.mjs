@@ -12,7 +12,7 @@
  *    "es-US" in /es, from config/languages.ts), a <title>, a meta
  *    description and a canonical link
  *  - no unfinished placeholders ("[YOUR", "TODO", "lorem") in the visible HTML
- *  - one consistent NAP everywhere, read from config/business.ts: the phone
+ *  - one consistent NAP everywhere, read from config/contact.ts: the phone
  *    is shown, and only ever as "(510) 371-4872"; the only email shown is
  *    the business email; the business JSON-LD has the same name, phone
  *    and email
@@ -42,9 +42,9 @@ function stop(message) {
   console.error(message);
   process.exit(1);
 }
-/** Name, phone and email, read from config/business.ts (NAP). */
+/** Name, phone and email, read from config/contact.ts (NAP). */
 const businessSource = await readFile(
-  join(process.cwd(), "config/business.ts"),
+  join(process.cwd(), "config/contact.ts"),
   "utf8",
 );
 const NAME = businessSource.match(/^  name: "([^"]+)"/m)?.[1];
@@ -52,7 +52,7 @@ const PHONE = businessSource.match(/^    display: "([^"]+)"/m)?.[1];
 const E164 = businessSource.match(/^    e164: "([^"]+)"/m)?.[1];
 const EMAIL = businessSource.match(/^  email: "([^"]+)"/m)?.[1];
 if (!NAME || !PHONE || !E164)
-  stop("check-html: could not read the name and phone in config/business.ts.");
+  stop("check-html: could not read the name and phone in config/contact.ts.");
 const digits = E164.replace(/\D/g, "").slice(-10);
 /** The same number written any other way: 510-371-4872, 510.371.4872... */
 const otherPhone = new RegExp(

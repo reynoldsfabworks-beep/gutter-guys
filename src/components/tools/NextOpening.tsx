@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { business } from "@config/business";
-import { jobsDoneBy } from "@config/offers";
+import type { Booking } from "@config/business";
 import { candidateSlots, formatWindow } from "@/lib/booking";
 
 type Slot = { date: string; day: string; window: string };
@@ -26,23 +25,32 @@ export function NextOpening({
   minutes = 120,
   demo = false,
   className = "",
+  booking,
+  doneBy,
 }: {
   minutes?: number;
   demo?: boolean;
   className?: string;
+  /**
+   * The booking rules and the latest finish time (business.booking and
+   * jobsDoneBy), passed in by the server so the settings files are not sent
+   * to the browser.
+   */
+  booking: Booking | undefined;
+  doneBy: string;
 }) {
   const [slot, setSlot] = useState<Slot | null>(null);
 
   useEffect(() => {
     let live = true;
-    const b = business.booking;
+    const b = booking;
     if (demo) {
       if (!b) return;
       // The first open window is always within a few days; looking at
       // fewer days keeps this quick on a phone.
       const first = candidateSlots({ ...b, maxDaysAhead: 4 }, Date.now(), {
         workMinutes: minutes,
-        doneBy: jobsDoneBy,
+        doneBy,
       })[0];
       if (!first) return;
       const sample = {
@@ -66,7 +74,7 @@ export function NextOpening({
     return () => {
       live = false;
     };
-  }, [demo, minutes]);
+  }, [demo, minutes, booking, doneBy]);
 
   if (!slot) return null;
   return (

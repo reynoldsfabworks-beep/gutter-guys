@@ -38,7 +38,7 @@ export default function ServiceAreasPage() {
           Not sure if you are in range? Check your ZIP code below, or give us a call and we will let you know.
         </p>
         <div className="mt-6 max-w-xl">
-          <ZipCheck />
+          <ZipCheck feesPublished={Boolean(business.pricing.published)} />
         </div>
       </Section>
       <CtaBand location="areas-cta" />

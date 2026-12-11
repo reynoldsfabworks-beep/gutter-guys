@@ -10,6 +10,7 @@
  *   prices that are not real.
  */
 
+import { contact } from "./contact";
 import type { Lang } from "./languages";
 
 export type DayOfWeek =
@@ -262,7 +263,8 @@ const reClean = {
 };
 
 export const business: Business = {
-  name: "Gutter Guys",
+  // Name, phone and email are in config/contact.ts.
+  name: contact.name,
 
   // Jacob (Dec 4, 2026): the name on the LLC filing. The site shows
   // "Reynolds Fabworks LLC, doing business as Gutter Guys".
@@ -277,11 +279,7 @@ export const business: Business = {
   region: "San Francisco Bay Area",
   tagline: "Gutter cleaning & home care needs",
 
-  phone: {
-    display: "(510) 371-4872",
-    e164: "+15103714872",
-    texts: true,
-  },
+  phone: contact.phone,
 
   // Jacob: cities within about 350 miles of Newark (Dec 11, 2026; was a
   // 2.5-hour drive). Past 125 miles the trip fee is quoted with the job
@@ -348,8 +346,7 @@ export const business: Business = {
     keepDays: 30,
   },
 
-  // Jacob switched to this address on Dec 5, 2026 (was thegutterguys@gmail.com).
-  email: "thegutterguys2026@gmail.com",
+  email: contact.email,
 
   // Open 24 hours: Jacob takes calls and texts any time. Shown as
   // "Open 24 hours, 7 days a week".

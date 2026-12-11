@@ -42,7 +42,7 @@ export function BasedIn({ children }: { children?: ReactNode }) {
           </Link>
         </p>
         <div className="mt-6">
-          <ZipCheck />
+          <ZipCheck feesPublished={Boolean(business.pricing.published)} />
         </div>
         <h3 className="mt-8 text-2xl">Had us out already?</h3>
         <p className="mt-2">

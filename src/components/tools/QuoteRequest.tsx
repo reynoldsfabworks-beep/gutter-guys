@@ -1,5 +1,7 @@
 import { business } from "@config/business";
+import { offers, seniorMilitaryDiscount } from "@config/offers";
 import type { Translation } from "@/content/i18n";
+import { quoteFormEn } from "@/content/quoteForm";
 import { quoteFormLive } from "@/lib/email";
 import { Actions } from "@/components/intl/Buttons";
 import { Keep } from "@/components/ui/Keep";
@@ -7,6 +9,11 @@ import { QuoteByMessage } from "./QuoteByMessage";
 import { QuoteForm } from "./QuoteForm";
 
 const box = "rounded-card bg-white p-6 ring-1 ring-line sm:p-8";
+
+/** Offer id -> service, for the form's /book?offer= links. */
+const offerServices: Record<string, string> = Object.fromEntries(
+  offers.flatMap((o) => (o.service ? [[o.id, o.service]] : [])),
+);
 
 /**
  * The photo quote form, or, while quote email is not set up, a short form
@@ -36,9 +43,11 @@ export function QuoteRequest({
       <QuoteForm
         source={source}
         defaultService={defaultService}
-        words={t?.quoteForm}
+        words={t?.quoteForm ?? quoteFormEn}
         compact={compact}
         heading={heading}
+        offerServices={offerServices}
+        discount={Boolean(seniorMilitaryDiscount)}
       />
     );
   const id = `${source}-reach-us`;

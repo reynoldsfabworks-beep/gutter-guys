@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { business } from "@config/business";
+import { contact } from "@config/contact";
 import { trackEvent } from "@/lib/analytics";
 
 type TextLinkProps = {
@@ -24,7 +24,7 @@ export function TextLink({
   children,
 }: TextLinkProps) {
   // "?&body=" works in both iPhone and Android messaging apps.
-  const href = `sms:${business.phone.e164}${body ? `?&body=${encodeURIComponent(body)}` : ""}`;
+  const href = `sms:${contact.phone.e164}${body ? `?&body=${encodeURIComponent(body)}` : ""}`;
   return (
     <a
       href={href}

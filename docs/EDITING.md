@@ -67,7 +67,8 @@ what is between quotes or after a colon, and keep the commas.
 
 | To change | File | Look for |
 | --- | --- | --- |
-| Phone, email, hours, tagline | `config/business.ts` | `phone`, `email`, `hours`, `tagline` |
+| Business name, phone, email | `config/contact.ts` | `name`, `phone`, `email` |
+| Hours, tagline | `config/business.ts` | `hours`, `tagline` |
 | Gutter cleaning and guard prices | `config/business.ts` | `pricing` (`perSqFt`, `minimumJob`, `guards`) |
 | Every other price, plans, trip fees, neighbor deal | `config/offers.ts` | the service's `name`, `tripFees`, `neighborDiscount` |
 | Trash can price, alone and added to a wash | `config/offers.ts` | `trashCan` (`each: 20`, `withWash: 10`) |

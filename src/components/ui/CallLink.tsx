@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { trackEvent } from "@/lib/analytics";
-import { telHref } from "@/lib/site";
+import { contact } from "@config/contact";
 
 type CallLinkProps = {
   /** Where on the site this link is, for analytics (e.g. "hero", "footer"). */
@@ -14,7 +14,7 @@ type CallLinkProps = {
 /** Click-to-call link that records a "Call Click" event. A plain tel: link without JavaScript. */
 export function CallLink({ location, className, children }: CallLinkProps) {
   return (
-    <a href={telHref} className={className} onClick={() => trackEvent({ name: "Call Click", props: { location } })}>
+    <a href={`tel:${contact.phone.e164}`} className={className} onClick={() => trackEvent({ name: "Call Click", props: { location } })}>
       {children}
     </a>
   );

@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { business } from "@config/business";
-import { offers } from "@config/offers";
+import { contact } from "@config/contact";
 import { trackEvent } from "@/lib/analytics";
 import {
   checkPhotos,
@@ -12,8 +11,7 @@ import {
   translateQuoteMessage,
 } from "@/lib/quoteSchema";
 import { Keep } from "@/components/ui/Keep";
-import { quoteFormEn, type QuoteFormWords } from "@/content/quoteForm";
-import { seniorMilitaryDiscount } from "@config/offers";
+import type { QuoteFormWords } from "@/content/quoteForm";
 
 type Errors = Partial<
   Record<
@@ -97,15 +95,20 @@ const inputClass =
 export function QuoteForm({
   source = "quote-page",
   defaultService = "",
-  words: w = quoteFormEn,
+  words: w,
   compact = false,
   heading,
+  offerServices,
+  discount = false,
 }: {
   source?: string;
   /** Service picked to start with; a ?service= link still wins. */
   defaultService?: string;
-  /** The form's words; English unless a page passes another language. */
-  words?: QuoteFormWords;
+  /**
+   * The form's words, in the page's language. Passed in by the server so
+   * the word lists are not sent to the browser.
+   */
+  words: QuoteFormWords;
   /**
    * A shorter form for the home page hero: no photo upload or discount box,
    * and two columns only when its own box is wide enough.
@@ -113,6 +116,13 @@ export function QuoteForm({
   compact?: boolean;
   /** A heading at the top of the form, which also names it. */
   heading?: string;
+  /**
+   * Offer id -> service, for /book?offer= links. Passed in by the server so
+   * the offers file is not sent to the browser.
+   */
+  offerServices: Record<string, string>;
+  /** Show the senior, military and first responder discount box. */
+  discount?: boolean;
 }) {
   const uid = useId();
   const formRef = useRef<HTMLFormElement>(null);
@@ -131,9 +141,7 @@ export function QuoteForm({
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     // A /book?offer= link (from a listing or post) names an offer instead.
-    const s =
-      params.get("service") ??
-      offers.find((o) => o.id === params.get("offer"))?.service;
+    const s = params.get("service") ?? offerServices[params.get("offer") ?? ""];
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of the URL after hydration
     if (s && serviceOptions.some((o) => o.value === s)) setService(s);
     // From the ZIP code box on other pages. The field is uncontrolled.
@@ -141,7 +149,8 @@ export function QuoteForm({
     const field = formRef.current?.elements.namedItem("location");
     if (place && field instanceof HTMLInputElement && !field.value)
       field.value = place;
-  }, []);
+    // offerServices comes from the server and never changes after load.
+  }, [offerServices]);
 
   useEffect(() => {
     if (status === "sent") successRef.current?.focus();
@@ -243,12 +252,12 @@ export function QuoteForm({
           {w.sentHeading}
         </h2>
         <p className="mt-3 text-lg">
-          <Keep>{business.name}</Keep> {w.sentAfterName} {w.sentUrgent}{" "}
+          <Keep>{contact.name}</Keep> {w.sentAfterName} {w.sentUrgent}{" "}
           <a
-            href={`tel:${business.phone.e164}`}
+            href={`tel:${contact.phone.e164}`}
             className="font-semibold underline"
           >
-            <Keep>{business.phone.display}</Keep>
+            <Keep>{contact.phone.display}</Keep>
           </a>
           {w.stop ?? "."}
         </p>
@@ -309,10 +318,10 @@ export function QuoteForm({
               <p className="mt-1">
                 {w.failBefore}{" "}
                 <a
-                  href={`tel:${business.phone.e164}`}
+                  href={`tel:${contact.phone.e164}`}
                   className="font-semibold underline"
                 >
-                  <Keep>{business.phone.display}</Keep>
+                  <Keep>{contact.phone.display}</Keep>
                 </a>{" "}
                 {w.failAfter}
               </p>
@@ -494,7 +503,7 @@ export function QuoteForm({
         )}
       </div>
 
-      {!kind && !compact && seniorMilitaryDiscount && w.discount ? (
+      {!kind && !compact && discount && w.discount ? (
         <div>
           <div className="flex items-start gap-3">
             <input
@@ -532,7 +541,7 @@ export function QuoteForm({
             className="mt-1 size-6 shrink-0 accent-navy"
           />
           <label htmlFor={fieldId("consent")} className="font-semibold">
-            {w.consentBefore} <Keep>{business.name}</Keep> {w.consentAfter}{" "}
+            {w.consentBefore} <Keep>{contact.name}</Keep> {w.consentAfter}{" "}
             <span className="font-normal text-steel">{w.required}</span>
           </label>
         </div>

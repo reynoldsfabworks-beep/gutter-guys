@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { business } from "@config/business";
+import { contact } from "@config/contact";
 import { trackEvent } from "@/lib/analytics";
 import { ESTIMATE_SUBJECT } from "@/lib/estimateSubject";
 import { serviceOptions } from "@/lib/quoteSchema";
@@ -43,7 +43,7 @@ export function QuoteByMessage({
   const [opened, setOpened] = useState<Via | null>(null);
   // Text first on phones; email first on computers, which often can't text.
   const [emailFirst, setEmailFirst] = useState(false);
-  const canEmail = Boolean(business.email);
+  const canEmail = Boolean(contact.email);
 
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect -- one-time read after hydration */
@@ -86,23 +86,23 @@ export function QuoteByMessage({
 
     const job = serviceOptions.find((o) => o.value === service)?.label ?? "";
     const lines = [
-      `Hi ${business.name}, I would like a free estimate.`,
+      `Hi ${contact.name}, I would like a free estimate.`,
       `Name: ${name || "(not given)"}`,
       `Job: ${job}`,
       `City or ZIP: ${location}`,
       ...(details ? [`Details: ${details}`] : []),
     ];
     let href: string;
-    if (via === "email" && business.email) {
+    if (via === "email" && contact.email) {
       const subject = `${ESTIMATE_SUBJECT}: ${job}, ${location}`.slice(0, 150);
-      href = `mailto:${business.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+      href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
       trackEvent({
         name: "Email Click",
         props: { location: `${source}-form` },
       });
     } else {
       // "?&body=" works in both iPhone and Android messaging apps.
-      href = `sms:${business.phone.e164}?&body=${encodeURIComponent(lines.join("\n"))}`;
+      href = `sms:${contact.phone.e164}?&body=${encodeURIComponent(lines.join("\n"))}`;
       trackEvent({ name: "Text Click", props: { location: `${source}-form` } });
     }
     setOpened(via);
@@ -231,9 +231,9 @@ export function QuoteByMessage({
             <>
               Your {opened === "text" ? "messages" : "email"} app should be open
               now. Press send there. Nothing opened? Call or text{" "}
-              <a href={`tel:${business.phone.e164}`} className="underline">
+              <a href={`tel:${contact.phone.e164}`} className="underline">
                 <Keep className="whitespace-nowrap">
-                  {business.phone.display}
+                  {contact.phone.display}
                 </Keep>
               </a>
               .
