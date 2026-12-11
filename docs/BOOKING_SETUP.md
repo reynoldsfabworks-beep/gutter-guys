@@ -46,7 +46,9 @@ owner page with sample data so you can try them; nothing is saved there.
    **Upstash for Redis** (it may be under **Marketplace**).
 2. Choose the **Free** plan. Pick the region closest to you (US West), and
    name it, e.g. `gutter-guys`.
-3. Connect it to this project for **Production** and **Preview**.
+3. Connect it to this project for **Production** and **Preview**. If it
+   offers a custom prefix for the settings, leave it empty. If it asks for
+   a card or a paid plan, stop: the free plan should not need either.
 
 Vercel adds the database settings on its own (`KV_REST_API_URL` and
 `KV_REST_API_TOKEN`, or `UPSTASH_REDIS_REST_URL` and
@@ -59,7 +61,12 @@ In Vercel, **Settings > Environment Variables**, add:
 
 | Name | Value |
 | --- | --- |
-| `ADMIN_PASSWORD` | A password only you know, **at least 12 characters**. Tick **Sensitive**. |
+| `ADMIN_PASSWORD` | A password only you know, **at least 12 characters**. Tick **Sensitive**, and **Production** only. |
+
+A shorter password is ignored, so booking stays off and `/admin` keeps
+saying "not done yet". Leaving it off Preview keeps preview builds on sample
+data, so a test there never lands in your real calendar. Never send the
+password to anyone, Claude included.
 
 Four or five random words are easy to type on a phone and hard to guess.
 Changing it later signs out every device. Sign-in slows down after a few

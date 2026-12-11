@@ -54,30 +54,47 @@ shows which visits came from where:
 | Nextdoor | `https://www.thegutter-guys.com/?utm_source=nextdoor&utm_medium=organic&utm_campaign=listing` |
 | Facebook | `https://www.thegutter-guys.com/?utm_source=facebook&utm_medium=organic&utm_campaign=listing` |
 
-## 1. Apple Business Connect (Apple Maps and Siri)
+## 1. Bing Webmaster Tools (Bing search, 5 minutes, do it now)
 
-Every iPhone uses Apple Maps, so this matters more than it looks.
+This is for Bing's search results (and the assistants that use Bing),
+not a map listing. It does not need your Google profile to be verified.
 
-1. Go to **businessconnect.apple.com** and sign in with an Apple ID you
-   will keep for the business.
-2. Search for Gutter Guys. It will not be there yet, so add a new
-   business with the details above.
-3. Apple may ask for an address. If it offers a choice for a business
-   without a storefront, or to hide the address, use it. If not, skip
-   Apple for now rather than show your home on the map.
-4. Apple will ask you to verify, usually with a phone call or a business
-   document (your LLC papers work).
-5. Add the short description, hours, photos and the Apple website link.
+1. Go to **bing.com/webmasters** and sign in (a Google account works).
+2. On **My Sites**, choose **Import** (from Google Search Console).
+3. Sign in with the Google account you use for Search Console and click
+   **Allow**.
+4. Tick `https://www.thegutter-guys.com/` and import. Bing verifies the
+   site from Search Console and copies the sitemap, so there is nothing
+   else to add.
 
-## 2. Bing Places (Bing and Microsoft's assistants)
+The site already tells Bing about new and changed pages on its own
+(IndexNow, `npm run indexnow`), so you only need to check in now and then.
+
+## 2. Bing Places (Bing Maps), after Google verifies your profile
 
 1. Go to **bingplaces.com** and sign in.
 2. Choose **Import from Google Business Profile**. It copies everything
-   in one step once your Google profile is live.
+   in one step, but only once your Google profile is verified.
 3. Check the address is hidden, then change the website link to the Bing
    one above.
 
-## 3. Yelp (free listing)
+## 3. Apple Business Connect (Apple Maps), probably not yet
+
+Checked December 2026: Apple's own guide says the address on a Maps
+listing must be a place where customers can get your service during open
+hours, and Apple has told home-service businesses without a storefront
+that Maps only takes businesses people can walk into. Since February 2026
+Apple lets businesses without a location sign up for its other tools, but
+that is not the same as a pin on Apple Maps.
+
+1. Go to **businessconnect.apple.com** and sign in with an Apple ID you
+   will keep for the business.
+2. If Apple offers a choice for a business that goes to customers, with
+   no address shown, use it and fill in the details above.
+3. If it asks for an address customers can visit, **stop**: never enter
+   your home or a mailbox store. Try again in a few months.
+
+## 4. Yelp (free listing)
 
 1. Go to **biz.yelp.com** and claim or add Gutter Guys with the details
    above.
@@ -93,7 +110,7 @@ warning on a page that pays or pushes for reviews. Just keep the
 page up to date and answer any review that comes in, politely. Ask for
 reviews on Google only (`docs/LEGAL_REVIEW.md` section 7).
 
-## 4. Nextdoor business page
+## 5. Nextdoor business page
 
 Neighbors ask each other for home service recommendations on Nextdoor all
 the time, so this is one of the best free sources for your kind of work.
@@ -109,7 +126,7 @@ the time, so this is one of the best free sources for your kind of work.
 For what to post on Nextdoor and in Facebook groups, see
 `docs/NEIGHBORHOOD_POSTS.md`.
 
-## 5. Facebook page
+## 6. Facebook page
 
 1. On Facebook, choose **Pages**, then **Create new page**.
 2. **Page name:** `Gutter Guys`. **Category:** Gutter cleaning service,
@@ -127,8 +144,11 @@ For what to post on Nextdoor and in Facebook groups, see
 ## When each one is live
 
 Send the links to Claude, or paste them into `profiles` in
-`config/business.ts` (`yelp`, `nextdoor`, `facebook`). The site then shows
-them in the footer and tells search engines they are yours.
+`config/business.ts` (`yelp`, `nextdoor`, `facebook`, `instagram`). The
+site then shows them in the footer and tells search engines they are
+yours. As of December 11, 2026 Yelp, Nextdoor, Facebook and Instagram are
+already linked; once a year, check that each still shows the details at
+the top of this page, with the address hidden.
 
 Angi, Thumbtack and HomeAdvisor charge for each lead, so they cost money.
 Decide on those yourself.
