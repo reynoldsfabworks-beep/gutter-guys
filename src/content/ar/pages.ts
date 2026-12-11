@@ -164,6 +164,7 @@ export const pricing: Translation["pricing"] = {
   zoneUpTo: "حتى {miles} ميلًا",
   zoneBetween: "من {a} إلى {b} ميلًا",
   noFee: "بلا رسوم",
+  farFee: "يُحدَّد مع سعر العمل",
   ctaHeading: "اعرف سعرك الدقيق",
   ctaBody:
     "اختر العمل واعرف سعرك قبل الحجز، أو اتصل بنا أو أرسل رسالة نصية. نتحدث الإنجليزية.",

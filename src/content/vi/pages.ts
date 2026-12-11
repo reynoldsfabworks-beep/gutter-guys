@@ -165,6 +165,7 @@ export const pricing: Translation["pricing"] = {
   zoneUpTo: "Đến {miles} dặm",
   zoneBetween: "Từ {a} đến {b} dặm",
   noFee: "Không tính phí",
+  farFee: "Báo cùng giá công việc",
   ctaHeading: "Xem giá chính xác",
   ctaBody:
     "Chọn công việc và xem giá trước khi đặt lịch, hoặc gọi hay nhắn tin cho chúng tôi. Chúng tôi phục vụ bằng tiếng Anh.",

@@ -20,7 +20,7 @@ export const category = business.categories.primary.toLowerCase();
 
 /**
  * "Based in Newark, CA. Serving the San Francisco Bay Area and cities within
- * about a 2½-hour drive of Newark." The one service-area line, used in the
+ * about 350 miles of Newark." The one service-area line, used in the
  * footer, on the contact page and in the map block.
  */
 export const serviceAreaLine = `Based in ${basePlace}. Serving the ${business.region}${

@@ -9,6 +9,7 @@ import { formatHours } from "@/lib/hours";
 import { basePlace, mapSrc, serviceAreaLine } from "@/lib/nap";
 import { GoogleLinks } from "./GoogleLinks";
 import { MapEmbed } from "./MapEmbed";
+import { ZipCheck } from "./ZipCheck";
 
 /**
  * "Based in Newark, CA, serving the whole Bay Area": the counties, the
@@ -40,6 +41,9 @@ export function BasedIn({ children }: { children?: ReactNode }) {
             All cities we serve
           </Link>
         </p>
+        <div className="mt-6">
+          <ZipCheck />
+        </div>
         <h3 className="mt-8 text-2xl">Had us out already?</h3>
         <p className="mt-2">
           A Google review helps your neighbors find a local crew. It takes a

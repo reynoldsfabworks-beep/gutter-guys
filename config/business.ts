@@ -30,7 +30,7 @@ export type OpeningHours = {
 
 /** The owner's facts in another language. Shown only when the English one is set. */
 export type LocalFacts = {
-  /** Like travelRadius, in that language: "a unas 2½ horas en auto de Newark". */
+  /** Like travelRadius, in that language: "a unas 350 millas de Newark". */
   travelRadius?: string;
   insurance?: { short: string; detail: string };
   guarantee?: { short: string; detail: string };
@@ -283,9 +283,12 @@ export const business: Business = {
     texts: true,
   },
 
-  // Jacob: all cities within a 2.5-hour drive of Newark (Dec 2026).
-  travelRadius: "about a 2½-hour drive of Newark",
-  // Examples inside that drive that have no page of their own yet.
+  // Jacob: cities within about 350 miles of Newark (Dec 11, 2026; was a
+  // 2.5-hour drive). Past 125 miles the trip fee is quoted with the job
+  // (farTripMiles in config/offers.ts).
+  travelRadius: "about 350 miles of Newark",
+  // Examples inside that distance that have no page of their own yet,
+  // nearest first. Every one is in the ZIP list in src/lib/farZips.ts.
   alsoServes: [
     "Merced",
     "Roseville",
@@ -295,6 +298,14 @@ export const business: Business = {
     "Jackson",
     "Sonora",
     "Yuba City",
+    "Fresno",
+    "South Lake Tahoe",
+    "Chico",
+    "Reno",
+    "Redding",
+    "Bakersfield",
+    "Santa Barbara",
+    "Los Angeles",
   ],
   // Jacob confirmed quotes are free (Dec 4, 2026).
   freeQuotes: true,
@@ -493,7 +504,7 @@ export const business: Business = {
   // docs/TRANSLATIONS.md). Change these with the English lines.
   local: {
     es: {
-      travelRadius: "a unas 2½ horas en auto de Newark",
+      travelRadius: "a unas 350 millas de Newark",
       insurance: {
         short: "Seguro de responsabilidad civil de $1 millón por incidente",
         detail:
@@ -506,7 +517,7 @@ export const business: Business = {
       },
     },
     zh: {
-      travelRadius: "距離 Newark 約 2½ 小時車程內",
+      travelRadius: "距離 Newark 約 350 英里內",
       insurance: {
         short: "一般責任保險，每次事故 $1M",
         detail:
@@ -519,7 +530,7 @@ export const business: Business = {
       },
     },
     tl: {
-      travelRadius: "mga 2½ oras na biyahe mula sa Newark",
+      travelRadius: "mga 350 milya mula sa Newark",
       insurance: {
         short: "May liability insurance, $1M bawat insidente",
         detail:
@@ -532,7 +543,7 @@ export const business: Business = {
       },
     },
     vi: {
-      travelRadius: "cách Newark khoảng 2½ giờ lái xe",
+      travelRadius: "cách Newark khoảng 350 dặm",
       insurance: {
         short: "Có bảo hiểm trách nhiệm, $1M mỗi sự cố",
         detail:
@@ -545,7 +556,7 @@ export const business: Business = {
       },
     },
     hi: {
-      travelRadius: "Newark से लगभग 2½ घंटे की ड्राइव तक",
+      travelRadius: "Newark से लगभग 350 मील तक",
       insurance: {
         short: "सामान्य देयता बीमा, हर घटना पर $1M",
         detail:
@@ -558,7 +569,7 @@ export const business: Business = {
       },
     },
     pa: {
-      travelRadius: "Newark ਤੋਂ ਲਗਭਗ 2½ ਘੰਟਿਆਂ ਦੀ ਡਰਾਈਵ ਤੱਕ",
+      travelRadius: "Newark ਤੋਂ ਲਗਭਗ 350 ਮੀਲ ਤੱਕ",
       insurance: {
         short: "ਆਮ ਦੇਣਦਾਰੀ ਬੀਮਾ, ਹਰ ਘਟਨਾ 'ਤੇ $1M",
         detail:
@@ -571,7 +582,7 @@ export const business: Business = {
       },
     },
     ar: {
-      travelRadius: "الواقعة على بُعد نحو 2½ ساعة بالسيارة من Newark",
+      travelRadius: "الواقعة على بُعد نحو 350 ميلًا من Newark",
       insurance: {
         // \u2066 and \u2069 keep each dollar amount left to right inside the
         // Arabic sentence, so "$1M" does not show as "1M$". They are invisible.
@@ -586,7 +597,7 @@ export const business: Business = {
       },
     },
     fr: {
-      travelRadius: "situées à environ 2½ heures de route de Newark",
+      travelRadius: "situées à environ 350 miles de Newark",
       insurance: {
         short: "Assurance responsabilité civile, $1M par sinistre",
         detail:
@@ -599,7 +610,7 @@ export const business: Business = {
       },
     },
     ru: {
-      travelRadius: "в пределах примерно 2½ часов езды от Newark",
+      travelRadius: "в пределах примерно 350 миль от Newark",
       insurance: {
         short: "Страхование гражданской ответственности, $1 млн на случай",
         detail:
@@ -612,7 +623,7 @@ export const business: Business = {
       },
     },
     uk: {
-      travelRadius: "у межах приблизно 2½ годин їзди від Newark",
+      travelRadius: "у межах приблизно 350 миль від Newark",
       insurance: {
         short: "Страхування цивільної відповідальності, $1 млн на випадок",
         detail:
@@ -625,7 +636,7 @@ export const business: Business = {
       },
     },
     ko: {
-      travelRadius: "Newark에서 차로 약 2½시간 이내의",
+      travelRadius: "Newark에서 약 350마일 이내의",
       insurance: {
         short: "사고당 $1M 배상책임보험",
         detail:

@@ -158,6 +158,7 @@ export const pricing: Translation["pricing"] = {
   zoneUpTo: "{miles} 英里以內",
   zoneBetween: "{a} 至 {b} 英里",
   noFee: "免收",
+  farFee: "隨工作報價一併告知",
   ctaHeading: "查看您的確切價格",
   ctaBody: "選擇工作，預約前先看價格，或打電話、傳簡訊給我們。我們以英語服務。",
 };

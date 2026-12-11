@@ -169,6 +169,7 @@ export const pricing: Translation["pricing"] = {
   zoneUpTo: "Hasta {miles} millas",
   zoneBetween: "De {a} a {b} millas",
   noFee: "Sin cargo",
+  farFee: "Se cotiza con su trabajo",
   ctaHeading: "Vea su precio exacto",
   ctaBody:
     "Elija el trabajo y vea su precio antes de reservar, o llámenos o mándenos un texto. Atendemos en inglés.",

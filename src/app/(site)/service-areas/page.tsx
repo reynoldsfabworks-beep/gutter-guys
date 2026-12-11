@@ -2,6 +2,7 @@ import { business } from "@config/business";
 import { CtaBand } from "@/components/layout/CtaBand";
 import { PageIntro } from "@/components/layout/PageIntro";
 import { Section } from "@/components/layout/Section";
+import { ZipCheck } from "@/components/business/ZipCheck";
 import { WhereWeWork } from "@/components/tools/AreaLinks";
 import { MainActions } from "@/components/ui/buttons";
 import { pages } from "@/content/pages";
@@ -34,8 +35,11 @@ export default function ServiceAreasPage() {
                 business.alsoServes?.length ? `, including ${formatList(business.alsoServes)}` : ""
               }.`
             : ""}{" "}
-          Not sure if you are in range? Give us a call and we will let you know.
+          Not sure if you are in range? Check your ZIP code below, or give us a call and we will let you know.
         </p>
+        <div className="mt-6 max-w-xl">
+          <ZipCheck />
+        </div>
       </Section>
       <CtaBand location="areas-cta" />
     </>

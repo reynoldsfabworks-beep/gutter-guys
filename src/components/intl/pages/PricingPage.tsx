@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { business } from "@config/business";
 import {
+  farTripMiles,
   homeZones,
   offers,
   seniorMilitaryDiscount,
@@ -57,6 +58,11 @@ export function PricingPage({ t }: { t: Translation }) {
         : fill(w.zoneBetween, { a: zoneMiles[z - 2], b: zoneMiles[z - 1] }),
     fee: tripFees[z] > 0 ? dollars(tripFees[z]) : w.noFee,
   }));
+  if (farTripMiles)
+    zones.push({
+      miles: fill(w.zoneBetween, { a: zoneMiles[3], b: farTripMiles }),
+      fee: w.farFee,
+    });
   const sizes = pricing.homeSizes.map((h, i, all) => ({
     id: h.id,
     label:

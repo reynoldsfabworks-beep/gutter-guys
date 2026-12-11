@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { business } from "@config/business";
-import { homeZones, offers, tripFees } from "@config/offers";
+import { farTripMiles, homeZones, offers, tripFees } from "@config/offers";
 import { enabledServices } from "@config/services";
 import { BlockView } from "@/components/content/Blocks";
 import { FaqList } from "@/components/content/FaqList";
@@ -84,6 +84,11 @@ export default function PricingPage() {
         : `${zoneMiles[z - 2]} to ${zoneMiles[z - 1]} miles`,
     fee: tripFees[z] > 0 ? dollars(tripFees[z]) : "No trip fee",
   }));
+  if (farTripMiles)
+    zones.push({
+      miles: `${zoneMiles[3]} to ${farTripMiles} miles`,
+      fee: "Quoted with your job",
+    });
 
   return (
     <>

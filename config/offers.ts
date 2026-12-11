@@ -1438,6 +1438,14 @@ export const tripFees: Record<1 | 2 | 3 | 4, number> = {
   4: 95,
 };
 
+/**
+ * Jacob travels up to about this many miles from Newark (Dec 11, 2026).
+ * Past zone 4, the ZIP codes in src/lib/farZips.ts get a trip fee quoted
+ * with the job, and they cannot book online. null limits the area to the
+ * four zones.
+ */
+export const farTripMiles: number | null = 350;
+
 /** Free quote visits and repeat plans (other than twice a year) are for homes in these zones. */
 export const homeZones: (1 | 2 | 3 | 4)[] = [1];
 

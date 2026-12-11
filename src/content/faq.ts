@@ -19,6 +19,7 @@ import { formatHours } from "@/lib/hours";
 import { workPromiseFaq } from "@/lib/workPromise";
 import { zoneMiles } from "@/lib/zipZones";
 import {
+  farTripMiles,
   neighborDiscount,
   referral,
   seniorMilitaryDiscount,
@@ -158,7 +159,7 @@ export function getFaqs(): FaqItem[] {
           id: "trip-fee",
           question: "Is there a trip fee?",
           answer: [
-            `Not within ${zoneMiles[0]} miles of ${business.baseCity}, measured in a straight line to your ZIP code. Farther out, the fee is ${([2, 3, 4] as const).map((z) => `${formatMoney(tripFees[z])} up to ${zoneMiles[z - 1]} miles`).join(", ")}, charged once per visit. ${visits ? "The booking page adds it to your price for you." : "We include it in your quote."}`,
+            `Not within ${zoneMiles[0]} miles of ${business.baseCity}, measured in a straight line to your ZIP code. Farther out, the fee is ${([2, 3, 4] as const).map((z) => `${formatMoney(tripFees[z])} up to ${zoneMiles[z - 1]} miles`).join(", ")}, charged once per visit. ${visits ? "The booking page adds it to your price for you." : "We include it in your quote."}${farTripMiles ? ` From ${zoneMiles[3]} to ${farTripMiles} miles, the trip fee is quoted with your job, and those jobs are booked by phone or text.` : ""}`,
           ],
         }
       : null,

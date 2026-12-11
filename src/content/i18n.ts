@@ -332,6 +332,8 @@ export type Translation = {
     zoneUpTo: string;
     zoneBetween: string;
     noFee: string;
+    /** Trip fee past the four zones, up to farTripMiles: quoted with the job. */
+    farFee: string;
     ctaHeading: string;
     ctaBody: string;
   };

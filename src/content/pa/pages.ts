@@ -165,6 +165,7 @@ export const pricing: Translation["pricing"] = {
   zoneUpTo: "{miles} ਮੀਲ ਤੱਕ",
   zoneBetween: "{a} ਤੋਂ {b} ਮੀਲ",
   noFee: "ਕੋਈ ਖਰਚਾ ਨਹੀਂ",
+  farFee: "ਕੰਮ ਦੀ ਕੀਮਤ ਨਾਲ ਦੱਸਿਆ ਜਾਂਦਾ ਹੈ",
   ctaHeading: "ਆਪਣੀ ਸਹੀ ਕੀਮਤ ਦੇਖੋ",
   ctaBody:
     "ਕੰਮ ਚੁਣੋ ਅਤੇ ਬੁੱਕ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਆਪਣੀ ਕੀਮਤ ਦੇਖੋ, ਜਾਂ ਸਾਨੂੰ ਕਾਲ ਜਾਂ ਟੈਕਸਟ ਕਰੋ। ਅਸੀਂ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਗੱਲ ਕਰਦੇ ਹਾਂ।",

@@ -272,6 +272,11 @@ hides itself until you fill it in. Most edits are in `config/business.ts`.
     Embed a map). Each one stays hidden on the site until it is filled in.
 27. **Service card photos** (`servicePhotos` in `config/photos.ts`): one real
     job photo per main service for the cards on the home and services pages.
+28. **Trips past 125 miles** (Dec 11, 2026: you travel up to about 350 miles).
+    The site says the trip fee from 125 to 350 miles is quoted with the job,
+    and those ZIP codes book by phone or text. If you want a set fee shown,
+    tell Claude the amount. Before taking jobs in Nevada or Oregon, check
+    whether that state or city needs a business license from you.
 
 ## Logo
 

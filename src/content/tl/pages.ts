@@ -166,6 +166,7 @@ export const pricing: Translation["pricing"] = {
   zoneUpTo: "Hanggang {miles} milya",
   zoneBetween: "{a} hanggang {b} milya",
   noFee: "Walang bayad",
+  farFee: "Sasabihin kasama ng presyo ng trabaho",
   ctaHeading: "Tingnan ang eksaktong presyo",
   ctaBody:
     "Piliin ang trabaho at tingnan ang presyo bago mag-book, o tawagan o i-text kami. Sa English kami sumasagot.",
