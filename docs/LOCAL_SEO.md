@@ -24,7 +24,7 @@ it, and the build fails if a page writes the phone or email any other way
 | Opening date                               | 2024                                                                    |
 | Legal name (only where a form asks for it) | `Reynolds Fabworks LLC`                                                 |
 
-`https://thegutter-guys.com` (without `www`) also works: it forwards to the
+`https://www.thegutter-guys.com` (without `www`) also works: it forwards to the
 `www` address. Use the `www` one so every listing matches.
 
 ## Off-site checklist (you do these; the website can't)

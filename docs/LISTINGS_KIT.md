@@ -1,5 +1,10 @@
 # Free listings kit
 
+> **While online booking is off** (your owner page at /admin says whether
+> it is on), the `/book` links open the free estimate form and show no
+> price. Until then, change "book online" and "see your price" to "ask for
+> a free estimate" before you send or post anything below.
+
 Set these up after your Google Business Profile (`docs/GOOGLE_PROFILE_KIT.md`).
 Each one is free, takes about 10 to 20 minutes, and gives people another
 place to find you. Search engines and AI assistants also check that your
@@ -14,7 +19,7 @@ button may have moved, but what you enter stays the same.
 | -------------- | ---------------------------------------------------------------------------- |
 | Business name  | `Gutter Guys`                                                                |
 | Phone          | `(510) 371-4872`                                                             |
-| Website        | `https://thegutter-guys.com` (plus the tracking ending for each site, below) |
+| Website        | `https://www.thegutter-guys.com` (plus the tracking ending for each site, below) |
 | Main category  | Gutter cleaning (or the closest one the site has)                            |
 | Other services | Window cleaning, pressure washing, dryer vent cleaning, solar panel cleaning |
 | Area           | Service area only. Newark, CA, with the Bay Area cities you serve            |
@@ -43,11 +48,11 @@ shows which visits came from where:
 
 | Site     | Website link to enter                                                                     |
 | -------- | ----------------------------------------------------------------------------------------- |
-| Apple    | `https://thegutter-guys.com/?utm_source=apple&utm_medium=organic&utm_campaign=listing`    |
-| Bing     | `https://thegutter-guys.com/?utm_source=bing&utm_medium=organic&utm_campaign=listing`     |
-| Yelp     | `https://thegutter-guys.com/?utm_source=yelp&utm_medium=organic&utm_campaign=listing`     |
-| Nextdoor | `https://thegutter-guys.com/?utm_source=nextdoor&utm_medium=organic&utm_campaign=listing` |
-| Facebook | `https://thegutter-guys.com/?utm_source=facebook&utm_medium=organic&utm_campaign=listing` |
+| Apple    | `https://www.thegutter-guys.com/?utm_source=apple&utm_medium=organic&utm_campaign=listing`    |
+| Bing     | `https://www.thegutter-guys.com/?utm_source=bing&utm_medium=organic&utm_campaign=listing`     |
+| Yelp     | `https://www.thegutter-guys.com/?utm_source=yelp&utm_medium=organic&utm_campaign=listing`     |
+| Nextdoor | `https://www.thegutter-guys.com/?utm_source=nextdoor&utm_medium=organic&utm_campaign=listing` |
+| Facebook | `https://www.thegutter-guys.com/?utm_source=facebook&utm_medium=organic&utm_campaign=listing` |
 
 ## 1. Apple Business Connect (Apple Maps and Siri)
 
@@ -116,7 +121,7 @@ For what to post on Nextdoor and in Facebook groups, see
    > Gutter and window cleaning across the Bay Area. Book online or call
    > (510) 371-4872.
 
-5. Add a **Book now** button pointing to `https://thegutter-guys.com/book`.
+5. Add a **Book now** button pointing to `https://www.thegutter-guys.com/book`.
 6. Post your before and after photos here too; they cost nothing to reuse.
 
 ## When each one is live

@@ -1,5 +1,10 @@
 # Contracts playbook: HOAs, apartments, property managers, agents and flippers
 
+> **While online booking is off** (your owner page at /admin says whether
+> it is on), the `/book` links open the free estimate form and show no
+> price. Until then, change "book online" and "see your price" to "ask for
+> a free estimate" before you send or post anything below.
+
 One yes from a property manager or an HOA can be worth more than fifty
 single homes, and it comes back every year. This is how to find them, what
 they ask for, and how to price and write it up. Written December 2026.

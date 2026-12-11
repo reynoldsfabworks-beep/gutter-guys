@@ -6,7 +6,7 @@ live site by itself in a minute or two.
 
 ## 1. Your owner page (no code)
 
-Go to `https://thegutter-guys.com/admin` on your phone and sign in.
+Go to `https://www.thegutter-guys.com/admin` on your phone and sign in.
 
 | You want to | Do this |
 | --- | --- |

@@ -1,5 +1,10 @@
 # Neighborhood posts kit
 
+> **While online booking is off** (your owner page at /admin says whether
+> it is on), the `/book` links open the free estimate form and show no
+> price. Until then, change "book online" and "see your price" to "ask for
+> a free estimate" before you send or post anything below.
+
 Ready-to-post text for Nextdoor and local Facebook groups. Neighbors trust
 neighbors, and one good job on a street often leads to two more, which is
 what the neighbor deal and friend referral are for.
@@ -38,7 +43,7 @@ posts bring visits. Keep it when you paste.
 > Area: dryer vents, solar panels, driveways, siding and trash cans too.
 > You can see the price for your home and book online, and you don't need
 > to be home while I work. Happy to answer any questions here.
-> https://thegutter-guys.com/?utm_source=nextdoor&utm_medium=social&utm_campaign=intro
+> https://www.thegutter-guys.com/?utm_source=nextdoor&utm_medium=social&utm_campaign=intro
 
 For Facebook groups, change `utm_source=nextdoor` to `utm_source=facebook`.
 
@@ -48,7 +53,7 @@ Post this the day before you have a job in a neighborhood:
 
 > I'm cleaning gutters in [neighborhood] tomorrow. If yours need it before
 > the rain, I can do them the same day. Book a time here:
-> https://thegutter-guys.com/book?utm_source=nextdoor&utm_medium=social&utm_campaign=street
+> https://www.thegutter-guys.com/book?utm_source=nextdoor&utm_medium=social&utm_campaign=street
 > Neighbor deal: when you book, you get a link to send to a neighbor in
 > your ZIP code. If they book for the same day, you each get $20 off.
 
@@ -59,7 +64,7 @@ Never say whose house you are working at.
 > The first big storms are coming. Clogged gutters overflow onto siding
 > and foundations, and the fall leaves are down now. I'm booking gutter
 > cleanings across [city] for the next few weeks. See your price and pick a
-> day: https://thegutter-guys.com/book?utm_source=nextdoor&utm_medium=social&utm_campaign=rain
+> day: https://www.thegutter-guys.com/book?utm_source=nextdoor&utm_medium=social&utm_campaign=rain
 > Jacob, Gutter Guys, (510) 371-4872
 
 ## 4. Spring windows (March to May)
@@ -67,7 +72,7 @@ Never say whose house you are working at.
 > Spring sun shows every streak on the windows. I'm cleaning windows inside
 > and out around [city] this month, with screens and tracks if you like.
 > Book a day and see the price first:
-> https://thegutter-guys.com/book?offer=window-cleaning&utm_source=nextdoor&utm_medium=social&utm_campaign=windows
+> https://www.thegutter-guys.com/book?offer=window-cleaning&utm_source=nextdoor&utm_medium=social&utm_campaign=windows
 > Jacob, Gutter Guys
 
 ## 5. Dryer vent safety (any time, good in winter)
@@ -76,14 +81,14 @@ Never say whose house you are working at.
 > cycle to dry, or the laundry room gets hot, the dryer vent may be clogged
 > with lint. Lint in the vent is a fire risk. Clean the lint screen every
 > load, and have the vent cleaned about once a year. If you'd like me to do
-> it: https://thegutter-guys.com/book?offer=dryer-vent-cleaning&utm_source=nextdoor&utm_medium=social&utm_campaign=dryer
+> it: https://www.thegutter-guys.com/book?offer=dryer-vent-cleaning&utm_source=nextdoor&utm_medium=social&utm_campaign=dryer
 
 ## 6. Before and after (with the customer's OK)
 
 > Before and after from a gutter cleaning in [city] this week. This one
 > was packed with oak leaves and the downspout was blocked solid.
 > [photos] If yours look like the "before", I'm at
-> https://thegutter-guys.com/?utm_source=nextdoor&utm_medium=social&utm_campaign=photos
+> https://www.thegutter-guys.com/?utm_source=nextdoor&utm_medium=social&utm_campaign=photos
 
 ## 7. When someone asks for a recommendation
 
@@ -92,7 +97,7 @@ business page, and say who you are:
 
 > Hi [name], I'm the owner of Gutter Guys, so I'm biased! I'm based in
 > Newark and clean gutters around here. You can see the price for your
-> home and book online at https://thegutter-guys.com/book, or text me at
+> home and book online at https://www.thegutter-guys.com/book, or text me at
 > (510) 371-4872 with any questions.
 
 If a past customer has already recommended you in the thread, just thank

@@ -27,8 +27,12 @@ have moved, but the steps stay the same.
    Pleasanton, Dublin, Livermore, Milpitas, San Jose, Santa Clara,
    Sunnyvale, Mountain View, Palo Alto, Cupertino, Oakland, San Ramon,
    Danville, Walnut Creek.
+   You travel up to about 350 miles, but keep the Google list to these
+   nearby cities: Google's rules say a service area should stay within
+   about 2 hours' drive of where you are based, and a wider one can get the
+   profile suspended. The website covers the longer trips.
 6. **Phone:** (510) 371-4872. **Website:**
-   `https://thegutter-guys.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp`
+   `https://www.thegutter-guys.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp`
    (the part after `?` lets your site's analytics show which visits came
    from Google Maps).
 7. **Verify.** Google usually asks for a short video. Film, in one take:
@@ -57,7 +61,7 @@ service`, `Dryer vent cleaning service`, `Junk removal service`,
 - **Payments:** tick every option Google lists (cash, checks, credit and
   debit cards, mobile payments). You take them all.
 - **Booking link** (under _Bookings_ or _Appointment links_):
-  `https://thegutter-guys.com/book`
+  `https://www.thegutter-guys.com/book`
 - **Description** (paste this; it is under Google's 750-character limit):
 
   > Gutter Guys cleans gutters and windows and takes care of the outside
@@ -115,7 +119,7 @@ service`, `Dryer vent cleaning service`, `Junk removal service`,
 Upload at least 10 before you go live, then 2 or 3 new ones every week. Real
 photos from your phone are better than polished ones.
 
-- Logo: save `https://thegutter-guys.com/logo.png` once the site is live,
+- Logo: save `https://www.thegutter-guys.com/logo.png` once the site is live,
   or ask Claude to send you the file.
 - Cover photo: you on a ladder at a gutter, or your truck with the magnet.
 - Before and after pairs: the same gutter run, full of leaves, then clean.
@@ -154,36 +158,37 @@ up at dusk, taken from the street with no house number showing.
 ## 4. Posts (one a week, two minutes each)
 
 Paste one of these, add a photo and pick the **Book** or **Learn more**
-button with the link shown.
+button with the link shown. While online booking is off, the `/book` links
+open the free estimate form, so every post below is true either way.
 
 1. **Rainy season.** "Winter storms are here. Clogged gutters overflow
-   onto siding and foundations. See your gutter cleaning price online and
-   pick a time in about a minute." Link: `https://thegutter-guys.com/book`
+   onto siding and foundations. See our gutter cleaning prices and ask
+   for a free estimate online." Link: `https://www.thegutter-guys.com/book`
 2. **Neighbor deal.** "Booking a gutter cleaning? When a neighbor in your
    ZIP code books the same day with your link, you each get $20 off."
-   Link: `https://thegutter-guys.com/pricing`
+   Link: `https://www.thegutter-guys.com/pricing`
 3. **Trash cans.** "Stinky trash cans? $20 a can, washed and deodorized.
    Add them to a driveway or house wash for $10 a can." Link:
-   `https://thegutter-guys.com/book?offer=trash-can-cleaning`
+   `https://www.thegutter-guys.com/book?offer=trash-can-cleaning`
 4. **Solar panels.** "Dust and bird droppings cut how much power your
    panels make. Solar panel cleaning from $149, soft brush and water only."
-   Link: `https://thegutter-guys.com/book?offer=solar-panel-cleaning`
+   Link: `https://www.thegutter-guys.com/book?offer=solar-panel-cleaning`
 5. **Windows.** "Pollen and rain spots on your windows? Window cleaning
    inside and out from $149, or add the outside windows to a gutter
    cleaning for $6 a window." Link:
-   `https://thegutter-guys.com/book?offer=window-cleaning`
+   `https://www.thegutter-guys.com/book?offer=window-cleaning`
 6. **Holiday lights (November to December 23).** "We hang your own
    holiday lights along the roofline: $3 a foot, $199 at least, with
    plastic clips and no nails. Takedown after the holidays is $1 a foot."
-   Link: `https://thegutter-guys.com/book?offer=holiday-light-hanging`
+   Link: `https://www.thegutter-guys.com/book?offer=holiday-light-hanging`
 7. **Light takedown (December 26 to January 31).** "Lights still up? We
    take them down, coil them and pack them up: $1 a foot, $99 at least."
-   Link: `https://thegutter-guys.com/book?offer=holiday-light-takedown`
+   Link: `https://www.thegutter-guys.com/book?offer=holiday-light-takedown`
 8. **Gift certificates.** "A gift for the home that has everything:
    gutters, windows or holiday lights. Any amount, never expires." Link:
-   `https://thegutter-guys.com/gift-certificates`
+   `https://www.thegutter-guys.com/gift-certificates`
 9. **Before and after (any week).** Your best pair from the week, the job
-   and the city. Link: `https://thegutter-guys.com/book`
+   and the city. Link: `https://www.thegutter-guys.com/book`
 
 ## 5. Reviews: the race you can win
 

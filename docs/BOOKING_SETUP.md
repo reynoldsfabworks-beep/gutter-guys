@@ -1,7 +1,7 @@
 # Online booking and reviews: how to turn them on
 
 **Three free steps in Vercel, about 15 minutes.** Then open `/admin` on your
-site (for example `https://thegutter-guys.com/admin`). Until everything is
+site (for example `https://www.thegutter-guys.com/admin`). Until everything is
 set, that page shows a checklist of which steps are done; nothing secret is
 shown there.
 

@@ -66,9 +66,10 @@ speed. OpenSEO works on a computer with ordinary internet access.
 2. **7 short descriptions** (61 to 69 characters) on Vietnamese, Hindi and
    Arabic service pages. Google has no minimum, so this is optional. A
    fluent reader could add "in the Bay Area" in each language.
-3. **Speed (optional).** Every page loads the same 14 JavaScript files
-   (about 231 KB compressed), and Lighthouse finds about 57 KB unused on the
-   home page, most of it the form checker. Trimming it would gain a few
-   points; nothing is slow today.
+3. **Speed (optional).** Done on December 11: the business settings files
+   no longer go to the browser, about 6 KB less on most pages and 12 KB
+   less on the home, contact and quote pages (compressed). Still possible:
+   a smaller form checker in the quote form (about 13 KB more); it guards
+   the estimate form, so it was left as it is.
 4. **Google Search Console** (seo-god's "measure" step): once the site is
    verified there, clicks, searches and positions can be checked each week.

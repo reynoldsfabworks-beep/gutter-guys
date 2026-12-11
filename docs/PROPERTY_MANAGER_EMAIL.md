@@ -1,5 +1,10 @@
 # Email pitch for property managers
 
+> **While online booking is off** (your owner page at /admin says whether
+> it is on), the `/book` links open the free estimate form and show no
+> price. Until then, change "book online" and "see your price" to "ask for
+> a free estimate" before you send or post anything below.
+
 A ready-to-send email that lists every service, plus a short follow-up.
 Copy it into Gmail, fill in the two things in [brackets], and send it to
 one property manager at a time.

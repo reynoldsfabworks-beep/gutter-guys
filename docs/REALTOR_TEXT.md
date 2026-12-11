@@ -1,5 +1,10 @@
 # Text message for real estate agents
 
+> **While online booking is off** (your owner page at /admin says whether
+> it is on), the `/book` links open the free estimate form and show no
+> price. Until then, change "book online" and "see your price" to "ask for
+> a free estimate" before you send or post anything below.
+
 A text that lists every home and commercial service with its price, and a
 short version for a first hello. Copy one, put the agent's name in
 [Name], and send it from your phone.
