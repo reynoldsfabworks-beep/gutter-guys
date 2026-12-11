@@ -2,6 +2,10 @@
  * Local copy for each city page. Keyed by the city slug in config/areas.ts.
  * Every listed city needs an entry (a test checks this), and no sentence may
  * be copied between cities.
+ *
+ * Rainfall figures (checked Dec 11, 2026) are rounded long-term averages
+ * that several climate sources agree on, such as NOAA normals from local
+ * CoCoRaHS stations, WeatherSpark and Plantmaps. Keep them approximate.
  */
 import { business } from "@config/business";
 
@@ -87,6 +91,7 @@ export const cityContent: Record<string, CityContent> = {
     local: [
       "Newark is a small city almost entirely surrounded by Fremont, with the bay and its wetlands along the west side. Most of its homes are single-story and two-story houses built from the 1950s through the 1970s, with newer neighborhoods added closer to the bay.",
       "The city is flat and open to the bay, so afternoon wind is common. Leaves from street trees and neighbors' yards end up on roofs and in gutters even when no tree hangs over the house.",
+      "Newark gets about 15 inches of rain in an average year, nearly all of it between November and April, and February is usually the wettest month. Newark is also our home base, so we are never far away.",
     ],
     issues: [
       "Wind-blown leaves collecting in gutters on homes with few trees",
@@ -296,6 +301,7 @@ export const cityContent: Record<string, CityContent> = {
     local: [
       "Sunnyvale was mostly orchards until the 1950s, when the city grew quickly with single-story ranch homes and several Eichler tracts. Eichler homes have low-slope or flat roofs with wide overhangs, and water drains off them more slowly than off a steep roof.",
       "Because the city is flat and open, leaves from street trees blow across yards and land on roofs. Older neighborhoods near downtown sit under big, mature trees.",
+      "Sunnyvale averages only about 15 to 16 inches of rain a year, and almost none of it falls in summer. Leaves and dust can sit in a gutter for months, so the first real storm of the season washes all of it toward the downspouts at once.",
     ],
     issues: [
       "Debris collecting on low-slope Eichler roofs",
@@ -372,6 +378,7 @@ export const cityContent: Record<string, CityContent> = {
     local: [
       "Vacaville grew along Interstate 80, and many neighborhoods to the east and south were built from the 1980s on, with two-story homes and tile or composition roofs. Older homes near downtown sit under larger, older trees.",
       "Big summer heat means shade trees are everywhere in Vacaville, and the hills on the west side of town are covered in oaks. Those trees keep houses cool in July and fill gutters by December.",
+      "Vacaville also gets more rain than the South Bay, about 24 inches in an average year, and January and February are usually the wettest months. That much water coming off a two-story roof in a few weeks quickly finds any clog at a gutter corner.",
     ],
     issues: [
       "Thick leaf drops from shade trees",
@@ -447,6 +454,7 @@ export const cityContent: Record<string, CityContent> = {
     local: [
       "Much of Tracy was built in the 1990s and 2000s, with two-story homes, tile or composition roofs and long gutter runs. Older homes near downtown sit under bigger trees.",
       "Wind through the Altamont Pass is a regular part of life in Tracy. It carries leaves, dust and small debris across neighborhoods and drops them on roofs and in gutters.",
+      "Tracy is one of the drier places we work, with only about 11 to 12 inches of rain in a typical year, most of it from December through March. With so few storms, dust and leaves build up for months and turn to mud in the gutter when the rain finally comes.",
     ],
     issues: [
       "Wind-blown leaves and dust filling gutters",
@@ -466,6 +474,7 @@ export const cityContent: Record<string, CityContent> = {
     local: [
       "Many Davis neighborhoods were built in the 1960s and 1970s, with single-story and two-story homes along greenbelts and shared paths. Older homes near downtown and the university sit under large, mature trees.",
       "Davis is flat and surrounded by farmland, so wind carries leaves and dust across town. Common street trees include valley oaks, sycamores, Chinese pistache and elms.",
+      "Davis averages about 19 inches of rain a year, and roughly three quarters of it falls from December through March. Sycamore and oak leaves still in the gutter in mid-December sit there through the wettest months.",
     ],
     issues: [
       "Leaves from mature street and greenbelt trees",
@@ -485,6 +494,7 @@ export const cityContent: Record<string, CityContent> = {
     local: [
       "Woodland's historic downtown is surrounded by neighborhoods of Victorian and early-1900s homes, many with tall rooflines and big, old trees.",
       "Newer neighborhoods spread out from the older core, and fields surround the city on most sides. Wind across the open land carries dust and leaves onto roofs.",
+      "Woodland sees about 20 inches of rain in a typical year, with January usually the wettest month, and its long summers are hot and nearly dry. The leaves that drop in fall are often the first thing the winter rain meets in the gutter.",
     ],
     issues: [
       "Leaves from large, old trees around historic homes",
@@ -541,6 +551,7 @@ export const cityContent: Record<string, CityContent> = {
     local: [
       "Union City was formed in 1959 when the towns of Alvarado and Decoto joined. Most of its homes are one- and two-story houses built from the 1960s through the 1980s, with newer townhomes near the BART station.",
       "The east side of the city climbs toward the hills by Dry Creek Pioneer Regional Park, where homes sit closer to oaks and get more runoff in a storm. The flatter west side is lined with street trees that shed onto roofs every fall.",
+      "Union City gets roughly 15 to 17 inches of rain a year, most of it between November and March. Because it comes in a handful of winter storms, a gutter that clogs in November can overflow several times before spring.",
     ],
     issues: [
       "Leaves from street trees packing the gutters of single-story ranch homes",
@@ -693,6 +704,7 @@ export const cityContent: Record<string, CityContent> = {
     local: [
       "Most Milpitas homes are one- and two-story houses built from the 1960s through the 1990s. Since the BART station opened in 2020, many newer townhomes and condos have gone up near the Great Mall and the transit center.",
       "The east side of the city rises toward the hills by Ed R. Levin County Park, where homes get more wind and runoff. The rest of Milpitas is flat, with street trees that drop leaves onto roofs every fall.",
+      "Milpitas sees about 15 inches of rain in a typical year, and February is usually the wettest month, with close to 4 inches. On the hillside streets to the east that water moves fast, so clear downspouts matter more there than the yearly total suggests.",
     ],
     issues: [
       "Street-tree leaves filling gutters on ranch homes",

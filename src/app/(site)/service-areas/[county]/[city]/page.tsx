@@ -9,6 +9,8 @@ import { PageIntro } from "@/components/layout/PageIntro";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { MainActions } from "@/components/ui/buttons";
 import { cityContent } from "@/content/areas/cities";
+import { cityZips } from "@/content/areas/cityZips";
+import { feeLabel, zipFeeGroups, zipFeeSentence, zipWords } from "@/lib/cityZipFees";
 import { placeKeywords } from "@/content/keywords";
 import { allCities, cityPath, countyPath, getCity, nearbyCities } from "@/lib/areas";
 import { cityNode, faqSchema, localServiceSchema } from "@/lib/schema";
@@ -55,12 +57,16 @@ export default async function CityPage({ params }: PageProps<"/service-areas/[co
   const name = city.name;
   const path = cityPath(city);
   const neighbors = nearbyCities(city);
+  const zips = cityZips[city.slug] ?? [];
+  const feesShown = Boolean(business.pricing.published);
+  const zipSentence = zips.length ? zipFeeSentence(zips, feesShown) : null;
 
   const questions = {
     local: `What makes gutter cleaning in ${name} different?`,
     issues: `What gutter problems are common in ${name}?`,
     timing: `When should you clean gutters in ${name}?`,
     cost: `How much does gutter cleaning cost in ${name}?`,
+    zips: `Which ${name} ZIP codes do we serve?`,
   };
 
   return (
@@ -112,6 +118,30 @@ export default async function CityPage({ params }: PageProps<"/service-areas/[co
 
             <h2>{questions.cost}</h2>
             <LocalCost note={content.costNote} location={`city-${city.slug}-cost`} />
+
+            {zips.length > 0 ? (
+              <>
+                <h2>{questions.zips}</h2>
+                {zipSentence ? (
+                  <p>{zipSentence}</p>
+                ) : (
+                  <>
+                    <p>We come to homes in {zipWords(zips)}. The trip fee depends on the ZIP code:</p>
+                    <ul>
+                      {zipFeeGroups(zips).map((g) => (
+                        <li key={g.fee}>
+                          {feeLabel(g.fee)}: {zipWords(g.zips)}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                <p>
+                  Near the edge of {name}?{" "}
+                  <Link href="/service-areas#not-listed">Check your ZIP code</Link>, or call and we will tell you.
+                </p>
+              </>
+            ) : null}
 
             <p>
               For storm timing, local trees and home styles across the county, see{" "}
