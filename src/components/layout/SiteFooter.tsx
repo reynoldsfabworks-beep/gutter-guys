@@ -53,7 +53,7 @@ export async function SiteFooter() {
         className="gutter-bar mx-auto -translate-y-1/2 max-w-6xl"
         aria-hidden="true"
       />
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 pt-8 pb-12 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 pt-8 pb-12 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.2fr_2fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-3">
             <BrandMark className="h-12 w-12 shrink-0" />
@@ -111,7 +111,9 @@ export async function SiteFooter() {
 
         <nav aria-label="Services">
           <h2 className="text-base tracking-wide text-white">Services</h2>
-          <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 lg:grid-cols-1">
+          {/* Two columns at every width: one column of every service made
+              the footer twice as tall as anything beside it. */}
+          <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2">
             {enabledServices.map((s) => (
               <li key={s.slug}>
                 <Link href={`/services/${s.slug}`} className={linkClass}>

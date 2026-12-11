@@ -75,6 +75,14 @@
     text-wrap: pretty;
   }
 
+  /* Korean puts spaces between words, so break lines there and never inside
+     a word (by default a browser may split 한국어 into 한 / 국어). A word
+     wider than its whole line may still break. */
+  :lang(ko) {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
   a {
     text-underline-offset: 0.2em;
   }

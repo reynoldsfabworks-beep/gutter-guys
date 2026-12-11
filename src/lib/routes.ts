@@ -3,6 +3,12 @@ import { enabledServices } from "@config/services";
 import { audiences } from "@/content/audiences";
 import { contentDates } from "@/content/dates";
 import { guides } from "@/content/guides";
+import {
+  accessibilityStatement,
+  cookiePolicy,
+  privacyPolicy,
+  termsOfUse,
+} from "@/content/legal";
 import { pages } from "@/content/pages";
 import { serviceContent } from "@/content/services";
 import { allCities, cityPath, countyPath } from "./areas";
@@ -118,22 +124,22 @@ export function indexableRoutes(): IndexableRoute[] {
     {
       path: pages.privacy.path,
       label: "Privacy policy",
-      lastModified: contentDates.privacy,
+      lastModified: privacyPolicy.updated,
     },
     {
       path: pages.terms.path,
       label: "Terms of use",
-      lastModified: contentDates.terms,
+      lastModified: termsOfUse.updated,
     },
     {
       path: pages.cookies.path,
       label: "Cookie policy",
-      lastModified: contentDates.cookies,
+      lastModified: cookiePolicy.updated,
     },
     {
       path: pages.accessibility.path,
       label: "Accessibility statement",
-      lastModified: contentDates.accessibility,
+      lastModified: accessibilityStatement.updated,
     },
   ];
 }

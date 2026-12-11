@@ -66,8 +66,8 @@ export function SiteHeader() {
 
 /**
  * A thin bar above the header with short facts from config and links to
- * the translated pages. Longer facts only show on wider screens so it stays on
- * one line on a phone.
+ * the translated pages. Longer facts only show on wider screens so the facts
+ * stay on one line on a phone.
  */
 function InfoBar() {
   const parts: { text: string; from?: "sm" | "lg" }[] = [];
@@ -99,13 +99,9 @@ function InfoBar() {
             )}
           </span>
         ))}
-        {/* On a phone the languages get their own line. */}
-        <span className="block sm:inline">
-          {parts.length > 0 ? (
-            <span aria-hidden="true" className="hidden sm:inline">
-              {" · "}
-            </span>
-          ) : null}
+        {/* The languages always get their own line: they do not fit beside
+            the facts at any width, and a lone wrapped word looks broken. */}
+        <span className="block text-balance">
           <LanguageLine
             current="en"
             className="font-semibold text-white underline underline-offset-4 hover:text-sky"

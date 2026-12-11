@@ -56,7 +56,9 @@ export function LanguageLine({
     <>
       {otherLanguages(current).map((l, i) => (
         <span key={l}>
-          {i > 0 ? <span aria-hidden="true"> · </span> : null}
+          {/* The dot sticks to the word before it, so a new line never
+              starts with one. */}
+          {i > 0 ? <span aria-hidden="true">{"\u00a0· "}</span> : null}
           <Language to={l} className={className} />
         </span>
       ))}

@@ -206,7 +206,7 @@ export const privacyPolicy: LegalDoc = {
 };
 
 export const termsOfUse: LegalDoc = {
-  updated: "2026-12-04",
+  updated: "2026-12-09",
   sections: [
     {
       heading: "Who are these terms with?",
