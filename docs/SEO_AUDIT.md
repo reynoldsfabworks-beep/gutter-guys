@@ -6,8 +6,10 @@ The checks follow the audit steps of the seo-god skill
 (github.com/AKCodez/seo-god): broken links first, then titles and
 descriptions, then noindex, canonical and orphan pages, then thin pages,
 headings and image alt text, then speed. Its crawler (OpenSEO, run in
-Docker) was not started for this run, so a small crawler did the same checks
-from the home page and the sitemap.
+Docker) started, but from the cloud machine this run used it could not reach
+the internet (it fetched nothing), so a small crawler did the same checks
+from the home page and the sitemap, and Google's Lighthouse test measured
+speed. OpenSEO works on a computer with ordinary internet access.
 
 ## What was checked
 
@@ -28,6 +30,11 @@ from the home page and the sitemap.
 - No thin pages once words are counted correctly for each language. The
   shortest are Korean pages at about 210 to 245 words, which is normal for
   Korean.
+- Speed (Lighthouse, phone settings, live site): 93 to 97 out of 100 on the
+  home, quote, pricing, contact, gutter cleaning, window cleaning, service
+  areas, Fremont and Spanish home pages. The main picture or text shows in
+  about 1.1 seconds and nothing jumps around while loading. Accessibility,
+  best practices and search scores are 100 on every one of them.
 
 ## Fixed in this run
 
@@ -59,7 +66,9 @@ from the home page and the sitemap.
 2. **7 short descriptions** (61 to 69 characters) on Vietnamese, Hindi and
    Arabic service pages. Google has no minimum, so this is optional. A
    fluent reader could add "in the Bay Area" in each language.
-3. **Speed** was not measured in this run. Trimming the JavaScript the pages
-   load is the next speed step.
+3. **Speed (optional).** Every page loads the same 14 JavaScript files
+   (about 231 KB compressed), and Lighthouse finds about 57 KB unused on the
+   home page, most of it the form checker. Trimming it would gain a few
+   points; nothing is slow today.
 4. **Google Search Console** (seo-god's "measure" step): once the site is
    verified there, clicks, searches and positions can be checked each week.
