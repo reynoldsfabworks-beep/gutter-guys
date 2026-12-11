@@ -8,6 +8,7 @@ import { jobsOnline } from "@/lib/cta";
 import type { JobChoice } from "@/lib/heroChoices";
 import { isAlwaysOpen } from "@/lib/hours";
 import { Keep } from "@/components/ui/Keep";
+import { quoteLabel } from "@/lib/format";
 
 /**
  * A one-field start to booking. It is a plain GET form, so it works without
@@ -94,7 +95,8 @@ export function QuickQuote({
           type="submit"
           className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-sky px-5 py-3 text-base font-semibold text-navy hover:bg-sky-deep"
         >
-          See my price
+          {/* With booking off the next page is the estimate form, not a price. */}
+          {book ? "See my price" : quoteLabel}
           <ArrowIcon className="size-5" />
         </button>
       </div>

@@ -171,7 +171,7 @@ export async function SiteFooter({ t }: { t: Translation }) {
           <h2 className="text-base tracking-wide text-white">
             {t.ui.otherLanguages}
           </h2>
-          <ul className="mt-3 grid gap-2">
+          <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 lg:grid-cols-1">
             <LanguageItems current={t.lang} className={linkClass} />
           </ul>
         </nav>

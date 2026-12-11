@@ -341,7 +341,8 @@ export const homeCopy = {
   heroLine: "Need a hand with your gutters? Let's talk.",
   /** The hero form's heading. */
   heroFormHeading: `Get a ${business.freeQuotes ? "free " : ""}estimate`,
-  costPriceHeading: "Check your price",
+  /** The home price card's heading while online booking is off. */
+  costPriceHeading: `Start your ${business.freeQuotes ? "free " : ""}estimate`,
   valueProp:
     "Clear gutters before the rain, and a hand with other home care needs.",
   servicesHeading: `What can ${business.name} do for your home?`,
