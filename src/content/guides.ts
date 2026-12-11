@@ -3,7 +3,18 @@
  * about gutters. No claims about Gutter Guys beyond what config/business.ts
  * says. Prices only appear where config allows (see the cost guide's page).
  */
+import { quoteVisitsOnline } from "@/lib/bookingStatus";
 import { ol, p, table, ul, type ContentSection } from "./types";
+
+/**
+ * Whether prices can be seen online (the booking page is on). While it is
+ * off, the guides point to a photo quote instead of a tool that is not there.
+ */
+const online = quoteVisitsOnline();
+/** The last step of "how do you get an exact price?" in the cost guides. */
+const pickOnline = online
+  ? "Pick those options online and the price shows right away"
+  : "Send us those details, with a photo or two, and we reply with the price";
 
 export type Guide = {
   slug: string;
@@ -400,9 +411,9 @@ export const guides: Guide[] = [
     description:
       "What drives the cost of gutter cleaning in the Bay Area: home size, stories, debris, access and extras. Plus how to get an accurate price.",
     answer:
-      "The cost of gutter cleaning in the Bay Area depends mostly on how big and how tall your home is and how much debris has built up. Steep roofs, hard access and extras such as downspout flushing add to the price. The quickest way to a real number is to enter your home's size online.",
+      `The cost of gutter cleaning in the Bay Area depends mostly on how big and how tall your home is and how much debris has built up. Steep roofs, hard access and extras such as downspout flushing add to the price. ${online ? "The quickest way to a real number is to enter your home's size online." : "The quickest way to a real number is to send a few photos of your home for a free quote."}`,
     datePublished: PUBLISHED,
-    dateModified: "2026-12-04",
+    dateModified: "2026-12-11",
     sections: [
       {
         heading: "What affects the cost of gutter cleaning?",
@@ -436,7 +447,9 @@ export const guides: Guide[] = [
             "Count the stories on the tallest side of your home",
             "Note any big trees that hang over the roof",
             "Take a few photos of the gutters from the ground",
-            "Enter those details online for an exact price, or send the photos for a free quote",
+            online
+              ? "Enter those details online for an exact price, or send the photos for a free quote"
+              : "Send those details and photos for a free quote",
           ),
         ],
       },
@@ -676,9 +689,9 @@ export const guides: Guide[] = [
     description:
       "What sets the price of driveway pressure washing in the Bay Area: size, oil and rust stains, walkways, patios and sealing, and how to see an exact price.",
     answer:
-      "The cost of pressure washing a driveway in the Bay Area depends mostly on its size, often counted by how many cars wide it is, and on how much oil, rust and grime it holds. Walkways, patios and sealing add to the price. You can see an exact price online by picking the width and any extras.",
+      `The cost of pressure washing a driveway in the Bay Area depends mostly on its size, often counted by how many cars wide it is, and on how much oil, rust and grime it holds. Walkways, patios and sealing add to the price. ${online ? "You can see an exact price online by picking the width and any extras." : "Send the width and any extras, with a photo or two, and we reply with an exact price."}`,
     datePublished: GUIDES_3,
-    dateModified: GUIDES_3,
+    dateModified: "2026-12-11",
     sections: [
       {
         heading: "What affects the cost of driveway cleaning?",
@@ -728,7 +741,7 @@ export const guides: Guide[] = [
             "Count how many cars wide the driveway is",
             "Decide whether you want the walkway, steps or patio done too",
             "Count any oil or rust stains you want treated",
-            "Pick those options online and the price shows right away",
+            pickOnline,
           ),
         ],
       },
@@ -865,7 +878,7 @@ export const guides: Guide[] = [
     answer:
       "Window cleaning in the Bay Area is usually priced per window, counting each frame once, with more for inside and outside than for outside only. Screens, tracks, upper-story glass and skylights add to the price, and many companies set a smallest visit. Twice-yearly plans often cost less per visit than a single cleaning.",
     datePublished: GUIDES_4,
-    dateModified: GUIDES_4,
+    dateModified: "2026-12-11",
     sections: [
       {
         heading: "What affects the cost of window cleaning?",
@@ -911,7 +924,7 @@ export const guides: Guide[] = [
             "Count the window frames in your home, upstairs and down",
             "Decide between inside and out, or outside only",
             "Add screens, tracks, upper-story windows or skylights",
-            "Pick those options online and the price shows right away",
+            pickOnline,
           ),
         ],
       },

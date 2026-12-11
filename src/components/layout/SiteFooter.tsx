@@ -112,8 +112,9 @@ export async function SiteFooter() {
         <nav aria-label="Services">
           <h2 className="text-base tracking-wide text-white">Services</h2>
           {/* Two columns at every width: one column of every service made
-              the footer twice as tall as anything beside it. */}
-          <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2">
+              the footer twice as tall as anything beside it. The list flows
+              down each column, so a name that wraps leaves no gap beside it. */}
+          <ul className="mt-3 columns-2 gap-x-4 *:mb-2 *:break-inside-avoid">
             {enabledServices.map((s) => (
               <li key={s.slug}>
                 <Link href={`/services/${s.slug}`} className={linkClass}>

@@ -267,7 +267,7 @@ export const pages = {
     title: "Your Gift Certificate",
     description: `A ${business.name} gift certificate: how much is left, who it is for, and how to use it.`,
     heading: "Your gift certificate",
-    answer: `Print this page or forward its link. To use it, book online and enter the code, or tell us the code when we come.`,
+    answer: `Print this page or forward its link. To use it, ${visits ? "book online and enter the code, or tell us" : "tell us"} the code when you book or when we come.`,
   },
   realEstate: {
     path: "/real-estate",
