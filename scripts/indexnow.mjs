@@ -5,8 +5,12 @@
  *
  *   SITE_URL=https://your-domain.com npm run indexnow
  *
- * It reads the live sitemap and submits every URL in it. The key file
- * public/<key>.txt must already be live on the site.
+ * It reads the live sitemap and submits every URL in it. To send only the
+ * pages that changed, add path prefixes after "--":
+ *
+ *   SITE_URL=https://your-domain.com npm run indexnow -- /service-areas/ /pricing
+ *
+ * The key file public/<key>.txt must already be live on the site.
  */
 
 const KEY = "e0f3e468f42f3a3e13e1ee9989a21f12";
@@ -24,9 +28,12 @@ if (!sitemap.ok) {
   console.error(`Could not read ${siteUrl}/sitemap.xml (HTTP ${sitemap.status}).`);
   process.exit(1);
 }
-const urls = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+const prefixes = process.argv.slice(2);
+const urls = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)]
+  .map((m) => m[1].trim())
+  .filter((u) => prefixes.length === 0 || prefixes.some((p) => new URL(u).pathname.startsWith(p)));
 if (urls.length === 0) {
-  console.error("The sitemap has no URLs.");
+  console.error(prefixes.length ? `No sitemap URLs start with ${prefixes.join(" or ")}.` : "The sitemap has no URLs.");
   process.exit(1);
 }
 
