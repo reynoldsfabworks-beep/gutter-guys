@@ -15,6 +15,11 @@ export type MetaInput = {
   publishedTime?: string;
   modifiedTime?: string;
   noindex?: boolean;
+  /**
+   * Where search engines should send people instead of this address, when
+   * the page shows the same thing as another one.
+   */
+  canonicalPath?: string;
   /** Search phrases for this page; the site-wide list when left out. */
   keywords?: string[];
   /** The page's language. English when left out. */
@@ -35,6 +40,8 @@ function languageLinks(path: string): Record<string, string> | undefined {
 export const titleSuffix = ` | ${business.name}`;
 
 const MAX_DESCRIPTION = 160;
+/** About what search results show of a title before cutting it off. */
+const MAX_TITLE = 60;
 
 /**
  * Puts a starting price into a page's title and description for search
@@ -65,14 +72,23 @@ export function withPrice(
   // The price goes in the title only while the whole title still fits in
   // search results (about 60 characters).
   const priced = `${meta.title}, From ${price}`;
-  const title = `${priced}${titleSuffix}`.length <= 60 ? priced : meta.title;
+  const title =
+    `${priced}${titleSuffix}`.length <= MAX_TITLE ? priced : meta.title;
   return { title, description };
 }
 
+/**
+ * The page's title with " | Gutter Guys" after it, or alone when the suffix
+ * would push it past what search results show (the site name still shows
+ * there from the site's own data).
+ */
 export function fullTitle(
   input: Pick<MetaInput, "title" | "absoluteTitle">,
 ): string {
-  return input.absoluteTitle ? input.title : `${input.title}${titleSuffix}`;
+  const suffixed = `${input.title}${titleSuffix}`;
+  return input.absoluteTitle || [...suffixed].length > MAX_TITLE
+    ? input.title
+    : suffixed;
 }
 
 /**
@@ -81,10 +97,11 @@ export function fullTitle(
  * automatically (setting `images` here would override it).
  */
 export function pageMetadata(input: MetaInput): Metadata {
-  const url = absoluteUrl(input.path);
+  const canonical = input.canonicalPath ?? input.path;
+  const url = absoluteUrl(canonical);
   const title = fullTitle(input);
   const lang = input.lang && input.lang !== "en" ? input.lang : undefined;
-  const links = languageLinks(input.path);
+  const links = languageLinks(canonical);
   // A language's pages stay out of Google until it is listed.
   const noindex = input.noindex || (lang && !languages[lang].listed);
   return {

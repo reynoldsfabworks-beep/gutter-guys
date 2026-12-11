@@ -87,6 +87,24 @@ describe("metadata", () => {
     );
   });
 
+  it("leaves the brand name off titles it would push past 60 characters", () => {
+    const title =
+      "Réparation de gouttières dans la région de la baie de San Francisco";
+    const m = pageMetadata({ title, description: "x", path: "/fr" });
+    expect(m.title).toEqual({ absolute: title });
+  });
+
+  it("sends search engines to another address when given one", () => {
+    const m = pageMetadata({
+      title: "Free Estimate",
+      description: "x",
+      path: "/book",
+      canonicalPath: "/quote",
+    });
+    expect(String(m.alternates?.canonical)).toMatch(/\/quote$/);
+    expect(String(m.openGraph?.url)).toMatch(/\/quote$/);
+  });
+
   it("puts the starting price in titles and descriptions when it fits", () => {
     const meta = {
       title: "Gutter Cleaning in Fremont, CA",

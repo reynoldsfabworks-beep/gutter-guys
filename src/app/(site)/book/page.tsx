@@ -22,7 +22,10 @@ const online = mode !== "off";
 // photo quote form, with the quote page's words so nothing promises booking.
 const copy = online ? pages.book : { ...pages.quote, path: pages.book.path };
 
-export const metadata = pageMetadata(copy);
+// The same form and words as /quote, so search engines are sent there.
+export const metadata = pageMetadata(
+  online ? copy : { ...copy, canonicalPath: pages.quote.path },
+);
 
 const windowHours = (business.booking?.arrivalWindowMinutes ?? 120) / 60;
 const nearMiles = zoneMiles[Math.max(...homeZones) - 1];

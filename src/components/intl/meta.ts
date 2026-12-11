@@ -8,11 +8,13 @@ import { pageMetadata } from "@/lib/seo";
 export function intlMetadata(t: Translation, page: PageKey): Metadata {
   // With online booking off, the booking address shows the photo quote form,
   // with the quote page's words, as in English.
-  const copy =
-    page === "book" && bookingMode() === "off" ? t.pages.quote : t.pages[page];
+  const asQuote = page === "book" && bookingMode() === "off";
+  const copy = asQuote ? t.pages.quote : t.pages[page];
   return pageMetadata({
     ...copy,
     path: pathFor(t.lang, page),
+    // Then it is the quote page's twin, so search engines are sent there.
+    ...(asQuote ? { canonicalPath: pathFor(t.lang, "quote") } : {}),
     lang: t.lang,
     absoluteTitle: page === "home",
     // The thank-you page and each customer's booking page are never for

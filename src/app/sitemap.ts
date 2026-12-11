@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { langs, languages } from "@config/languages";
 import { contentDates } from "@/content/dates";
 import { translations } from "@/content/translations";
+import { bookingMode } from "@/lib/bookingStatus";
 import { linkablePages, pathFor, servicePath } from "@/lib/i18n";
 import { translatedServiceSlugs } from "@/lib/intlServices";
 import { indexableRoutes } from "@/lib/routes";
@@ -16,7 +17,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const translated = langs
     .filter((l) => languages[l].listed)
     .flatMap((l) => [
-      ...linkablePages(l).map((page) => pathFor(l, page)),
+      // With online booking off, the booking page is the quote page's twin
+      // and points search engines there, so only the quote page is listed.
+      ...linkablePages(l)
+        .filter((page) => page !== "book" || bookingMode() !== "off")
+        .map((page) => pathFor(l, page)),
       ...translatedServiceSlugs(translations[l]).map((s) => servicePath(l, s)),
     ])
     .map((path) => ({
