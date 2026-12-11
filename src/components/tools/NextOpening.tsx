@@ -65,7 +65,8 @@ export function NextOpening({
     fetch(`/api/booking/slots?minutes=${minutes}`, {
       headers: { Accept: "application/json" },
     })
-      .then((r) => (r.ok ? r.json() : null))
+      // Read the body even on an error reply, so the request finishes.
+      .then((r) => r.json().catch(() => null))
       .then((body: { ok?: boolean; slots?: Slot[] } | null) => {
         const first = body?.ok ? body.slots?.[0] : undefined;
         if (live && first) setSlot(first);
