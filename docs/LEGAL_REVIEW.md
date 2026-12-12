@@ -292,9 +292,12 @@ A video with talking in it would need captions.
 **Done.** Every graphic on the site is drawn in code. The fonts (Barlow and
 Rubik) are under the SIL Open Font License, which allows commercial use; the
 license file sits next to them in `src/assets/fonts/OFL.txt`. There are no
-stock photos. The job photos and video (added Dec 12, 2026) are Jacob's own.
-Their location data and other hidden details were removed, and they were
-cropped to leave out the street, house numbers and other people.
+stock photos. The job photos and videos (added Dec 12, 2026, at Jacob's
+word to add them all) are his own. Their location data and other hidden
+details were removed, and house numbers, street signs and a license plate
+are blurred. Some show a second worker, face hidden; they need to be OK with
+being shown, and the "one-person business" wording on the site needs to stay
+true (see section 10 on workers' comp if anyone works for you).
 
 **Your part:**
 

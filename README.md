@@ -21,7 +21,7 @@ visit calendar and the owner page (`src/app/api/`).
 | Customer reviews | The owner page, `/admin`, **Reviews** (no code) |
 | Which services you offer | `config/services.ts` (`enabled: true/false`) |
 | Counties and cities | `config/areas.ts` (drives pages, schema, the picker and the sitemap) |
-| Job photos and the before/after slider | `config/photos.ts` and `public/photos/` |
+| Job photos, videos and the before/after slider | `config/photos.ts`, `public/photos/` and `public/videos/` |
 | Page wording | `src/content/` (services, counties, cities, guides, FAQ, page intros) |
 | Colors | `src/app/globals.css` (tokens) and `src/lib/brand.ts` (icons, share image) |
 

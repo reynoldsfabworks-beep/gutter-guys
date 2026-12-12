@@ -39,15 +39,112 @@ export type Video = {
 /** Shown on the gutter cleaning page. */
 export const beforeAfter: BeforeAfter | null = null;
 
-/** A short job video shown on the gutter cleaning page, beside the photos. */
-export const jobVideo: Video | null = {
-  src: "/videos/gutter-check-roof-edge.mp4",
-  width: 540,
-  height: 960,
-  poster: "/photos/gutter-check-roof-edge-poster.jpg",
-  description:
-    "Video, 16 seconds, no sound: stepping off the ladder onto the roof and walking along the roof edge to check the gutter.",
-};
+/**
+ * Short job videos. The first one also shows on the gutter cleaning page,
+ * beside the photos; all of them show on the job photos page.
+ */
+export const jobVideos: Video[] = [
+  {
+    src: "/videos/gutter-check-roof-edge.mp4",
+    width: 540,
+    height: 960,
+    poster: "/photos/gutter-check-roof-edge-poster.jpg",
+    description:
+      "Video, 16 seconds, no sound: stepping off the ladder onto the roof and walking along the roof edge to check the gutter.",
+  },
+  {
+    src: "/videos/gutter-check-back-roof.mp4",
+    width: 540,
+    height: 960,
+    poster: "/photos/gutter-check-back-roof-poster.jpg",
+    description:
+      "Video, 27 seconds, no sound: walking along the back roof edge to check the gutter, above the patio and the hose below.",
+  },
+];
+
+/**
+ * Every job photo, shown on the job photos page (/job-photos), in this
+ * order. Portrait, 1200 by 1600. House numbers, street signs and license
+ * plates are blurred.
+ */
+const portrait = (name: string, alt: string): Photo => ({
+  src: `/photos/${name}.jpg`,
+  width: 1200,
+  height: 1600,
+  alt,
+});
+
+export const galleryPhotos: Photo[] = [
+  portrait(
+    "job-roof-blower-garage",
+    "A worker on the roof with a leaf blower above a two-car garage, with ladders against the house",
+  ),
+  portrait(
+    "job-roof-blower-chimney",
+    "A worker clearing the roof with a leaf blower beside the chimney",
+  ),
+  portrait(
+    "job-blower-patio",
+    "Looking down the roof edge at a worker clearing the backyard patio with a leaf blower",
+  ),
+  portrait(
+    "job-roof-edge-boots",
+    "Boots on the roof beside the back gutter, with a worker using a leaf blower on the patio below",
+  ),
+  portrait(
+    "job-back-gutter",
+    "The back gutter running along the roof edge, above the patio and lawn",
+  ),
+  portrait(
+    "job-back-roof-ladder",
+    "The back roof and gutter with the ladder at the edge, looking over the backyard",
+  ),
+  portrait(
+    "job-roof-vent",
+    "A roof vent and the gutter along the back of a home, above a gravel yard",
+  ),
+  portrait(
+    "job-patio-rinse",
+    "A wet backyard patio with dark streaks of debris and a garden hose, partway through being rinsed",
+  ),
+  portrait(
+    "job-patio-wet",
+    "A long backyard patio, wet from the hose, beside the house and lawn",
+  ),
+  portrait(
+    "job-ladder-front",
+    "A ladder against the front gutter, seen from the roof",
+  ),
+  portrait(
+    "job-ladder-hedge",
+    "The top of a ladder at the gutter beside a tall hedge, seen from the roof",
+  ),
+  portrait(
+    "job-front-roof",
+    "The front roof and gutter with the ladder at the corner, above the sidewalk",
+  ),
+  portrait(
+    "job-front-roof-chimney",
+    "Looking along the front roof past the chimney to the ladder at the gutter",
+  ),
+  portrait(
+    "job-front-gutter",
+    "A cleared gutter along the front of a home, above a lemon tree and a walkway",
+  ),
+  portrait(
+    "job-side-gutter",
+    "Looking down along the side gutter, above a lemon tree, toward a driveway",
+  ),
+  portrait("job-frosty-roof", "Frost on the roof shingles in the morning sun"),
+  portrait(
+    "job-house-garage",
+    "A one-story home seen from the street, with the photographer's shadow on the driveway",
+  ),
+  portrait(
+    "job-house-door",
+    "The front of a one-story home with a shrub beside the front door",
+  ),
+];
 
 /** Job photos shown on the gutter cleaning page (up to 4). */
 export const jobPhotos: Photo[] = [

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { business } from "@config/business";
-import { jobPhotos, jobVideo } from "@config/photos";
+import { galleryPhotos, jobPhotos } from "@config/photos";
 import { homePageServices } from "@config/services";
 import { WaysToSave } from "@/components/content/WaysToSave";
 import { FaqList } from "@/components/content/FaqList";
@@ -221,11 +221,15 @@ export default async function HomePage() {
                 <figcaption className="mt-3 text-muted">
                   From a real Gutter Guys job.{" "}
                   <Link
-                    href="/services/gutter-cleaning#results"
+                    href={
+                      galleryPhotos.length > 0
+                        ? pages.jobPhotos.path
+                        : "/services/gutter-cleaning#results"
+                    }
                     className="font-semibold text-navy underline underline-offset-4"
                   >
-                    {jobVideo
-                      ? "See more photos and a video"
+                    {galleryPhotos.length > 0
+                      ? "See all our job photos and videos"
                       : "See more photos"}
                   </Link>
                 </figcaption>

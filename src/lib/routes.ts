@@ -1,4 +1,5 @@
 import { counties } from "@config/areas";
+import { galleryPhotos, jobVideos } from "@config/photos";
 import { enabledServices } from "@config/services";
 import { audiences } from "@/content/audiences";
 import { contentDates } from "@/content/dates";
@@ -97,6 +98,15 @@ export function indexableRoutes(): IndexableRoute[] {
       label: "About",
       lastModified: contentDates.about,
     },
+    ...(galleryPhotos.length > 0 || jobVideos.length > 0
+      ? [
+          {
+            path: pages.jobPhotos.path,
+            label: "Job photos",
+            lastModified: contentDates.jobPhotos,
+          },
+        ]
+      : []),
     {
       path: pages.contact.path,
       label: "Contact",

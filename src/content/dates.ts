@@ -5,12 +5,13 @@
  * use the `updated` date in src/content/legal.ts, which they also show.
  */
 export const contentDates = {
-  home: "2026-12-11",
-  services: "2026-12-10",
+  home: "2026-12-12",
+  services: "2026-12-12",
   areas: "2026-12-11",
   pricing: "2026-12-11",
   faq: "2026-12-11",
   about: "2026-12-10",
+  jobPhotos: "2026-12-12",
   contact: "2026-12-11",
   quote: "2026-12-11",
   book: "2026-12-10",

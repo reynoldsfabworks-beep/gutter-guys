@@ -7,6 +7,8 @@ import type { Video } from "@config/photos";
  * no sound, so the caption under it describes what it shows.
  */
 export function JobVideo({ video }: { video: Video }) {
+  // One id per clip, so several videos can share a page.
+  const captionId = `video-${video.src.replace(/^.*\/|\.\w+$/g, "")}`;
   // The poster goes through the image optimizer like any other photo.
   const {
     props: { src: poster },
@@ -26,12 +28,12 @@ export function JobVideo({ video }: { video: Video }) {
         poster={poster}
         width={video.width}
         height={video.height}
-        aria-describedby="job-video-caption"
+        aria-describedby={captionId}
         className="h-auto w-full rounded-card bg-navy"
       >
         <source src={video.src} type="video/mp4" />
       </video>
-      <figcaption id="job-video-caption" className="mt-3 text-muted">
+      <figcaption id={captionId} className="mt-3 text-muted">
         {video.description}
       </figcaption>
     </figure>

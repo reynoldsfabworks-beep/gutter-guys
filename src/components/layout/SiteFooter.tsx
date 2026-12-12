@@ -3,6 +3,7 @@ import { ctaFor } from "@/lib/cta";
 import { cacheLife } from "next/cache";
 import { business } from "@config/business";
 import { counties } from "@config/areas";
+import { galleryPhotos } from "@config/photos";
 import { enabledServices, handyman } from "@config/services";
 import { Wordmark } from "@/components/brand/Logo";
 import { BrandMark } from "@/components/brand/BrandMark";
@@ -186,6 +187,9 @@ export async function SiteFooter() {
           <ul className="mt-3 grid gap-2">
             {[
               { href: "/about", label: "About" },
+              ...(galleryPhotos.length > 0
+                ? [{ href: pages.jobPhotos.path, label: "Job photos" }]
+                : []),
               { href: "/guides", label: "Guides" },
               { href: "/faq", label: "FAQ" },
               { href: pages.realEstate.path, label: "For real estate agents" },

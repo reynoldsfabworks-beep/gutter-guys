@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { beforeAfter, jobPhotos, jobVideo } from "@config/photos";
+import {
+  beforeAfter,
+  galleryPhotos,
+  jobPhotos,
+  jobVideos,
+} from "@config/photos";
 import { enabledServices, getService } from "@config/services";
 import { Sections } from "@/components/content/Blocks";
 import { FaqList } from "@/components/content/FaqList";
@@ -19,7 +24,7 @@ import { MainActions } from "@/components/ui/buttons";
 import { CheckIcon } from "@/components/ui/icons";
 import { getFaqsById } from "@/content/faq";
 import { getGuide } from "@/content/guides";
-import { brandLine, serviceBrandLine } from "@/content/pages";
+import { brandLine, pages, serviceBrandLine } from "@/content/pages";
 import { serviceKeywords } from "@/content/keywords";
 import { serviceContent } from "@/content/services";
 import { faqSchema, serviceSchema } from "@/lib/schema";
@@ -98,6 +103,7 @@ export default async function ServicePage({
   const faqs = getFaqsById(content.faqIds);
   const guides = content.guides.map(getGuide).filter((g) => g !== undefined);
   const photos = jobPhotos.slice(0, 4);
+  const jobVideo = jobVideos.at(0) ?? null;
   const realMedia =
     beforeAfter !== null || jobVideo !== null || photos.length > 0;
   const showShowcase = content.showcase && (realMedia || showPlaceholders);
@@ -233,6 +239,17 @@ export default async function ServicePage({
                 <PhotoSlot key={p.src} photo={p} label={p.alt} />
               ))}
             </div>
+          ) : null}
+          {galleryPhotos.length > 0 ? (
+            <p className="mt-8 text-lg">
+              <Link
+                href={pages.jobPhotos.path}
+                className="font-semibold underline decoration-2 underline-offset-4"
+              >
+                See all {galleryPhotos.length} job photos
+                {jobVideos.length > 1 ? ` and ${jobVideos.length} videos` : ""}
+              </Link>
+            </p>
           ) : null}
         </Section>
       ) : null}

@@ -171,6 +171,13 @@ export const pages = {
         : "We come to you, look at the job, give you a price and do the work."
     } Call ${phone} to talk it through.`,
   },
+  jobPhotos: {
+    path: "/job-photos",
+    title: `Gutter Cleaning in ${basePlace}: Job Photos`,
+    description: `Real photos and videos from ${business.name} gutter cleaning jobs in the Bay Area: ladders, roofs, gutters and the yard below.`,
+    heading: `Gutter cleaning job photos from ${business.name}`,
+    answer: `These are real photos and videos from ${business.name} gutter cleaning jobs, not stock pictures. They show the ladder setup, clearing roofs and gutters with a leaf blower, and the patio and yard below. House numbers, street signs and license plates are blurred. ${callOrText} ${phone} for a price on your home.`,
+  },
   contact: {
     path: "/contact",
     title: `Gutter Cleaning in ${basePlace}: Contact Us`,

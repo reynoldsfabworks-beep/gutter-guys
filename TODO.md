@@ -243,10 +243,11 @@ hides itself until you fill it in. Most edits are in `config/business.ts`.
     Nextdoor, Angi. They appear in the footer and as `sameAs` in the
     structured data, which helps search engines and AI assistants tie your
     listings to this site.
-19. **Photos** (`config/photos.ts`): partly done (Dec 12, 2026). Four of your
-    job photos and a 16-second roof video (sound removed) are on the gutter
-    cleaning page, and one photo is on the home page. Still open: a real
-    before/after pair. Put new files in `public/photos/` or `public/videos/`.
+19. **Photos** (`config/photos.ts`): partly done (Dec 12, 2026). All 18 job
+    photos you sent and both roof videos (sound removed) are on the job
+    photos page, `/job-photos`; four photos and the shorter video are also on
+    the gutter cleaning page, and one photo is on the home page. Still open:
+    a real before/after pair. Put new files in `public/photos/` or `public/videos/`.
     Only photos you took, with the homeowner's OK. Avoid faces, other
     people, house numbers, street signs and car plates, and write a real
     `alt` description.

@@ -3,8 +3,9 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   beforeAfter,
+  galleryPhotos,
   jobPhotos,
-  jobVideo,
+  jobVideos,
   servicePhotos,
   type Photo,
 } from "@config/photos";
@@ -38,6 +39,7 @@ function jpegSize(file: string): { width: number; height: number } | null {
 
 const photos: [string, Photo][] = [
   ...jobPhotos.map((p, i): [string, Photo] => [`jobPhotos[${i}]`, p]),
+  ...galleryPhotos.map((p, i): [string, Photo] => [`galleryPhotos[${i}]`, p]),
   ...Object.entries(servicePhotos).flatMap(([slug, p]): [string, Photo][] =>
     p ? [[`servicePhotos.${slug}`, p]] : [],
   ),
@@ -68,11 +70,18 @@ describe("job photos and video", () => {
     expect(jobPhotos.length).toBeLessThanOrEqual(4);
   });
 
-  it("has a video file, a poster and a description when a video is set", () => {
-    if (!jobVideo) return;
-    expect(existsSync(join(publicDir, jobVideo.src))).toBe(true);
-    expect(jobVideo.src).toMatch(/\.mp4$/);
-    expect(existsSync(join(publicDir, jobVideo.poster))).toBe(true);
-    expect(jobVideo.description.trim().length).toBeGreaterThan(20);
+  it.each(jobVideos.map((v) => [v.src, v] as const))(
+    "%s has its file, a poster and a description",
+    (_, v) => {
+      expect(existsSync(join(publicDir, v.src))).toBe(true);
+      expect(v.src).toMatch(/\.mp4$/);
+      expect(existsSync(join(publicDir, v.poster))).toBe(true);
+      expect(v.description.trim().length).toBeGreaterThan(20);
+    },
+  );
+
+  it("never lists the same gallery photo twice", () => {
+    const srcs = galleryPhotos.map((p) => p.src);
+    expect(new Set(srcs).size).toBe(srcs.length);
   });
 });
