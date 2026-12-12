@@ -47,6 +47,9 @@ export function ServicesGrid({
       ? [{ ...handyman, href: `/services#${handyman.slug}` }]
       : []),
   ];
+  // Card photos show only once every card here has one: a row with one
+  // photo card and three without leaves big gaps in the shorter cards.
+  const withPhotos = services.every((s) => servicePhotos[s.slug]);
   return (
     <ul
       className={`grid gap-4 sm:grid-cols-2 ${wide ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}
@@ -55,7 +58,7 @@ export function ServicesGrid({
         const from = startingPriceFor(s.slug);
         const cta = ctaFor(s.slug);
         const priced = jobsOnline() && cta.href.startsWith("/book");
-        const photo = servicePhotos[s.slug];
+        const photo = withPhotos ? servicePhotos[s.slug] : undefined;
         return (
           <li
             key={s.slug}

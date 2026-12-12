@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { beforeAfter, jobPhotos } from "@config/photos";
+import { beforeAfter, jobPhotos, jobVideo } from "@config/photos";
 import { enabledServices, getService } from "@config/services";
 import { Sections } from "@/components/content/Blocks";
 import { FaqList } from "@/components/content/FaqList";
@@ -13,6 +13,7 @@ import { PageIntro } from "@/components/layout/PageIntro";
 import { Section } from "@/components/layout/Section";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BeforeAfterSlider } from "@/components/tools/BeforeAfterSlider";
+import { JobVideo } from "@/components/tools/JobVideo";
 import { PhotoSlot } from "@/components/tools/PhotoSlot";
 import { MainActions } from "@/components/ui/buttons";
 import { CheckIcon } from "@/components/ui/icons";
@@ -96,9 +97,10 @@ export default async function ServicePage({
   const hasPrice = hasServicePrice(service.slug);
   const faqs = getFaqsById(content.faqIds);
   const guides = content.guides.map(getGuide).filter((g) => g !== undefined);
-  const photos = jobPhotos.slice(0, 3);
-  const showShowcase =
-    content.showcase && (beforeAfter || photos.length > 0 || showPlaceholders);
+  const photos = jobPhotos.slice(0, 4);
+  const realMedia =
+    beforeAfter !== null || jobVideo !== null || photos.length > 0;
+  const showShowcase = content.showcase && (realMedia || showPlaceholders);
 
   return (
     <>
@@ -184,26 +186,54 @@ export default async function ServicePage({
       {showShowcase ? (
         <Section
           id="results"
-          heading="What does a cleaned gutter look like?"
+          heading={
+            realMedia
+              ? "What does the job look like?"
+              : "What does a cleaned gutter look like?"
+          }
+          intro={
+            realMedia
+              ? `${jobVideo ? "Photos and a short video" : "Photos"} from real Gutter Guys work.`
+              : undefined
+          }
           tone="off-white"
         >
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_1fr]">
-            {beforeAfter || showPlaceholders ? (
-              <BeforeAfterSlider pair={beforeAfter} />
-            ) : null}
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-              {photos.length > 0
-                ? photos.map((p) => (
-                    <PhotoSlot key={p.src} photo={p} label={p.alt} />
-                  ))
-                : showPlaceholders
-                  ? [
-                      "gutter full of leaves",
-                      "cleaned gutter and downspout",
-                    ].map((l) => <PhotoSlot key={l} label={l} />)
-                  : null}
+          {jobVideo ? (
+            // The video stands tall beside a two-by-two grid of photos.
+            <div className="grid items-start gap-8 lg:grid-cols-[20rem_1fr]">
+              <JobVideo video={jobVideo} />
+              <div className="grid gap-4 sm:grid-cols-2">
+                {photos.map((p) => (
+                  <PhotoSlot key={p.src} photo={p} label={p.alt} />
+                ))}
+              </div>
             </div>
-          </div>
+          ) : null}
+          {beforeAfter || (showPlaceholders && !realMedia) ? (
+            <div
+              className={`grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_1fr] ${jobVideo ? "mt-10" : ""}`}
+            >
+              <BeforeAfterSlider pair={beforeAfter} />
+              {jobVideo ? null : (
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+                  {photos.length > 0
+                    ? photos.slice(0, 3).map((p) => (
+                        <PhotoSlot key={p.src} photo={p} label={p.alt} />
+                      ))
+                    : [
+                        "gutter full of leaves",
+                        "cleaned gutter and downspout",
+                      ].map((l) => <PhotoSlot key={l} label={l} />)}
+                </div>
+              )}
+            </div>
+          ) : !jobVideo && photos.length > 0 ? (
+            <div className="grid gap-4 sm:grid-cols-2">
+              {photos.map((p) => (
+                <PhotoSlot key={p.src} photo={p} label={p.alt} />
+              ))}
+            </div>
+          ) : null}
         </Section>
       ) : null}
 

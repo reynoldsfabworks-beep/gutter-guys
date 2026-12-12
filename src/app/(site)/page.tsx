@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { business } from "@config/business";
+import { jobPhotos, jobVideo } from "@config/photos";
 import { homePageServices } from "@config/services";
 import { WaysToSave } from "@/components/content/WaysToSave";
 import { FaqList } from "@/components/content/FaqList";
@@ -66,6 +68,7 @@ export default async function HomePage() {
         w.title !== "Open 24 hours" && w.title !== business.insurance?.short,
     )
     .slice(0, 4);
+  const workPhoto = jobPhotos[0];
   const faqs = getFaqsById(["cost", "book-online", "how-often", "areas"]);
 
   // Alternate white and off-white down the page, whatever is shown.
@@ -182,21 +185,53 @@ export default async function HomePage() {
 
       {why.length > 0 ? (
         <Section id="why" heading={homeCopy.whyHeading} tone={nextTone()}>
-          <ul className="grid gap-x-10 gap-y-6 md:grid-cols-2">
-            {why.map((item) => (
-              <li key={item.title} className="flex gap-4">
-                <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-sky text-navy">
-                  <CheckIcon className="size-5" />
-                </span>
-                <span>
-                  <span className="block font-display text-xl text-navy">
-                    {item.title}
+          <div
+            className={
+              workPhoto
+                ? "grid items-start gap-10 lg:grid-cols-[1fr_22rem]"
+                : undefined
+            }
+          >
+            <ul className="grid gap-x-10 gap-y-6 md:grid-cols-2">
+              {why.map((item) => (
+                <li key={item.title} className="flex gap-4">
+                  <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-sky text-navy">
+                    <CheckIcon className="size-5" />
                   </span>
-                  <span className="mt-1 block text-muted">{item.body}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
+                  <span>
+                    <span className="block font-display text-xl text-navy">
+                      {item.title}
+                    </span>
+                    <span className="mt-1 block text-muted">{item.body}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            {workPhoto ? (
+              // One real job photo; the gutter page has the rest and a video.
+              <figure className="max-w-md lg:max-w-none">
+                <Image
+                  src={workPhoto.src}
+                  width={workPhoto.width}
+                  height={workPhoto.height}
+                  alt={workPhoto.alt}
+                  sizes="(min-width: 1024px) 352px, (min-width: 480px) 448px, 100vw"
+                  className="aspect-[4/3] w-full rounded-card object-cover"
+                />
+                <figcaption className="mt-3 text-muted">
+                  From a real Gutter Guys job.{" "}
+                  <Link
+                    href="/services/gutter-cleaning#results"
+                    className="font-semibold text-navy underline underline-offset-4"
+                  >
+                    {jobVideo
+                      ? "See more photos and a video"
+                      : "See more photos"}
+                  </Link>
+                </figcaption>
+              </figure>
+            ) : null}
+          </div>
         </Section>
       ) : null}
 

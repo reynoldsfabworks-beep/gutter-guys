@@ -243,10 +243,13 @@ hides itself until you fill it in. Most edits are in `config/business.ts`.
     Nextdoor, Angi. They appear in the footer and as `sameAs` in the
     structured data, which helps search engines and AI assistants tie your
     listings to this site.
-19. **Photos** (`config/photos.ts`): a real before/after pair and up to three
-    job photos for the gutter cleaning page. Put the files in
-    `public/photos/`. Only photos you took, with the homeowner's OK. Avoid
-    faces, house numbers and car plates, and write a real `alt` description.
+19. **Photos** (`config/photos.ts`): partly done (Dec 12, 2026). Four of your
+    job photos and a 16-second roof video (sound removed) are on the gutter
+    cleaning page, and one photo is on the home page. Still open: a real
+    before/after pair. Put new files in `public/photos/` or `public/videos/`.
+    Only photos you took, with the homeowner's OK. Avoid faces, other
+    people, house numbers, street signs and car plates, and write a real
+    `alt` description.
 20. **Reviews.** Add them yourself at `/admin`, **Reviews** (once item 15
     is done). Only real reviews, copied word for word, with the customer's
     OK. They show on the home page right away, newest first. Never add
@@ -272,6 +275,9 @@ hides itself until you fill it in. Most edits are in `config/business.ts`.
     Embed a map). Each one stays hidden on the site until it is filled in.
 27. **Service card photos** (`servicePhotos` in `config/photos.ts`): one real
     job photo per main service for the cards on the home and services pages.
+    Gutter cleaning and roof-edge debris removal have one. A row of cards
+    shows photos only once every card in it has one (a single photo card
+    left big gaps beside it), so the cards show them when the rest are in.
 28. **Trips past 125 miles** (Dec 11, 2026: you travel up to about 350 miles).
     The site says the trip fee from 125 to 350 miles is quoted with the job,
     and those ZIP codes book by phone or text. If you want a set fee shown,
