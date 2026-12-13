@@ -29,6 +29,7 @@ import { bayAreaMonth } from "@/lib/season";
 import { showPlaceholders } from "@/lib/site";
 import { publicPromos } from "@/lib/publicPromos";
 import { publicReviews } from "@/lib/publicReviews";
+import { sharedCity } from "@/lib/jobPhotos";
 import { faqSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import { discountHeadline } from "@/lib/seniorMilitary";
@@ -69,6 +70,7 @@ export default async function HomePage() {
     )
     .slice(0, 4);
   const workPhoto = jobPhotos[0];
+  const workPlace = workPhoto ? sharedCity([workPhoto]) : undefined;
   const faqs = getFaqsById(["cost", "book-online", "how-often", "areas"]);
 
   // Alternate white and off-white down the page, whatever is shown.
@@ -219,7 +221,8 @@ export default async function HomePage() {
                   className="aspect-[4/3] w-full rounded-card object-cover"
                 />
                 <figcaption className="mt-3 text-muted">
-                  From a real Gutter Guys job.{" "}
+                  From a real Gutter Guys job
+                  {workPlace ? ` in ${workPlace.name}, CA` : ""}.{" "}
                   <Link
                     href={
                       galleryPhotos.length > 0

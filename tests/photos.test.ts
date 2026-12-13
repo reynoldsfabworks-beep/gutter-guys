@@ -10,6 +10,7 @@ import {
   type Photo,
 } from "@config/photos";
 import { enabledServices } from "@config/services";
+import { allCities } from "@/lib/areas";
 
 const publicDir = join(__dirname, "..", "public");
 
@@ -64,6 +65,12 @@ describe("job photos and video", () => {
     const slugs = new Set(enabledServices.map((s) => s.slug));
     for (const slug of Object.keys(servicePhotos))
       expect(slugs).toContain(slug);
+  });
+
+  it("names only cities we serve", () => {
+    const cities = new Set(allCities().map((c) => c.slug));
+    for (const item of [...galleryPhotos, ...jobPhotos, ...jobVideos])
+      if (item.city) expect(cities).toContain(item.city);
   });
 
   it("keeps the gutter page gallery to four photos", () => {

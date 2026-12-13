@@ -37,6 +37,7 @@ import {
   ServicePrice,
 } from "@/components/content/ServicePrice";
 import { showPlaceholders } from "@/lib/site";
+import { sharedCity } from "@/lib/jobPhotos";
 
 /** Keeps the build valid if every service is switched off. */
 const PLACEHOLDER = "__none__";
@@ -104,6 +105,7 @@ export default async function ServicePage({
   const guides = content.guides.map(getGuide).filter((g) => g !== undefined);
   const photos = jobPhotos.slice(0, 4);
   const jobVideo = jobVideos.at(0) ?? null;
+  const photoPlace = sharedCity([...photos, ...(jobVideo ? [jobVideo] : [])]);
   const realMedia =
     beforeAfter !== null || jobVideo !== null || photos.length > 0;
   const showShowcase = content.showcase && (realMedia || showPlaceholders);
@@ -199,7 +201,7 @@ export default async function ServicePage({
           }
           intro={
             realMedia
-              ? `${jobVideo ? "Photos and a short video" : "Photos"} from real Gutter Guys work.`
+              ? `${jobVideo ? "Photos and a short video" : "Photos"} from real Gutter Guys work${photoPlace ? ` in ${photoPlace.name}, CA` : ""}.`
               : undefined
           }
           tone="off-white"

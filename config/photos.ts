@@ -17,6 +17,8 @@ export type Photo = {
   height: number;
   /** Describe what the photo shows, e.g. "Leaves packed in a gutter on a two-story home". */
   alt: string;
+  /** Slug of the city in config/areas.ts where it was taken, e.g. "dublin". */
+  city?: string;
 };
 
 export type BeforeAfter = {
@@ -34,6 +36,8 @@ export type Video = {
   poster: string;
   /** What the video shows, for anyone who cannot see it. Shown under it. */
   description: string;
+  /** Slug of the city in config/areas.ts where it was filmed. */
+  city?: string;
 };
 
 /** Shown on the gutter cleaning page. */
@@ -51,6 +55,7 @@ export const jobVideos: Video[] = [
     poster: "/photos/gutter-check-roof-edge-poster.jpg",
     description:
       "Video, 16 seconds, no sound: stepping off the ladder onto the roof and walking along the roof edge to check the gutter.",
+    city: "dublin",
   },
   {
     src: "/videos/gutter-check-back-roof.mp4",
@@ -59,19 +64,21 @@ export const jobVideos: Video[] = [
     poster: "/photos/gutter-check-back-roof-poster.jpg",
     description:
       "Video, 27 seconds, no sound: walking along the back roof edge to check the gutter, above the patio and the hose below.",
+    city: "dublin",
   },
 ];
 
 /**
  * Every job photo, shown on the job photos page (/job-photos), in this
  * order. Portrait, 1200 by 1600. House numbers, street signs and license
- * plates are blurred.
+ * plates are blurred. All taken in Dublin, CA (Jacob, Dec 13, 2026).
  */
-const portrait = (name: string, alt: string): Photo => ({
+const portrait = (name: string, alt: string, city = "dublin"): Photo => ({
   src: `/photos/${name}.jpg`,
   width: 1200,
   height: 1600,
   alt,
+  city,
 });
 
 export const galleryPhotos: Photo[] = [
@@ -153,24 +160,28 @@ export const jobPhotos: Photo[] = [
     width: 1409,
     height: 1057,
     alt: "A cleared gutter along the front of a home, seen from the roof, above a lemon tree and a walkway",
+    city: "dublin",
   },
   {
     src: "/photos/gutter-cleaning-ladder.jpg",
     width: 1359,
     height: 1019,
     alt: "A ladder set against the gutter, seen from the roof during a gutter cleaning",
+    city: "dublin",
   },
   {
     src: "/photos/gutter-cleaning-lemon-tree.jpg",
     width: 1400,
     height: 1050,
     alt: "Looking along an emptied gutter from the roof, above a lemon tree",
+    city: "dublin",
   },
   {
     src: "/photos/gutter-cleaning-back-gutter.jpg",
     width: 1600,
     height: 1200,
     alt: "The back gutter of a home during a gutter cleaning, with the ladder at the roof edge",
+    city: "dublin",
   },
 ];
 

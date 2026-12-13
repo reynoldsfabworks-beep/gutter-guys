@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { galleryPhotos, jobVideos } from "@config/photos";
 import { CtaBand } from "@/components/layout/CtaBand";
@@ -7,6 +8,8 @@ import { Section } from "@/components/layout/Section";
 import { JobVideo } from "@/components/tools/JobVideo";
 import { MainActions } from "@/components/ui/buttons";
 import { pages } from "@/content/pages";
+import { cityPath } from "@/lib/areas";
+import { sharedCity } from "@/lib/jobPhotos";
 import { pageMetadata } from "@/lib/seo";
 
 const copy = pages.jobPhotos;
@@ -19,6 +22,7 @@ export const metadata = pageMetadata(copy);
  */
 export default function JobPhotosPage() {
   if (galleryPhotos.length === 0 && jobVideos.length === 0) notFound();
+  const place = sharedCity(galleryPhotos);
   return (
     <>
       <PageIntro
@@ -47,7 +51,23 @@ export default function JobPhotosPage() {
         <Section
           id="photos"
           heading="What do the jobs look like up close?"
-          intro="Open any photo to see it full size."
+          intro={
+            <>
+              {place ? (
+                <>
+                  All taken on gutter cleaning work in{" "}
+                  <Link
+                    href={cityPath(place)}
+                    className="font-semibold text-navy underline underline-offset-4"
+                  >
+                    {place.name}, CA
+                  </Link>
+                  .{" "}
+                </>
+              ) : null}
+              Open any photo to see it full size.
+            </>
+          }
           tone={jobVideos.length > 0 ? "off-white" : "white"}
         >
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">

@@ -14,6 +14,7 @@ import { pages } from "@/content/pages";
 import { serviceContent } from "@/content/services";
 import { allCities, cityPath, countyPath } from "./areas";
 import { quoteVisitsOnline } from "./bookingStatus";
+import { mediaFrom } from "./jobPhotos";
 import { membershipShown } from "./membership";
 
 export type IndexableRoute = {
@@ -51,7 +52,11 @@ export function indexableRoutes(): IndexableRoute[] {
     ...allCities().map((c) => ({
       path: cityPath(c),
       label: `Gutter cleaning in ${c.name}`,
-      lastModified: contentDates.areas,
+      // A city page with job photos changed when the photos did.
+      lastModified:
+        mediaFrom(c.slug).photos.length > 0
+          ? latest([contentDates.areas, contentDates.jobPhotos])
+          : contentDates.areas,
     })),
     {
       path: pages.pricing.path,

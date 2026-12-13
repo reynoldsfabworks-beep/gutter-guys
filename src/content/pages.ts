@@ -12,6 +12,8 @@ import { isAlwaysOpen } from "@/lib/hours";
 import { quoteVisitsOnline } from "@/lib/bookingStatus";
 import { enabledServices, handyman } from "@config/services";
 import { counties } from "@config/areas";
+import { galleryPhotos, jobVideos } from "@config/photos";
+import { sharedCity } from "@/lib/jobPhotos";
 import { membership, tripFees } from "@config/offers";
 import { workPromise } from "@/lib/workPromise";
 import { startingPriceFor } from "@/lib/startingPrice";
@@ -34,6 +36,8 @@ export type PageCopy = {
 };
 
 const city = business.baseCity;
+/** Where the job photos were taken, when they all come from one city. */
+const photoCity = sharedCity([...galleryPhotos, ...jobVideos]);
 const phone = business.phone.display;
 const callOrText = business.phone.texts ? "Call or text" : "Call";
 const free = business.freeQuotes ? "free " : "";
@@ -173,10 +177,14 @@ export const pages = {
   },
   jobPhotos: {
     path: "/job-photos",
-    title: `Gutter Cleaning in ${basePlace}: Job Photos`,
-    description: `Real photos and videos from ${business.name} gutter cleaning jobs in the Bay Area: ladders, roofs, gutters and the yard below.`,
-    heading: `Gutter cleaning job photos from ${business.name}`,
-    answer: `These are real photos and videos from ${business.name} gutter cleaning jobs, not stock pictures. They show the ladder setup, clearing roofs and gutters with a leaf blower, and the patio and yard below. House numbers, street signs and license plates are blurred. ${callOrText} ${phone} for a price on your home.`,
+    title: photoCity
+      ? `Gutter Cleaning Job Photos in ${photoCity.name}, CA`
+      : `Gutter Cleaning in ${basePlace}: Job Photos`,
+    description: `Real photos and videos from ${business.name} gutter cleaning jobs in ${photoCity ? `${photoCity.name}, CA` : "the Bay Area"}: ladders, roofs, gutters and the yard below.`,
+    heading: photoCity
+      ? `Gutter cleaning job photos from ${photoCity.name}, CA`
+      : `Gutter cleaning job photos from ${business.name}`,
+    answer: `These are real photos and videos from ${business.name} gutter cleaning ${photoCity ? `work in ${photoCity.name}, CA` : "jobs"}, not stock pictures. They show the ladder setup, clearing roofs and gutters with a leaf blower, and the patio and yard below. House numbers, street signs and license plates are blurred. ${callOrText} ${phone} for a price on your home.`,
   },
   contact: {
     path: "/contact",

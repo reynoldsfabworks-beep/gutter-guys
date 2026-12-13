@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { business } from "@config/business";
@@ -6,6 +7,7 @@ import { enabledServices } from "@config/services";
 import { LocalCost } from "@/components/content/LocalCost";
 import { CtaBand } from "@/components/layout/CtaBand";
 import { PageIntro } from "@/components/layout/PageIntro";
+import { Section } from "@/components/layout/Section";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { MainActions } from "@/components/ui/buttons";
 import { cityContent } from "@/content/areas/cities";
@@ -15,6 +17,8 @@ import { placeKeywords } from "@/content/keywords";
 import { allCities, cityPath, countyPath, getCity, nearbyCities } from "@/lib/areas";
 import { cityNode, faqSchema, localServiceSchema } from "@/lib/schema";
 import { jobsOnline } from "@/lib/cta";
+import { mediaFrom, spread } from "@/lib/jobPhotos";
+import { pages } from "@/content/pages";
 import { pageMetadata, withPrice } from "@/lib/seo";
 import { startingPriceFor } from "@/lib/startingPrice";
 
@@ -60,6 +64,7 @@ export default async function CityPage({ params }: PageProps<"/service-areas/[co
   const zips = cityZips[city.slug] ?? [];
   const feesShown = Boolean(business.pricing.published);
   const zipSentence = zips.length ? zipFeeSentence(zips, feesShown) : null;
+  const media = mediaFrom(city.slug);
 
   const questions = {
     local: `What makes gutter cleaning in ${name} different?`,
@@ -200,6 +205,36 @@ export default async function CityPage({ params }: PageProps<"/service-areas/[co
           </aside>
         </div>
       </div>
+
+      {media.photos.length > 0 ? (
+        <Section
+          id="job-photos"
+          heading={`What does our work in ${name} look like?`}
+          intro={`Real photos from ${business.name} gutter cleaning work in ${name}, not stock pictures.`}
+          tone="off-white"
+        >
+          <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {spread(media.photos, 4).map((p) => (
+              <li key={p.src}>
+                <Image
+                  src={p.src}
+                  width={p.width}
+                  height={p.height}
+                  alt={p.alt}
+                  sizes="(min-width: 1024px) 270px, 50vw"
+                  className="aspect-[3/4] w-full rounded-card object-cover"
+                />
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 text-lg">
+            <Link href={pages.jobPhotos.path} className="font-semibold underline decoration-2 underline-offset-4">
+              See all {media.photos.length} photos
+              {media.videos.length > 0 ? ` and ${media.videos.length} ${media.videos.length === 1 ? "video" : "videos"}` : ""}
+            </Link>
+          </p>
+        </Section>
+      ) : null}
 
       <CtaBand location={`city-${city.slug}-cta`} heading={`Rain-ready in ${name}?`} />
     </>
