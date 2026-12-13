@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
+import { festiveTheme, sitePromos } from "@config/promos";
+import { festiveOn } from "@/lib/festive";
 import {
   MAX_PROMOS,
+  MAX_PROMO_DAYS,
+  PROMO_LINKS,
+  PROMO_PLACES,
   addPromo,
   livePromos,
   ownerPromos,
@@ -12,6 +17,7 @@ import {
 import { memoryStore } from "@/lib/store";
 import {
   bestPromo,
+  isPromoOff,
   promoAmount,
   promoDeals,
   promoOffText,
@@ -182,4 +188,78 @@ describe("money off from a promotion", () => {
     expect(bestPromo(deals, "gutter-cleaning", 200)?.amount).toBe(30);
     expect(bestPromo([], "gutter-cleaning", 200)).toBeNull();
   });
+});
+
+describe("promotions set in the code (config/promos.ts)", () => {
+  const days = (a: string, b: string) =>
+    (Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000;
+
+  it("follow the same rules as the owner page's", () => {
+    const ids = new Set<string>();
+    for (const p of sitePromos) {
+      expect(ids.has(p.id), p.id).toBe(false);
+      ids.add(p.id);
+      expect(p.headline.length).toBeGreaterThanOrEqual(3);
+      expect(p.headline.length).toBeLessThanOrEqual(80);
+      expect(p.body.length).toBeLessThanOrEqual(240);
+      // Never anything for a review (FTC, Google and Yelp rules).
+      expect(`${p.headline} ${p.body}`).not.toMatch(/review/i);
+      expect(p.starts <= p.ends, p.id).toBe(true);
+      expect(days(p.starts, p.ends)).toBeLessThan(MAX_PROMO_DAYS);
+      expect(PROMO_PLACES).toContain(p.place);
+      expect(
+        (PROMO_LINKS as readonly string[]).includes(p.link) ||
+          promoAction(p.link, true) !== null,
+      ).toBe(true);
+      if (p.off !== undefined) expect(isPromoOff(p.off), p.id).toBe(true);
+    }
+  });
+
+  it("show only from their start day to their end day", () => {
+    for (const p of sitePromos) {
+      const before = new Date(Date.parse(`${p.starts}T12:00:00Z`) - 86_400_000)
+        .toISOString()
+        .slice(0, 10);
+      const after = new Date(Date.parse(`${p.ends}T12:00:00Z`) + 86_400_000)
+        .toISOString()
+        .slice(0, 10);
+      expect(livePromos([p], before)).toEqual([]);
+      expect(livePromos([p], p.starts)).toEqual([p]);
+      expect(livePromos([p], p.ends)).toEqual([p]);
+      expect(livePromos([p], after)).toEqual([]);
+    }
+  });
+
+  it("the holiday sale takes 15% off every job through December 31", () => {
+    const sale = sitePromos.find((p) => p.id === "holiday-sale-2026");
+    if (!sale) return; // Taken out once it is over.
+    expect(sale.off).toEqual({ kind: "percent", amount: 15 });
+    expect(sale.ends).toBe("2026-12-31");
+    expect(promoOffText(sale.off!)).toBe("15% off every job");
+    expect(sale.body).toContain("December 31");
+  });
+});
+
+describe("the holiday look", () => {
+  const theme = { starts: "2026-12-13", ends: "2027-01-01" };
+
+  it("shows only between its days", () => {
+    expect(festiveOn("2026-12-12", theme)).toBe(false);
+    expect(festiveOn("2026-12-13", theme)).toBe(true);
+    expect(festiveOn("2026-12-25", theme)).toBe(true);
+    expect(festiveOn("2027-01-01", theme)).toBe(true);
+    expect(festiveOn("2027-01-02", theme)).toBe(false);
+    expect(festiveOn("2026-12-25", null)).toBe(false);
+  });
+
+  it("is set to a short season", () => {
+    if (!festiveTheme) return;
+    expect(festiveTheme.starts <= festiveTheme.ends).toBe(true);
+    expect(days(festiveTheme.starts, festiveTheme.ends)).toBeLessThanOrEqual(
+      62,
+    );
+  });
+
+  const days = (a: string, b: string) =>
+    (Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000;
 });

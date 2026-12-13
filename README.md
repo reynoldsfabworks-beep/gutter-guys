@@ -22,6 +22,7 @@ visit calendar and the owner page (`src/app/api/`).
 | Which services you offer | `config/services.ts` (`enabled: true/false`) |
 | Counties and cities | `config/areas.ts` (drives pages, schema, the picker and the sitemap) |
 | Job photos, videos and the before/after slider | `config/photos.ts`, `public/photos/` and `public/videos/` |
+| Sales set in the code (the holiday sale) and the holiday look | `config/promos.ts` (`sitePromos`, `festiveTheme`); the owner page's Promotions tab adds more once the database is set up |
 | Page wording | `src/content/` (services, counties, cities, guides, FAQ, page intros) |
 | Colors | `src/app/globals.css` (tokens) and `src/lib/brand.ts` (icons, share image) |
 

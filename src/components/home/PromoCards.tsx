@@ -7,7 +7,14 @@ import { promoDay, type PublicPromo } from "@/lib/promos";
  * Running promotions the owner set to show on the home page, up to three,
  * under the quick facts. Nothing shows when none is running.
  */
-export function PromoCards({ promos }: { promos: PublicPromo[] }) {
+export function PromoCards({
+  promos,
+  festive = false,
+}: {
+  promos: PublicPromo[];
+  /** The holiday look (config/promos.ts): a red top edge on each card. */
+  festive?: boolean;
+}) {
   const shown = promos.filter((p) => p.place !== "banner").slice(0, 3);
   if (shown.length === 0) return null;
   const online = jobsOnline();
@@ -26,7 +33,7 @@ export function PromoCards({ promos }: { promos: PublicPromo[] }) {
           {shown.map((p) => (
             <li
               key={p.id}
-              className="flex flex-col rounded-card border border-line bg-white p-5"
+              className={`flex flex-col rounded-card border border-line bg-white p-5 ${festive ? "border-t-4 border-t-berry" : ""}`}
             >
               <h3 className="text-xl">{p.headline}</h3>
               {p.body ? <p className="mt-2">{p.body}</p> : null}

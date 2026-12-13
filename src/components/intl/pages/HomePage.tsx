@@ -32,7 +32,7 @@ export function HomePage({ t }: { t: Translation }) {
     <>
       <section
         aria-labelledby="hero-heading"
-        className="surface-dark relative overflow-hidden bg-navy text-white"
+        className="page-top surface-dark relative overflow-hidden bg-navy text-white"
       >
         <div className="mx-auto max-w-6xl px-4 pt-10 pb-14 sm:px-6 sm:pt-16 sm:pb-20">
           <h1

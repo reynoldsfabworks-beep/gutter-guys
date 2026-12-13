@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { business } from "@config/business";
 import { ConsentBanner } from "@/components/consent/ConsentBanner";
+import { FestiveMark } from "@/components/festive/FestiveMark";
+import { PromoBanner } from "@/components/layout/PromoBanner";
 import { JsonLd } from "@/components/seo/JsonLd";
 import type { Translation } from "@/content/i18n";
 import { siteGraph } from "@/lib/schema";
@@ -43,6 +45,8 @@ export function IntlBody({
         {t.ui.skipLink}
       </a>
       <JsonLd data={siteGraph()} />
+      <FestiveMark />
+      <PromoBanner lang={t.lang} />
       <SiteHeader t={t} />
       <main id="main" className="flex-1" tabIndex={-1}>
         {children}

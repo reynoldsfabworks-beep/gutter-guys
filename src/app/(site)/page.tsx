@@ -28,6 +28,7 @@ import { heroChoices, heroPrices } from "@/lib/heroChoices";
 import { bayAreaMonth } from "@/lib/season";
 import { showPlaceholders } from "@/lib/site";
 import { publicPromos } from "@/lib/publicPromos";
+import { festiveNow } from "@/lib/festive";
 import { publicReviews } from "@/lib/publicReviews";
 import { sharedCity } from "@/lib/jobPhotos";
 import { faqSchema } from "@/lib/schema";
@@ -53,6 +54,7 @@ async function currentMonth(): Promise<number> {
 export default async function HomePage() {
   const reviews = await publicReviews();
   const promos = await publicPromos();
+  const festive = await festiveNow();
   const month = await currentMonth();
   const season = homeSeasonFor(month);
   const note = homeNoteFor(month);
@@ -88,7 +90,7 @@ export default async function HomePage() {
 
       <section
         aria-labelledby="hero-heading"
-        className="surface-dark relative overflow-hidden bg-navy text-white"
+        className="page-top surface-dark relative overflow-hidden bg-navy text-white"
       >
         <div className="mx-auto grid max-w-6xl gap-8 px-4 pt-10 pb-14 sm:px-6 sm:pt-16 sm:pb-20 lg:grid-cols-[1.15fr_1fr] lg:gap-x-12 lg:gap-y-6">
           <div className="lg:self-end">
@@ -164,7 +166,7 @@ export default async function HomePage() {
       </section>
 
       <TrustStrip />
-      <PromoCards promos={promos} />
+      <PromoCards promos={promos} festive={festive} />
 
       <Section
         id="services"

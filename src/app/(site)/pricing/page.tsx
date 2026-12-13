@@ -12,6 +12,7 @@ import { PageIntro } from "@/components/layout/PageIntro";
 import { Section } from "@/components/layout/Section";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PriceTable } from "@/components/tools/PriceTable";
+import { SaleNote } from "@/components/promos/SaleNote";
 import { MainActions } from "@/components/ui/buttons";
 import { getFaqsById } from "@/content/faq";
 import { getGuide } from "@/content/guides";
@@ -27,6 +28,7 @@ import { dollars, fromPrice, priceLines } from "@/lib/jobPrice";
 import { membershipShown } from "@/lib/membership";
 import { faqSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
+import { publicPromos } from "@/lib/publicPromos";
 import {
   discountHeadline,
   discountHow,
@@ -40,7 +42,8 @@ const copy = pages.pricing;
 
 export const metadata = pageMetadata(copy);
 
-export default function PricingPage() {
+export default async function PricingPage() {
+  const promos = await publicPromos();
   const showPrices = pricesVisible();
   const online = jobsOnline();
   const pricing = business.pricing;
@@ -112,6 +115,7 @@ export default function PricingPage() {
           }
           tone={nextTone()}
         >
+          <SaleNote promos={promos} className="mb-6" />
           <div
             className="table-wrap"
             role="region"

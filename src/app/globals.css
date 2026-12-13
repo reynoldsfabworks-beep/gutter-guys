@@ -23,6 +23,9 @@
   --color-muted: #59616c;
   --color-line: #dadee3;
 
+  /* Holiday sale bar (config/promos.ts): white text on it is 7.7:1. */
+  --color-berry: #a3172b;
+
   --radius-card: 0.875rem;
 }
 
@@ -323,5 +326,64 @@
 
   .faq-item[open] .faq-toggle {
     transform: rotate(45deg);
+  }
+}
+
+/*
+ * The holiday look (config/promos.ts, festiveTheme). The layouts put an
+ * empty <span class="festive-on"> before the header only while it runs, so
+ * none of this shows outside the season. Decoration only: no text, nothing
+ * to click, and the lights stay put for anyone who asks for less motion.
+ */
+@layer components {
+  /* String lights hanging from the bottom of the header, like on a gutter. */
+  .festive-on ~ header::after,
+  .festive-on ~ footer::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 22px;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='22' viewBox='0 0 96 22'%3E%3Cpath d='M0 1.5Q48 13.5 96 1.5' fill='none' stroke='%232f6b45' stroke-width='1.4'/%3E%3Cg transform='rotate%28-12 12 4.1%29'%3E%3Ccircle cx='12' cy='12.1' r='6' fill='%23e5383b' opacity='.25'/%3E%3Crect x='10.4' y='3.5999999999999996' width='3.2' height='3.4' rx='.6' fill='%231c3a28'/%3E%3Cellipse cx='12' cy='11.5' rx='2.9' ry='4.3' fill='%23e5383b'/%3E%3Cellipse cx='11.1' cy='10.1' rx='.8' ry='1.5' fill='%23fff' opacity='.55'/%3E%3C/g%3E%3Cg transform='rotate%288 36 7.1%29'%3E%3Ccircle cx='36' cy='15.1' r='6' fill='%23ffc93c' opacity='.25'/%3E%3Crect x='34.4' y='6.6' width='3.2' height='3.4' rx='.6' fill='%231c3a28'/%3E%3Cellipse cx='36' cy='14.5' rx='2.9' ry='4.3' fill='%23ffc93c'/%3E%3Cellipse cx='35.1' cy='13.1' rx='.8' ry='1.5' fill='%23fff' opacity='.55'/%3E%3C/g%3E%3Cg transform='rotate%28-8 60 7.1%29'%3E%3Ccircle cx='60' cy='15.1' r='6' fill='%232fbf71' opacity='.25'/%3E%3Crect x='58.4' y='6.6' width='3.2' height='3.4' rx='.6' fill='%231c3a28'/%3E%3Cellipse cx='60' cy='14.5' rx='2.9' ry='4.3' fill='%232fbf71'/%3E%3Cellipse cx='59.1' cy='13.1' rx='.8' ry='1.5' fill='%23fff' opacity='.55'/%3E%3C/g%3E%3Cg transform='rotate%2812 84 4.1%29'%3E%3Ccircle cx='84' cy='12.1' r='6' fill='%233bc1f0' opacity='.25'/%3E%3Crect x='82.4' y='3.5999999999999996' width='3.2' height='3.4' rx='.6' fill='%231c3a28'/%3E%3Cellipse cx='84' cy='11.5' rx='2.9' ry='4.3' fill='%233bc1f0'/%3E%3Cellipse cx='83.1' cy='10.1' rx='.8' ry='1.5' fill='%23fff' opacity='.55'/%3E%3C/g%3E%3C/svg%3E")
+      repeat-x left top / 96px 22px;
+  }
+
+  .festive-on ~ header::after {
+    top: 100%;
+    z-index: -1;
+  }
+
+  /* And from the gutter at the top of the footer. */
+  .festive-on ~ footer {
+    position: relative;
+  }
+
+  .festive-on ~ footer::before {
+    top: 0.4375rem;
+    max-width: 72rem;
+    margin-inline: auto;
+  }
+
+  /* Faint snowflakes on the navy top of every page. */
+  .festive-on ~ main .page-top {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cpath d='M21.0 34.0L39.0 34.0M25.5 26.2L34.5 41.8M34.5 26.2L25.5 41.8M35.4 34.0l-2.2 1.5M35.4 34.0l-2.2 -1.5M32.7 38.7l-2.4 -1.1M32.7 38.7l0.2 -2.7M27.3 38.7l-0.2 -2.7M27.3 38.7l2.4 -1.1M24.6 34.0l2.2 -1.5M24.6 34.0l2.2 1.5M27.3 29.3l2.4 1.1M27.3 29.3l-0.2 2.7M32.7 29.3l0.2 2.7M32.7 29.3l-2.4 1.1M111.0 70.0L125.0 70.0M114.5 63.9L121.5 76.1M121.5 63.9L114.5 76.1M122.2 70.0l-1.7 1.2M122.2 70.0l-1.7 -1.2M120.1 73.6l-1.9 -0.9M120.1 73.6l0.2 -2.1M115.9 73.6l-0.2 -2.1M115.9 73.6l1.9 -0.9M113.8 70.0l1.7 -1.2M113.8 70.0l1.7 1.2M115.9 66.4l1.9 0.9M115.9 66.4l-0.2 2.1M120.1 66.4l0.2 2.1M120.1 66.4l-1.9 0.9M56.0 128.0L68.0 128.0M59.0 122.8L65.0 133.2M65.0 122.8L59.0 133.2M65.6 128.0l-1.5 1.0M65.6 128.0l-1.5 -1.0M63.8 131.1l-1.6 -0.8M63.8 131.1l0.2 -1.8M60.2 131.1l-0.2 -1.8M60.2 131.1l1.6 -0.8M58.4 128.0l1.5 -1.0M58.4 128.0l1.5 1.0M60.2 124.9l1.6 0.8M60.2 124.9l-0.2 1.8M63.8 124.9l0.2 1.8M63.8 124.9l-1.6 0.8' fill='none' stroke='%23fff' stroke-width='1.2' stroke-linecap='round' opacity='.1'/%3E%3Cg fill='%23fff' opacity='.12'%3E%3Ccircle cx='92' cy='22' r='1.4'/%3E%3Ccircle cx='142' cy='130' r='1.2'/%3E%3Ccircle cx='14' cy='96' r='1.1'/%3E%3Ccircle cx='100' cy='112' r='1'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 160px 160px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .festive-on ~ header::after,
+    .festive-on ~ footer::before {
+      animation: lights-on 1.2s ease-out 0.4s both;
+    }
+  }
+
+  @keyframes lights-on {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 }

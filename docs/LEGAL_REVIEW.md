@@ -911,6 +911,34 @@ Added December 5, 2026.
     any promotion that mentions reviews (section 7).
   - Don't use another company's name or logo, and don't promise results
     you can't guarantee.
+- **Holiday sale, Dec 13 to 31, 2026** (asked for by you on Dec 13). "Holiday
+  sale: 15% off every job. Book by December 31 to get it." It runs from
+  `config/promos.ts`, because the owner page's Promotions tab needs the
+  database, which isn't set up on the live site yet. It shows as a red bar
+  on every page (in English on the translated pages too, marked as
+  English), a card on the home page and a note above the pricing table,
+  and it hides itself after December 31.
+  - Online booking is off, so the 15% is not taken off automatically: take
+    it off every quote and every job booked by phone, text or the quote
+    form from Dec 13 to Dec 31, including jobs booked by the 31st for a
+    later date. When booking is on, it comes off automatically.
+  - Like every promotion: one per job (the biggest), and it doesn't stack
+    with the senior, military and first responder discount (customers get
+    whichever saves more, as the booking terms say). Online, it comes off
+    after repeat-plan savings and before the neighbor deal and referral
+    discounts, which still apply on top.
+  - The site doesn't exclude anything. If you don't want it on gift
+    certificates or membership dues, say so and the site will say it too,
+    before anyone asks.
+  - The prices on the site are your real, current prices, so "15% off" is
+    honest (Business and Professions Code 17501). Don't raise prices during
+    the sale.
+- **Holiday look** (Dec 13, 2026 to Jan 1, 2027): string lights on the
+  header and footer, faint snowflakes on the dark page tops and the red
+  sale bar. Decoration only, set in `config/promos.ts` (`festiveTheme`),
+  and it switches itself off after New Year's Day. The lights fade in once
+  and then stay still (nothing blinks), and they don't move at all for
+  anyone whose device asks for less motion (WCAG 2.2.2 and 2.3.1).
 - **Senior, military and first responder discount** (added Dec 9, 2026).
   15% off a one-time job for seniors 60 and older, active duty military
   (including the Guard and Reserve), veterans, and first responders

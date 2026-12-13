@@ -41,6 +41,8 @@ const pairs: [string, string, number, string][] = [
   [token("navy"), token("sky"), 4.5, "button labels on sky"],
   [token("navy"), token("sky-deep"), 4.5, "button hover"],
   [RED_800, WHITE, 4.5, "form errors"],
+  [WHITE, token("berry"), 4.5, "holiday sale bar"],
+  [token("sky"), token("berry"), 3, "focus outline on the holiday sale bar"],
 ];
 
 describe("color contrast (WCAG AA)", () => {

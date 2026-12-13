@@ -37,7 +37,7 @@ export function PageIntro({
   updatedLabel = "Last updated",
 }: PageIntroProps) {
   return (
-    <div className="surface-dark bg-navy text-white">
+    <div className="page-top surface-dark bg-navy text-white">
       <div className="mx-auto max-w-6xl px-4 pt-6 pb-12 sm:px-6 sm:pb-16">
         {trail ? <Breadcrumbs trail={trail} home={home} /> : null}
         <div

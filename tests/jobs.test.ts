@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { business } from "@config/business";
+import { sitePromos } from "@config/promos";
 import { langs, languages } from "@config/languages";
 import {
   homeZones,
@@ -245,6 +246,42 @@ describe("booking jobs online", () => {
   };
   const slots = candidateSlots(live, NOW, dryerLength);
   const first = slots[0];
+
+  // A promotion set in the code (config/promos.ts), with no database row.
+  const codeSale = sitePromos.find(
+    (p) => p.off?.kind === "percent" && !p.off.offer,
+  );
+  it.skipIf(!codeSale)(
+    "takes a promotion set in the code off jobs booked while it runs",
+    async () => {
+      const sale = codeSale!;
+      const when = Date.parse(`${sale.starts}T18:00:00Z`);
+      const { deps } = setup(when);
+      const slot = candidateSlots(live, when, dryerLength)[0];
+      const base = ok({
+        offer: "dryer-vent-cleaning",
+        qty: 1,
+        zip: NEWARK,
+      }).total;
+      const r = await bookJob(deps, jobData(slot.id, dryer));
+      expect(r.ok).toBe(true);
+      if (!r.ok) return;
+      const off = Math.round((base * sale.off!.amount) / 100);
+      expect(r.job.total).toBe(base - off);
+      expect(r.job.savings).toEqual([
+        { label: `Promotion: ${sale.headline}`, amount: off },
+      ]);
+      // The day after it ends, it is gone.
+      const after = Date.parse(`${sale.ends}T18:00:00Z`) + 86_400_000;
+      const later = setup(after);
+      const slot2 = candidateSlots(live, after, dryerLength)[0];
+      const r2 = await bookJob(later.deps, jobData(slot2.id, dryer));
+      expect(r2.ok).toBe(true);
+      if (!r2.ok) return;
+      expect(r2.job.total).toBe(base);
+      expect(r2.job.savings ?? []).toEqual([]);
+    },
+  );
 
   it("takes off the running promotion that saves the most, once", async () => {
     const { deps, sent, store } = setup();

@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MobileCallBar } from "@/components/layout/MobileCallBar";
 import { PromoBanner } from "@/components/layout/PromoBanner";
+import { FestiveMark } from "@/components/festive/FestiveMark";
 import { ConsentBanner } from "@/components/consent/ConsentBanner";
 import { fontClasses } from "@/lib/fonts";
 import "../globals.css";
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to main content
         </a>
         <JsonLd data={siteGraph()} />
+        <FestiveMark />
         <PromoBanner />
         <SiteHeader />
         <main id="main" className="flex-1" tabIndex={-1}>

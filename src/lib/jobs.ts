@@ -7,6 +7,7 @@ import {
   secondPlan,
   seniorMilitaryDiscount,
 } from "@config/offers";
+import { sitePromos } from "@config/promos";
 import {
   addMonths,
   findSlot,
@@ -296,10 +297,11 @@ export async function bookJob(deps: Deps, d: JobData): Promise<JobBookResult> {
     gift = { code: g.code, balance: g.balance };
   }
 
-  // Promotions with money off running today (owner page, Promotions tab).
+  // Promotions with money off running today: the ones set in the code
+  // (config/promos.ts) and the owner page's (Promotions tab).
   const deals = promoDeals(
     livePromos(
-      await deps.store.listPromos().catch(() => []),
+      [...sitePromos, ...(await deps.store.listPromos().catch(() => []))],
       promoToday(deps.now()),
     ),
   );
