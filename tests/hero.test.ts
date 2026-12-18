@@ -5,9 +5,12 @@ import { heroChoices, heroPrices } from "@/lib/heroChoices";
 import {
   homeNoteFor,
   homeNotes,
+  homeSeasonFor,
   homeSeasons,
+  inWindow,
   jobChipLabels,
 } from "@/content/seasonal";
+import { bayAreaDay } from "@/lib/season";
 import { enabledServices } from "@config/services";
 
 describe("home page job picker", () => {
@@ -40,7 +43,7 @@ describe("home page job picker", () => {
 
   it("November and December lead with gutters and holiday lights", () => {
     const holidays = homeSeasons.find((s) => s.id === "holidays")!;
-    expect(holidays.months).toEqual([11, 12]);
+    expect(holidays.days).toEqual({ from: "11-01", to: "12-23" });
     expect(heroChoices(holidays).map((c) => c.label)).toEqual([
       "Gutters",
       "Holiday lights",
@@ -68,10 +71,33 @@ describe("home page job picker", () => {
 
 describe("seasonal home notes", () => {
   it("holiday lights show from November to January only", () => {
-    expect(homeNoteFor(12)?.offer).toBe("holiday-light-hanging");
-    expect(homeNoteFor(11)?.offer).toBe("holiday-light-hanging");
-    expect(homeNoteFor(1)?.offer).toBe("holiday-light-takedown");
-    for (const m of [2, 3, 6, 9, 10]) expect(homeNoteFor(m)).toBeUndefined();
+    expect(homeNoteFor("2026-11-01")?.offer).toBe("holiday-light-hanging");
+    expect(homeNoteFor("2026-12-23")?.offer).toBe("holiday-light-hanging");
+    expect(homeNoteFor("2026-12-24")?.offer).toBe("holiday-light-takedown");
+    expect(homeNoteFor("2027-01-31")?.offer).toBe("holiday-light-takedown");
+    for (const d of ["2027-02-01", "2027-03-15", "2027-06-01", "2027-10-31"])
+      expect(homeNoteFor(d), d).toBeUndefined();
+  });
+
+  it("each note shows only while its offer can still be booked", () => {
+    for (const n of homeNotes) {
+      const season = n.offer ? getOffer(n.offer)?.season : undefined;
+      if (!season) continue;
+      // Ends the day booking ends; may start a day or two early, since
+      // the booking calendar only shows days ahead.
+      expect(n.days.to, n.offer).toBe(season.to);
+      expect(inWindow(season.from, n.days), n.offer).toBe(true);
+    }
+  });
+
+  it("no two notes show on the same day", () => {
+    for (let d = 0; d < 366; d++) {
+      const day = new Date(Date.UTC(2028, 0, 1 + d)).toISOString().slice(0, 10);
+      expect(
+        homeNotes.filter((n) => inWindow(day, n.days)).length,
+        day,
+      ).toBeLessThanOrEqual(1);
+    }
   });
 
   it("each note's offer can be booked", () => {
@@ -82,5 +108,33 @@ describe("seasonal home notes", () => {
   it("each note is about a service that is offered", () => {
     const slugs = enabledServices.map((s) => s.slug);
     for (const n of homeNotes) expect(slugs).toContain(n.service);
+  });
+});
+
+describe("home page season by day", () => {
+  it("every day of a leap year has exactly one season", () => {
+    for (let d = 0; d < 366; d++) {
+      const day = new Date(Date.UTC(2028, 0, 1 + d)).toISOString().slice(0, 10);
+      expect(homeSeasons.filter((s) => inWindow(day, s.days)).length, day).toBe(
+        1,
+      );
+    }
+  });
+
+  it("holiday lights lead until hanging ends, then winter gutters", () => {
+    const hanging = getOffer("holiday-light-hanging")!;
+    expect(homeSeasonFor("2026-11-01").id).toBe("holidays");
+    expect(homeSeasonFor(`2026-${hanging.season!.to}`).id).toBe("holidays");
+    expect(homeSeasonFor("2026-12-24").id).toBe("rainy");
+    expect(homeSeasonFor("2026-12-31").id).toBe("rainy");
+    expect(homeSeasonFor("2027-01-01").id).toBe("rainy");
+    expect(homeSeasonFor("2027-03-01").id).toBe("spring");
+  });
+
+  it("reads today's date in the Bay Area, not in UTC", () => {
+    // 11:30 pm Dec 23 in California is already Dec 24 in UTC.
+    expect(bayAreaDay(new Date("2026-12-24T07:30:00Z"))).toBe("2026-12-23");
+    expect(bayAreaDay(new Date("2026-12-24T08:30:00Z"))).toBe("2026-12-24");
+    expect(bayAreaDay(new Date("2027-01-01T08:00:00Z"))).toBe("2027-01-01");
   });
 });

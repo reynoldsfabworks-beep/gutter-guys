@@ -70,7 +70,7 @@ export default async function GuidePage({
 
         <div className="bg-white">
           <div className="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.8fr_1fr]">
-            <div className="prose-gg max-w-3xl [&>h2:first-child]:mt-0">
+            <div className="prose-gg max-w-3xl min-w-0 [&>h2:first-child]:mt-0">
               <Sections sections={guide.sections} />
               {guide.priceTable && pricesVisible() ? (
                 <>

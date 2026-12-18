@@ -105,7 +105,7 @@ export default async function CityPage({ params }: PageProps<"/service-areas/[co
 
       <div className="bg-white">
         <div className="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.7fr_1fr]">
-          <article className="prose-gg max-w-3xl [&>h2:first-child]:mt-0">
+          <article className="prose-gg max-w-3xl min-w-0 [&>h2:first-child]:mt-0">
             <h2>{questions.local}</h2>
             {content.local.map((para) => (
               <p key={para}>{para}</p>

@@ -115,7 +115,8 @@ export function FindUsOnline({
           </li>
         ))}
       </ul>
-      <figure className="flex items-center gap-5 rounded-card bg-off-white p-5 ring-1 ring-line">
+      {/* The words drop below the code when a narrow phone has no room beside it. */}
+      <figure className="flex flex-wrap items-center gap-5 rounded-card bg-off-white p-5 ring-1 ring-line">
         <Image
           src="/qr/links.svg"
           alt={w.qrAlt}
@@ -124,7 +125,7 @@ export function FindUsOnline({
           unoptimized
           className="size-32 shrink-0 rounded-md bg-white sm:size-36"
         />
-        <figcaption>
+        <figcaption className="grow basis-40">
           <span className="block font-display text-xl">{w.qrHeading}</span>
           <span className="mt-2 block text-muted">{w.qrBody}</span>
           <a

@@ -1,17 +1,26 @@
 import { business } from "@config/business";
 import { enabledServices } from "@config/services";
 
+/** First and last day of a window, "MM-DD"; one may run past December 31. */
+export type DayWindow = { from: string; to: string };
+
+/** True when the day ("2026-12-24", or "12-24") falls in the window. */
+export function inWindow(day: string, { from, to }: DayWindow): boolean {
+  const md = day.slice(-5);
+  return from <= to ? md >= from && md <= to : md >= from || md <= to;
+}
+
 /**
- * What the top of the home page leads with, by season. The month is read
- * each day (see src/app/page.tsx), so this changes on its own.
+ * What the top of the home page leads with, by season. Today's date is read
+ * every hour (see src/app/(site)/page.tsx), so this changes on its own.
  *
  * `featured` lists service slugs in the order the home page shows them;
  * services left out keep their usual order after these.
  */
 export type HomeSeason = {
   id: string;
-  /** Months 1-12. */
-  months: number[];
+  /** The days it shows. Together the seasons cover every day once. */
+  days: DayWindow;
   /** One line under the main heading. */
   valueProp: string;
   /** The same line while online booking is off, without "book online". */
@@ -26,7 +35,8 @@ export type HomeSeason = {
 export const homeSeasons: HomeSeason[] = [
   {
     id: "rainy",
-    months: [1, 2],
+    // From Christmas Eve, once holiday light hanging is over.
+    days: { from: "12-24", to: "02-29" },
     valueProp:
       "Overflowing gutters? See your price and book a cleaning online in about a minute.",
     valuePropOff:
@@ -43,10 +53,10 @@ export const homeSeasons: HomeSeason[] = [
     ],
   },
   // Holiday lights are a main job in November and December (Jacob, Dec 8,
-  // 2026).
+  // 2026), until hanging ends on December 23 (config/offers.ts).
   {
     id: "holidays",
-    months: [11, 12],
+    days: { from: "11-01", to: "12-23" },
     valueProp:
       "Gutters cleared before the storms and holiday lights hung for the season. See your price and book online in about a minute.",
     valuePropOff:
@@ -65,7 +75,7 @@ export const homeSeasons: HomeSeason[] = [
   },
   {
     id: "spring",
-    months: [3, 4, 5],
+    days: { from: "03-01", to: "05-31" },
     valueProp:
       "Spring cleanup: clear windows, a clean house and driveway, washed solar panels and empty gutters.",
     cardHeading: "See your price and book",
@@ -83,7 +93,7 @@ export const homeSeasons: HomeSeason[] = [
   },
   {
     id: "summer",
-    months: [6, 7, 8],
+    days: { from: "06-01", to: "08-31" },
     valueProp:
       "Summer jobs: solar panels, windows, dryer vents, soft washing and yard work, booked online at a set price.",
     valuePropOff:
@@ -102,7 +112,7 @@ export const homeSeasons: HomeSeason[] = [
   },
   {
     id: "fall",
-    months: [9, 10],
+    days: { from: "09-01", to: "10-31" },
     valueProp:
       "Leaves are coming down: book your gutter cleaning before the first big rain.",
     cardHeading: "See your price and book",
@@ -140,8 +150,8 @@ export const jobChipLabels: Record<string, string> = {
  * config/services.ts, and never names a price.
  */
 export type HomeNote = {
-  /** Months 1-12. */
-  months: number[];
+  /** The days it shows; at most one note shows on any day. */
+  days: DayWindow;
   /** The service (config/services.ts slug) this line is about. */
   service: string;
   lead: string;
@@ -157,15 +167,18 @@ export type HomeNote = {
 
 export const homeNotes: HomeNote[] = [
   {
-    months: [11, 12],
+    // Hanging is booked November 1 to December 23 (config/offers.ts).
+    days: { from: "11-01", to: "12-23" },
     service: "holiday-light-installation",
     lead: "Holiday lights",
-    text: "We hang your lights along the roofline, and take them down in January.",
+    text: "We hang your lights along the roofline, and take them down after the holidays.",
     textBody: `Hi ${business.name}, I would like a price for holiday lights. Here is a photo of the front of my house:`,
     offer: "holiday-light-hanging",
   },
   {
-    months: [1],
+    // Takedown is booked December 26 to January 31; from Christmas Eve the
+    // note already offers it, since the booking calendar shows later days.
+    days: { from: "12-24", to: "01-31" },
     service: "holiday-light-installation",
     lead: "Holiday lights",
     text: "We take them down and pack them up for next year.",
@@ -174,13 +187,14 @@ export const homeNotes: HomeNote[] = [
   },
 ];
 
-/** This month's note, if any, while its service is offered. */
-export const homeNoteFor = (month: number): HomeNote | undefined =>
+/** The day's note ("2026-12-24"), if any, while its service is offered. */
+export const homeNoteFor = (day: string): HomeNote | undefined =>
   homeNotes.find(
     (n) =>
-      n.months.includes(month) &&
+      inWindow(day, n.days) &&
       enabledServices.some((s) => s.slug === n.service),
   );
 
-export const homeSeasonFor = (month: number): HomeSeason =>
-  homeSeasons.find((s) => s.months.includes(month)) ?? homeSeasons[0];
+/** The day's season ("2026-12-24"). */
+export const homeSeasonFor = (day: string): HomeSeason =>
+  homeSeasons.find((s) => inWindow(day, s.days)) ?? homeSeasons[0];

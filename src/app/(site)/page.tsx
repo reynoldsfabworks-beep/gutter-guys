@@ -25,7 +25,7 @@ import { homeCopy, howItWorks, pages, whyChooseUs } from "@/content/pages";
 import { homeNoteFor, homeSeasonFor } from "@/content/seasonal";
 import { jobsOnline } from "@/lib/cta";
 import { heroChoices, heroPrices } from "@/lib/heroChoices";
-import { bayAreaMonth } from "@/lib/season";
+import { bayAreaDay } from "@/lib/season";
 import { showPlaceholders } from "@/lib/site";
 import { publicPromos } from "@/lib/publicPromos";
 import { festiveNow } from "@/lib/festive";
@@ -39,11 +39,14 @@ const copy = pages.home;
 
 export const metadata = pageMetadata(copy);
 
-/** Month is read inside a cached function, so the page stays static and refreshes daily. */
-async function currentMonth(): Promise<number> {
+/**
+ * Today is read inside a cached function, so the page stays static and
+ * changes season within the hour after midnight.
+ */
+async function currentDay(): Promise<string> {
   "use cache";
-  cacheLife("days");
-  return bayAreaMonth(new Date());
+  cacheLife("hours");
+  return bayAreaDay(new Date());
 }
 
 /**
@@ -55,9 +58,9 @@ export default async function HomePage() {
   const reviews = await publicReviews();
   const promos = await publicPromos();
   const festive = await festiveNow();
-  const month = await currentMonth();
-  const season = homeSeasonFor(month);
-  const note = homeNoteFor(month);
+  const today = await currentDay();
+  const season = homeSeasonFor(today);
+  const note = homeNoteFor(today);
   const choices = heroChoices(season);
   // Services in season first, then the rest in their usual order.
   const services = [
