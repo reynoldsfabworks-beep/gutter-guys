@@ -209,7 +209,8 @@ its page words in every language (`serviceDetails.ts`), with as many
 
 Hindi, Punjabi and Arabic letters are not in the site's two fonts, so
 those pages also load Noto Sans Devanagari, Noto Sans Gurmukhi or Noto
-Sans Arabic (`src/lib/fonts.ts`). Russian and Ukrainian headings use the
+Sans Arabic (`src/lib/fontsHi.ts`, `fontsPa.ts` and `fontsAr.ts`). Russian
+and Ukrainian headings use the
 site's heading font, which has Cyrillic letters; their text loads Noto
 Sans for Cyrillic. Korean, like Chinese, uses the phone's or computer's
 own font. Chrome has no Punjabi month and day names built in, so the
@@ -229,5 +230,7 @@ Add an entry to `config/languages.ts`, copy one language's folder in
 code in each. TypeScript stops the build until every word is there, and
 the tests stop it until the travel area, insurance and re-clean promise
 lines in `config/business.ts` say the same numbers. Another right-to-left language (Persian, Hebrew) copies
-the Arabic layout (`dir: "rtl"`); a new alphabet also needs its font in
-`src/lib/fonts.ts`. Ask Claude.
+the Arabic layout (`dir: "rtl"`); a new alphabet also needs its font, in
+a file of its own in `src/lib` (like `fontsAr.ts`) that only that
+language's layout imports. In `src/lib/fonts.ts` it would make every
+English page download it, and the build check stops that. Ask Claude.

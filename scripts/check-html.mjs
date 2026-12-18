@@ -19,6 +19,12 @@
  *  - every <img> has an alt attribute (empty alt only for decorative images)
  *  - every link that opens a new tab says so to screen readers
  *  - every translated page says calls and visits are in English
+ *  - no page makes phones preload more font files than it needs: three
+ *    (Rubik and two Barlow weights), plus one for the Hindi, Punjabi or
+ *    Arabic letters on those pages. Next.js preloads every font made in a
+ *    file a layout imports, so a language's font added to src/lib/fonts.ts
+ *    would slow every English page (it did until Dec 18, 2026: 11 files,
+ *    about 420 KB, before the headline could show)
  *
  * On Vercel it only reports: Vercel's own build adapter packages the pages
  * itself, so they may not be in .next/server/app, and the check already ran
@@ -240,6 +246,23 @@ for (const file of files) {
 
 if (pages === 0)
   stop("check-html: no prerendered pages found. Did `next build` run?");
+
+/** Font files Next.js preloads, per route, from its build manifest. */
+const fontManifest = await readFile(
+  join(process.cwd(), ".next/server/next-font-manifest.json"),
+  "utf8",
+)
+  .then((text) => JSON.parse(text).app ?? {})
+  .catch(() => ({}));
+const fontLimit = { "(hi)": 4, "(pa)": 4, "(ar)": 4 };
+for (const [route, files] of Object.entries(fontManifest)) {
+  const group = route.match(/\/src\/app\/(\([a-z]+\))\//)?.[1] ?? "";
+  const limit = fontLimit[group] ?? 3;
+  if (files.length > limit)
+    failures.push(
+      `${route}: preloads ${files.length} font files (at most ${limit}); move a language's font into its own file in src/lib, imported only by that language's layout, or give it preload: false`,
+    );
+}
 
 if (failures.length > 0)
   stop(

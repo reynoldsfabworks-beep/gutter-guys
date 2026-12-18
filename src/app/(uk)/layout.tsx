@@ -7,7 +7,7 @@ import {
   intlViewport,
 } from "@/components/intl/IntlBody";
 import { uk as t } from "@/content/uk";
-import { fontClassesCyrillic } from "@/lib/fonts";
+import { fontClassesCyrillic } from "@/lib/fontsCyrillic";
 import "../globals.css";
 
 /**

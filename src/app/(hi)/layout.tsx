@@ -7,7 +7,7 @@ import {
   intlViewport,
 } from "@/components/intl/IntlBody";
 import { hi as t } from "@/content/hi";
-import { fontClassesHi } from "@/lib/fonts";
+import { fontClassesHi } from "@/lib/fontsHi";
 import "../globals.css";
 
 /**

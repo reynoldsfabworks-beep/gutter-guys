@@ -7,7 +7,7 @@ import {
   intlViewport,
 } from "@/components/intl/IntlBody";
 import { vi as t } from "@/content/vi";
-import { fontClassesVi } from "@/lib/fonts";
+import { fontClassesVi } from "@/lib/fontsVi";
 import "../globals.css";
 
 /**
