@@ -912,24 +912,27 @@ Added December 5, 2026.
   - Don't use another company's name or logo, and don't promise results
     you can't guarantee.
 - **Holiday sale, Dec 13 to 31, 2026** (asked for by you on Dec 13). "Holiday
-  sale: 15% off every job. Book by December 31 to get it." It runs from
+  sale: 15% off every job. For jobs done by December 31. Gift certificates
+  and membership dues are not included." (Your answers on Dec 14: jobs
+  done by the 31st only; no gift certificates or membership dues; stacking
+  as below is fine.) It runs from
   `config/promos.ts`, because the owner page's Promotions tab needs the
   database, which isn't set up on the live site yet. It shows as a red bar
   on every page (in English on the translated pages too, marked as
   English), a card on the home page and a note above the pricing table,
   and it hides itself after December 31.
   - Online booking is off, so the 15% is not taken off automatically: take
-    it off every quote and every job booked by phone, text or the quote
-    form from Dec 13 to Dec 31, including jobs booked by the 31st for a
-    later date. When booking is on, it comes off automatically.
+    it off every job done by December 31. A job done on January 1 or later
+    pays the regular price, even if it was booked during the sale; say so
+    when you quote. When booking is on, the booking page and the server
+    take it off only for days up to the 31st.
   - Like every promotion: one per job (the biggest), and it doesn't stack
     with the senior, military and first responder discount (customers get
     whichever saves more, as the booking terms say). Online, it comes off
     after repeat-plan savings and before the neighbor deal and referral
     discounts, which still apply on top.
-  - The site doesn't exclude anything. If you don't want it on gift
-    certificates or membership dues, say so and the site will say it too,
-    before anyone asks.
+  - Not on buying gift certificates or on membership dues. A job paid for
+    with a gift certificate still gets the 15% off.
   - The prices on the site are your real, current prices, so "15% off" is
     honest (Business and Professions Code 17501). Don't raise prices during
     the sale.

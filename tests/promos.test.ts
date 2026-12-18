@@ -19,6 +19,7 @@ import {
   bestPromo,
   isPromoOff,
   promoAmount,
+  promoBookNote,
   promoDeals,
   promoOffText,
 } from "@/lib/promoDiscount";
@@ -230,13 +231,31 @@ describe("promotions set in the code (config/promos.ts)", () => {
     }
   });
 
-  it("the holiday sale takes 15% off every job through December 31", () => {
+  it("the holiday sale takes 15% off every job done by December 31", () => {
     const sale = sitePromos.find((p) => p.id === "holiday-sale-2026");
     if (!sale) return; // Taken out once it is over.
-    expect(sale.off).toEqual({ kind: "percent", amount: 15 });
+    expect(sale.off).toEqual({
+      kind: "percent",
+      amount: 15,
+      doneBy: "2026-12-31",
+    });
     expect(sale.ends).toBe("2026-12-31");
     expect(promoOffText(sale.off!)).toBe("15% off every job");
-    expect(sale.body).toContain("December 31");
+    expect(sale.body).toContain("done by December 31");
+    expect(sale.body).toContain("Gift certificates and membership dues");
+  });
+
+  it("a done-by day takes nothing off a job on a later day", () => {
+    const off = { kind: "percent" as const, amount: 15, doneBy: "2026-12-31" };
+    expect(isPromoOff(off)).toBe(true);
+    expect(isPromoOff({ ...off, doneBy: "soon" })).toBe(false);
+    expect(promoAmount(off, "gutter-cleaning", 200, "2026-12-31")).toBe(30);
+    expect(promoAmount(off, "gutter-cleaning", 200, "2027-01-02")).toBe(0);
+    // Before a day is picked, the price shows the sale.
+    expect(promoAmount(off, "gutter-cleaning", 200)).toBe(30);
+    expect(promoBookNote(off)).toBe(
+      "Taken off your price when you book online, for a day by December 31.",
+    );
   });
 });
 

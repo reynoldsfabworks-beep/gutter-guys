@@ -10,7 +10,8 @@ import { dollars } from "./jobPrice";
  * One promotion per booking: when two run at once, the one that takes the
  * most off counts. It comes off the job booked (for a repeat plan, the
  * first visit), after plan savings and before the neighbor deal and
- * referral discounts.
+ * referral discounts. A promotion can also be limited to jobs done on or
+ * before a day (`doneBy`): a job booked for a later day pays full price.
  */
 
 export const PROMO_OFF_KINDS = ["none", "dollars", "percent"] as const;
@@ -25,6 +26,8 @@ export type PromoOff = {
   amount: number;
   /** One job's offer id (config/offers.ts); every job when left out. */
   offer?: string;
+  /** Only jobs done on or before this day, "2026-12-31"; any day when left out. */
+  doneBy?: string;
 };
 
 /** A running promotion that takes money off, as the booking page gets it. */
@@ -51,7 +54,9 @@ export function isPromoOff(v: unknown): v is PromoOff {
     Number.isInteger(o.amount) &&
     o.amount >= 1 &&
     o.amount <= max &&
-    (o.offer === undefined || offers.some((x) => x.id === o.offer))
+    (o.offer === undefined || offers.some((x) => x.id === o.offer)) &&
+    (o.doneBy === undefined ||
+      (typeof o.doneBy === "string" && /^\d{4}-\d{2}-\d{2}$/.test(o.doneBy)))
   );
 }
 
@@ -66,13 +71,19 @@ export function promoDeals(
   );
 }
 
-/** Whole dollars off a job's price, never more than the price. */
+/**
+ * Whole dollars off a job's price, never more than the price. `date` is the
+ * day the job is done, once it is picked; a promotion with a `doneBy` day
+ * takes nothing off a job on a later day.
+ */
 export function promoAmount(
   off: PromoOff,
   offerId: string,
   price: number,
+  date?: string,
 ): number {
   if (!isPromoOff(off) || (off.offer && off.offer !== offerId)) return 0;
+  if (off.doneBy && date && date > off.doneBy) return 0;
   if (!(price > 0)) return 0;
   const raw = off.kind === "dollars" ? off.amount : (price * off.amount) / 100;
   return Math.max(0, Math.min(Math.round(raw), Math.floor(price)));
@@ -86,10 +97,12 @@ export function bestPromo(
   deals: PromoDeal[],
   offerId: string,
   price: number,
+  /** The day the job is done, once it is picked. */
+  date?: string,
 ): { deal: PromoDeal; amount: number } | null {
   let best: { deal: PromoDeal; amount: number } | null = null;
   for (const deal of deals) {
-    const amount = promoAmount(deal.off, offerId, price);
+    const amount = promoAmount(deal.off, offerId, price, date);
     if (amount > 0 && (!best || amount > best.amount)) best = { deal, amount };
   }
   return best;
@@ -105,12 +118,21 @@ export function promoOffText(off: PromoOff): string {
   return `${amount} off ${offerName(off.offer) ?? "every job"}`;
 }
 
+/** "December 31" (the same words as promoDay in promos.ts, which is server-only). */
+const dayName = (date: string) =>
+  new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+
 /** The line under a promotion card when online booking is on. */
 export function promoBookNote(off: PromoOff): string {
   const name = offerName(off.offer);
+  const when = off.doneBy ? `, for a day by ${dayName(off.doneBy)}` : "";
   return name
-    ? `Taken off the price of ${name} when you book online.`
-    : "Taken off your price when you book online.";
+    ? `Taken off the price of ${name} when you book online${when}.`
+    : `Taken off your price when you book online${when}.`;
 }
 
 /** The line in a price summary, receipt or email. */

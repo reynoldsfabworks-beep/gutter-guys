@@ -343,9 +343,13 @@ export function JobBookingForm({
         )
       : false;
   // A running promotion that takes money off this job; the server takes the
-  // same amount off when the job is booked.
+  // same amount off when the job is booked. One limited to jobs done by a
+  // day drops off when a later day is picked.
+  const pickedDate = slots.list.find((s) => s.id === slotId)?.date;
   const deal =
-    quote && !tooLong ? bestPromo(deals, quote.offer.id, quote.total) : null;
+    quote && !tooLong
+      ? bestPromo(deals, quote.offer.id, quote.total, pickedDate)
+      : null;
   // Senior, military or first responder: one discount per job, so it shows
   // in place of a promotion that saves less. One-time jobs only.
   const seniorOff =

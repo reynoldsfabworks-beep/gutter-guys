@@ -271,6 +271,18 @@ describe("booking jobs online", () => {
       expect(r.job.savings).toEqual([
         { label: `Promotion: ${sale.headline}`, amount: off },
       ]);
+      // Booked during the sale for a day after its done-by day: full price.
+      const doneBy = sale.off!.doneBy;
+      const lateSlot = doneBy
+        ? candidateSlots(live, when, dryerLength).find((s) => s.date > doneBy)
+        : undefined;
+      if (lateSlot) {
+        const late = setup(when);
+        const r3 = await bookJob(late.deps, jobData(lateSlot.id, dryer));
+        expect(r3.ok).toBe(true);
+        if (!r3.ok) return;
+        expect(r3.job.total).toBe(base);
+      }
       // The day after it ends, it is gone.
       const after = Date.parse(`${sale.ends}T18:00:00Z`) + 86_400_000;
       const later = setup(after);

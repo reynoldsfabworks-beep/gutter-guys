@@ -13,12 +13,14 @@ export const sitePromos: PublicPromo[] = [
   {
     id: "holiday-sale-2026",
     headline: "Holiday sale: 15% off every job",
-    body: "Book by December 31 to get it.",
+    body: "For jobs done by December 31. Gift certificates and membership dues are not included.",
     link: "book",
     starts: "2026-12-13",
     ends: "2026-12-31",
     place: "both",
-    off: { kind: "percent", amount: 15 },
+    // Jacob, Dec 14: only jobs done by Dec 31; not gift certificates or
+    // membership dues; one discount per job, as with every promotion.
+    off: { kind: "percent", amount: 15, doneBy: "2026-12-31" },
   },
 ];
 

@@ -7,16 +7,14 @@ hides itself until you fill it in. Most edits are in `config/business.ts`.
 
 ## Holiday sale (Dec 13 to 31, 2026)
 
-- **15% off every job booked by December 31** shows as a red bar on every
-  page, a card on the home page and a note on the pricing page, and hides
-  itself after the 31st. While online booking is off, take the 15% off by
-  hand on every quote and phone or text booking. Change the dates or the
-  amount in `config/promos.ts`; read `docs/LEGAL_REVIEW.md` section 19.
+- **15% off every job done by December 31** (not gift certificates or
+  membership dues) shows as a red bar on every page, a card on the home
+  page and a note on the pricing page, and hides itself after the 31st.
+  While online booking is off, take the 15% off by hand on every job done
+  by the 31st. Change the dates or the amount in `config/promos.ts`; read
+  `docs/LEGAL_REVIEW.md` section 19.
 - **Holiday look**: lights on the header and footer and snowflakes on the
   page tops until January 1, 2027 (`festiveTheme` in `config/promos.ts`).
-- **Your answers needed**: does the sale also cover gift certificates and
-  membership dues, and is "booked by December 31" right (a job booked on
-  the 31st for February still gets 15% off)?
 
 ## Start here: beating local competitors
 

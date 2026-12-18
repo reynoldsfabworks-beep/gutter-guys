@@ -364,7 +364,7 @@ export async function bookJob(deps: Deps, d: JobData): Promise<JobBookResult> {
 
     // A promotion: the one that takes the most off this visit. Promotions
     // don't stack with each other.
-    const deal = bestPromo(deals, q.offer.id, job.total);
+    const deal = bestPromo(deals, q.offer.id, job.total, slot.date);
     if (deal) {
       job.promoOff = deal.amount;
       job.promo = deal.deal.headline;
