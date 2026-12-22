@@ -1198,7 +1198,17 @@ export function JobBookingForm({
             />
           ) : null}
         </section>
-      ) : null}
+      ) : (
+        // Until a job is picked, this is where the price will show. It also
+        // gives the phone bar's "My price" link somewhere to go.
+        <p
+          id="your-price"
+          className="scroll-mt-24 rounded-lg bg-off-white p-4 text-muted"
+          aria-live="polite"
+        >
+          {w.price.empty}
+        </p>
+      )}
 
       {/* Step 3 */}
       {offer && quote && !tooLong ? (

@@ -125,3 +125,25 @@ from here:
 4. **Bing Webmaster Tools and Google Search Console.** Add the site to both
    (free). Bing feeds ChatGPT and Copilot search. After big changes, run
    `npm run indexnow` (see the README) to tell Bing right away.
+
+## Weekly check of the live site
+
+`npm run live-check` reads every page in the sitemap on
+`https://www.thegutter-guys.com` and reports anything broken: a page or link
+that doesn't load, a missing `#anchor`, a page marked noindex or with the
+wrong canonical link, and robots.txt not naming the sitemap. Where
+Playwright's Chromium is installed (it is in Claude's cloud sessions), it
+also opens every page at phone width and reports accessibility problems
+(axe-core), sideways scrolling and JavaScript errors. It only reads the site.
+
+Claude runs it every Monday morning in a scheduled task and tells you only
+if something needs you. To run it yourself, ask Claude, or run it against a
+preview with `SITE_URL=https://the-preview-address npm run live-check`.
+
+If it says Vercel's Security Checkpoint answered, the site is fine: Vercel's
+bot protection slowed down the machine running the check because it asked
+for many pages at once. Run it again an hour later.
+
+Google's own indexing report is in Google Search Console (Pages), which only
+you can open. The check can't see it, so look there once a month, or after
+big changes.
