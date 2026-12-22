@@ -157,9 +157,14 @@ up at dusk, taken from the street with no house number showing.
 
 ## 4. Posts (one a week, two minutes each)
 
-Paste one of these, add a photo and pick the **Book** or **Learn more**
-button with the link shown. While online booking is off, the `/book` links
-open the free estimate form, so every post below is true either way.
+`docs/GOOGLE_POSTS.md` has a dated calendar of full posts, ready to paste,
+from December 26, 2026 through January 2027.
+
+Paste one of these, add a photo and pick the **Learn more** button with the
+link shown (**Book** once online booking is on). While online booking is
+off, the `/book` links open the free estimate form, so every post below is
+true either way. Keep the phone number out of the text (Google may reject
+the post); use the **Call now** button instead.
 
 1. **Rainy season.** "Winter storms are here. Clogged gutters overflow
    onto siding and foundations. See our gutter cleaning prices and ask
@@ -167,6 +172,8 @@ open the free estimate form, so every post below is true either way.
 2. **Neighbor deal.** "Booking a gutter cleaning? When a neighbor in your
    ZIP code books the same day with your link, you each get $20 off."
    Link: `https://www.thegutter-guys.com/pricing`
+   Only once online booking is on: the neighbor link comes with an online
+   booking.
 3. **Trash cans.** "Stinky trash cans? $20 a can, washed and deodorized.
    Add them to a driveway or house wash for $10 a can." Link:
    `https://www.thegutter-guys.com/book?offer=trash-can-cleaning`
