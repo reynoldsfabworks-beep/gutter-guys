@@ -825,6 +825,14 @@ with no quote. Points to know:
   signs (several Bay Area cities make that a citation), and only tick a
   "Today we noticed" box for something you really saw from the street.
   Printing them costs money, so that is your call.
+- **Yard signs** (`print/yard-sign/`, added December 22, 2026). Only on a
+  customer's own lawn with their OK, while you work there or for a few days
+  after. Never on the planter strip, poles, medians or other public land,
+  where cities remove or fine signs; some HOAs ban them. The sign names no
+  price and makes no promise beyond free estimates and call or text 24/7.
+- **Business card** (`print/cards/`, added December 22, 2026). Its small
+  print says "Liability insured", the same as the website. If the policy
+  lapses or changes, change the card before you reorder.
 
 ## 19. Holiday lights, gift certificates, plan savings and the membership
 

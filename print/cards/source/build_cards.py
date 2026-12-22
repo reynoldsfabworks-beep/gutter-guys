@@ -6,12 +6,15 @@
   trade    3.5 x 2 in card other trades (plumbers, roofers, painters,
            landscapers) hand out: a line to write their name, the services
            and a QR code to the booking page.
+  owner    3.5 x 2 in business card for Jacob to hand out himself: his name,
+           phone, email, website, the services and a QR code to the prices.
 
 Usage:
   python3 -I build_cards.py <Rubik-ExtraBold.woff> <Barlow-SemiBold.ttf> <out-dir> [--trim]
 
-Writes closing-front.svg, closing-back.svg, trade-front.svg and
-trade-back.svg (with -trim before .svg when --trim is given). Needs
+Writes closing-front.svg, closing-back.svg, trade-front.svg,
+trade-back.svg, owner-front.svg and owner-back.svg (with -trim before .svg
+when --trim is given). Needs
 uharfbuzz, fonttools and segno (pip install uharfbuzz fonttools segno).
 
 The move-in special price matches config/offers.ts in the website as of
@@ -48,6 +51,11 @@ SITE = "thegutter-guys.com"
 PHONE = "(510) 371-4872"
 MOVE_IN_URL = "https://thegutter-guys.com/book?offer=move-in-special"
 BOOK_URL = "https://thegutter-guys.com/book"
+PRICES_URL = "https://thegutter-guys.com/pricing"
+EMAIL = "thegutterguys2026@gmail.com"
+# config/business.ts: founder.name and founder.title.
+OWNER = "Jacob Reynolds"
+OWNER_TITLE = "Founder and owner"
 
 
 class Font:
@@ -298,8 +306,44 @@ if y + 0.06 > TH - 0.15:
 tb.qr(TW - 0.2 - TQ, 0.2, TQ, BOOK_URL)
 tb.text(rubik, SITE, 0.062, TW - 0.2 - TQ / 2, 1.5, NAVY, max_w_in=TQ + 0.1)
 
+# ------------------------------------------------ owner card, 3.5 x 2 in
+of = Card(TW, TH, NAVY)
+of.badge(0.2, 0.2, 0.5)
+wordmark(of, 0.82, 0.48, 0.15, 0.05, 0.18)
+of.text(rubik, OWNER, 0.11, 0.2, 1.08, WHITE, align="left")
+of.text(barlow, OWNER_TITLE, 0.065, 0.2, 1.28, STEEL_LIGHT, align="left")
+of.text(barlow, "CALL OR TEXT, 24/7", 0.05, 0.2, 1.8, STEEL_LIGHT, align="left", tracking=0.16)
+of.text(rubik, PHONE, 0.12, TW - 0.2, 1.81, SKY, align="right")
+
+ob = Card(TW, TH, WHITE)
+OX, OQ = 0.2, 1.0
+ob.text(rubik, "Set prices, online", 0.1, OX, 0.36, NAVY, align="left")
+y = 0.6
+for s in services:
+    ob.parts.append(
+        f'<circle cx="{BLEED + (OX + 0.03) * IN:.2f}" cy="{BLEED + (y - 0.03) * IN:.2f}" r="{0.022 * IN:.2f}" fill="{NAVY}"/>'
+    )
+    ob.text(barlow, s, 0.068, OX + 0.1, y, NAVY, align="left")
+    y += 0.165
+if y > 1.6:
+    raise SystemExit(f"owner back services run into the contact lines (end at {y:.2f} in)")
+ob.text(rubik, SITE, 0.068, OX, 1.66, NAVY, align="left", max_w_in=2.0)
+ob.text(barlow, EMAIL, 0.062, OX, 1.82, NAVY, align="left", max_w_in=2.0)
+ob.qr(TW - 0.2 - OQ, 0.2, OQ, PRICES_URL)
+ob.text(barlow, "Scan for our prices", 0.06, TW - 0.2 - OQ / 2, 1.38, NAVY, max_w_in=OQ + 0.1)
+ob.text(barlow, "Liability insured", 0.055, TW - 0.2 - OQ / 2, 1.6, GRAY)
+ob.text(barlow, "Reynolds Fabworks LLC", 0.045, TW - 0.2 - OQ / 2, 1.74, GRAY, max_w_in=OQ + 0.1)
+ob.text(barlow, "dba Gutter Guys", 0.045, TW - 0.2 - OQ / 2, 1.86, GRAY, max_w_in=OQ + 0.1)
+
 suffix = "-trim" if TRIM_ONLY else ""
 os.makedirs(OUT_DIR, exist_ok=True)
-for name, card in [("closing-front", cf), ("closing-back", cb), ("trade-front", tf), ("trade-back", tb)]:
+for name, card in [
+    ("closing-front", cf),
+    ("closing-back", cb),
+    ("trade-front", tf),
+    ("trade-back", tb),
+    ("owner-front", of),
+    ("owner-back", ob),
+]:
     open(os.path.join(OUT_DIR, f"{name}{suffix}.svg"), "w").write(card.svg())
 print(f"closing {cf.pw / IN:.3f} x {cf.ph / IN:.3f} in, trade {tf.pw / IN:.3f} x {tf.ph / IN:.3f} in")
