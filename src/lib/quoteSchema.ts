@@ -1,4 +1,4 @@
-import * as z from "zod";
+import * as z from "zod/mini";
 import { enabledServices, handyman } from "@config/services";
 
 export const NOT_SURE = "not-sure";
@@ -55,54 +55,73 @@ export function translateQuoteMessage(
   return key ? words[key] : message;
 }
 
+// zod/mini, not "zod": the same rules, but the home page's estimate form
+// sends phones about 30 KB less code (Dec 22, 2026). A check without its
+// own message here says "Invalid input".
 export const quoteSchema = z
   .object({
     name: z
       .string()
-      .trim()
-      .min(1, quoteMessages.name)
-      .max(100, quoteMessages.nameLong),
-    phone: z
-      .string()
-      .trim()
-      .max(30)
-      .refine(
+      .check(
+        z.trim(),
+        z.minLength(1, quoteMessages.name),
+        z.maxLength(100, quoteMessages.nameLong),
+      ),
+    phone: z.string().check(
+      z.trim(),
+      z.maxLength(30),
+      z.refine(
         (v) =>
           v === "" ||
           (phoneDigits(v).length >= 10 && phoneDigits(v).length <= 11),
-        {
-          message: quoteMessages.phone,
-        },
+        { message: quoteMessages.phone },
       ),
-    email: z.union([z.literal(""), z.email(quoteMessages.email).max(200)]),
-    location: z.string().trim().min(2, quoteMessages.location).max(120),
+    ),
+    email: z.union([
+      z.literal(""),
+      z.email(quoteMessages.email).check(z.maxLength(200)),
+    ]),
+    location: z
+      .string()
+      .check(
+        z.trim(),
+        z.minLength(2, quoteMessages.location),
+        z.maxLength(120),
+      ),
     service: z.enum(
       serviceOptions.map((o) => o.value) as [string, ...string[]],
       {
         error: quoteMessages.service,
       },
     ),
-    message: z.string().trim().max(2000, quoteMessages.messageLong),
+    message: z
+      .string()
+      .check(z.trim(), z.maxLength(2000, quoteMessages.messageLong)),
     /** The visitor ticked "I agree to be contacted about this request". Required. */
     consent: z.literal("yes", {
       error: quoteMessages.consent,
     }),
     /** "yes" when they ticked the senior, military or first responder box. */
-    discount: z.string().max(5).optional(),
+    discount: z.optional(z.string().check(z.maxLength(5))),
     /** Honeypot: hidden from people, filled in by bots. */
-    company: z.string().max(200),
+    company: z.string().check(z.maxLength(200)),
     /** Where the form was sent from, for analytics. */
-    source: z.string().trim().max(60),
+    source: z.string().check(z.trim(), z.maxLength(60)),
   })
-  .refine((d) => d.phone !== "" || d.email !== "", {
-    message: quoteMessages.phoneOrEmail,
-    path: ["phone"],
-    // Check this even when other fields have errors, so every problem shows at once.
-    when: (payload) =>
-      !payload.issues.some(
-        (i) => i.path?.[0] === "phone" || i.path?.[0] === "email",
-      ),
-  });
+  .check(
+    z.refine(
+      (d: { phone: string; email: string }) => d.phone !== "" || d.email !== "",
+      {
+        message: quoteMessages.phoneOrEmail,
+        path: ["phone"],
+        // Check this even when other fields have errors, so every problem shows at once.
+        when: (payload) =>
+          !payload.issues.some(
+            (i) => i.path?.[0] === "phone" || i.path?.[0] === "email",
+          ),
+      },
+    ),
+  );
 
 export type QuoteData = z.infer<typeof quoteSchema>;
 

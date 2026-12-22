@@ -24,3 +24,6 @@ const barlow = Barlow({
 
 /** CSS variable classes for <html>. */
 export const fontClasses = `${rubik.variable} ${barlow.variable}`;
+
+/** Barlow's class alone, for pages with a heading font of their own (Vietnamese). */
+export const barlowClass = barlow.variable;

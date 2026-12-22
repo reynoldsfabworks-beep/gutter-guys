@@ -7,6 +7,7 @@ import {
   checkPhotos,
   fieldsFromFormData,
   isSpam,
+  quoteMessages,
   quoteSchema,
 } from "@/lib/quoteSchema";
 import { createRateLimiter } from "@/lib/rateLimit";
@@ -227,6 +228,46 @@ describe("quote form validation", () => {
       quoteSchema.safeParse({ ...valid, service: "roofing" }).success,
     ).toBe(false);
     expect(quoteSchema.safeParse({ ...valid, name: " " }).success).toBe(false);
+  });
+
+  it("shows the form's own words for each problem", () => {
+    const messageFor = (fields: Partial<typeof valid>, path: string) =>
+      quoteSchema
+        .safeParse({ ...valid, ...fields })
+        .error?.issues.find((i) => i.path[0] === path)?.message;
+    expect(messageFor({ name: " " }, "name")).toBe(quoteMessages.name);
+    expect(messageFor({ name: "x".repeat(101) }, "name")).toBe(
+      quoteMessages.nameLong,
+    );
+    expect(messageFor({ phone: "123" }, "phone")).toBe(quoteMessages.phone);
+    expect(messageFor({ email: "nope" }, "email")).toBe(quoteMessages.email);
+    expect(messageFor({ location: "x" }, "location")).toBe(
+      quoteMessages.location,
+    );
+    expect(messageFor({ service: "roofing" }, "service")).toBe(
+      quoteMessages.service,
+    );
+    expect(messageFor({ message: "x".repeat(2001) }, "message")).toBe(
+      quoteMessages.messageLong,
+    );
+    expect(messageFor({ consent: "" }, "consent")).toBe(quoteMessages.consent);
+    expect(messageFor({ phone: "", email: "" }, "phone")).toBe(
+      quoteMessages.phoneOrEmail,
+    );
+  });
+
+  it("trims what people type", () => {
+    const r = quoteSchema.parse({
+      ...valid,
+      name: "  Pat  ",
+      location: " Fremont ",
+      phone: " (510) 555-0100 ",
+    });
+    expect([r.name, r.location, r.phone]).toEqual([
+      "Pat",
+      "Fremont",
+      "(510) 555-0100",
+    ]);
   });
 
   it("reads form data and flags the honeypot", () => {
